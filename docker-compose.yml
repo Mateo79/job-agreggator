@@ -1,0 +1,44 @@
+version: '3.8'
+
+services:
+  database:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_USER: ${DB_USER}
+      POSTGRES_PASSWORD: ${DB_PASSWORD}
+      POSTGRES_DB: ${DB_NAME}
+    volumes:
+      - db_data:/var/lib/postgresql/data
+    networks:
+      - app_net
+
+  backend:
+    build: ./backend
+    environment:
+      DATABASE_URL: postgresql://${DB_USER}:${DB_PASSWORD}@database:5432/${DB_NAME}?schema=public
+    ports:
+      - "${BACKEND_PORT:-3000}:3000"
+    volumes:
+      - ./backend:/usr/src/app
+    depends_on:
+      - database
+    networks:
+      - app_net
+
+  data-collector:
+    build:
+      context: .
+      dockerfile: Dockerfile.data
+    environment:
+      API_KEY: ${WELOVEDEVS_API_KEY}
+      DATABASE_URL: postgresql://${DB_USER}:${DB_PASSWORD}@database:5432/${DB_NAME}?schema=public
+    depends_on:
+      - database
+    networks:
+      - app_net
+
+volumes:
+  db_data:
+
+networks:
+  app_net:
