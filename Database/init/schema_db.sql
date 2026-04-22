@@ -1,0 +1,1 @@
+CREATE DATABASE Job_Aggregator_AinCrad if NOT EXISTS;
