@@ -14,7 +14,7 @@ async def RequestAll():
         "X-API-Key": f"{API_KEY}",
         "accept": "application/json"
     }
-    text = ""
+    all_data = [] 
     await asyncio.sleep(1)
     async with aiohttp.ClientSession(headers=headers) as session:
         async with session.get(url=url) as response:
