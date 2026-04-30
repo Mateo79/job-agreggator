@@ -1,0 +1,58 @@
+CREATE TABLE users (
+    id INT PRIMARY KEY NOT NULL AUTO_INCREMENT,
+    name VARCHAR(100) NOT NULL,
+    surname VARCHAR(100) NOT NULL,
+    email VARCHAR(255) NOT NULL,
+    password VARCHAR(255) NOT NULL,
+    age INT,
+    roles VARCHAR(255) NOT NULL,
+    sexe VARCHAR(255),
+    degrees VARCHAR(255),
+    experience VARCHAR(255),
+    ageVerify BOOLEAN,
+    premium BOOLEAN,
+    levelVerify FLOAT,
+
+);
+
+
+CREATE TABLE entreprises (
+    id SERIAL PRIMARY KEY,
+    name TEXT,
+    seo_alias TEXT,
+    company_type TEXT,
+    sectors TEXT[],
+    location TEXT,
+    latitude FLOAT,
+    longitude FLOAT,
+);
+
+CREATE TABLE offres (
+    id SERIAL PRIMARY KEY,
+    company_id INTEGER REFERENCES companies(id) ON DELETE CASCADE,
+    title TEXT,
+    description TEXT,
+    created_at DATE,
+    published_at DATE,
+    updated_at DATE,
+    country TEXT,
+    remote_days INTEGER,
+    remote_frequency TEXT,
+    experience INTEGER,
+    salary_min INTEGER,
+    salary_max INTEGER,
+    salary_currency TEXT,
+    recurrence VARCHAR(255),
+    type_alegoria VARCHAR(255),
+    english_name VARCHAR(255),
+    french_name VARCHAR(255),
+    skills TEXT,
+    rank TEXT,
+    nbr_postulation INT,
+    nbr_person_click INT,
+    nbr_candidature INT,
+    click_through_rate TEXT,
+    nbr_person_postulation INT,
+    nbr_person_distanciel INT,
+    nbr_visite INT,
+);
