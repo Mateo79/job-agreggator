@@ -92,7 +92,7 @@ async def RequestAll():
                         else:
                             print(f"{i} : {new_response.status}")
                 with open("data.json", "wt") as f:
-                    json.dump(new_json, f, indent=4, ensure_ascii=False)
+                    json.dump(all_data, f, indent=4, ensure_ascii=False)
                 print(f"PITIÉ FONCTIONNE")
             else:
                 print(f"Erreur : {response.status}")
