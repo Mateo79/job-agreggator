@@ -1,6 +1,10 @@
+require("dotenv").config();
+
 const express = require("express") 
 const mysql = require("mysql2") 
 const port = process.env.PORT || 5000
+const bcrypt = require("bcrypt")
+const jwt = require('jsonwebtoken');
 
 const app = express() 
 app.use(express.json()) 
@@ -42,17 +46,112 @@ app.post('/register', (req, res) => {   //routes post register, permet de créer
 
         if (results.length > 0) 
             return res.status(400).json({"msg": "Account already exists"}); 
+        
+        bcrypt.hash(password, 10, (err, hashedPassword) => {    //S'il existe pas encore crypter le mdp
+            if (err) return res.status(500).json({ msg: "Hash error" });
 
-        connection.query( //Et essayer d'ajouter le nouvelle utilisateur 
-            "INSERT INTO users (surname, name, email, password, roles) VALUES (?, ?, ?, ?, 'user')", 
-            [surname, name, email, password], (err, result) => { 
-                if (err) return res.status(500).json({msg: "Insert error", err});
+            connection.query( //Et essayer d'ajouter le nouvelle utilisateur 
+                "INSERT INTO users (surname, name, email, password, roles) VALUES (?, ?, ?, ?, 'user')", 
+                [surname, name, email, hashedPassword], (err, result) => { 
+                    if (err) return res.status(500).json({msg: "Erreur d'insertion", err});
 
-                console.log("Yep c'est bon !") 
-                return res.status(201).json({ msg: "User created" }) 
+                    const token = jwt.sign(
+                        {email, name, surname},
+                        process.env.JWT_SECRET,
+                        { expiresIn: "24h" }
+                    );
+
+                    console.log("Yep c'est bon !") 
+                    return res.status(201).json({msg : "Utilisateur crée", "token" : token});
+            })
         }); 
-    }); 
-}); 
+    });
+});
+
+app.post('/login', (req, res) => {
+    const {email, password} = req.body;
+
+    if (!email || !password) {
+        return res.status(400).json({ msg: "Bad parameter" });
+    }
+
+    connection.query(
+        "SELECT id, email, password FROM users WHERE email = ?",
+        [email],
+        (err, results) => {
+            if (err) {
+                return res.status(500).json({ msg: "Internal server error", err });
+            }
+
+            if (results.length === 0){
+                return res.status(401).json({ msg: "Invalid Credentials" });
+            }
+
+            const user = results[0];
+
+            bcrypt.compare(password, user.password, (err, isMatch) => {
+                if (err) {
+                    return res.status(500).json({ msg: "Internal server error" });
+                }
+
+                else if (!isMatch) {
+                    return res.status(401).json({ msg: "Invalid Credentials" });
+                }
+                
+                else {
+                    console.log("JWT_SECRET:", process.env.JWT_SECRET);
+                    const secret = process.env.JWT_SECRET;
+                        if (!secret) {
+                            return res.status(500).json({ msg: "Erreur interne" });
+                        }
+        
+                        const token = jwt.sign(
+                            { id: user.id },
+                            secret,
+                            { expiresIn: "24h" }
+                        );
+        
+                        return res.status(200).json({token});
+                }
+            });
+        }
+    );
+});
+
+app.post('/logout', (req, res) => {
+    res.send("Logout successful");
+});
+
+function authenticateToken(req, res, next) {
+    const authHeader = req.headers['authorization'];
+    const token = authHeader && authHeader.split(' ')[1];
+
+    if (!token) return res.sendStatus(401);
+
+    jwt.verify(token, process.env.JWT_SECRET, (err, user) => {
+        if (err) return res.sendStatus(403);
+        req.user = user;
+        next();
+    });
+}
+
+app.get("/admin", authenticateToken, (req, res) => {
+    const userId = req.user.id;
+    connection.query(
+    "SELECT * FROM users WHERE roles = 'admin' AND id = ?", [userId], (err, results) => {
+        if (err) {
+            return res.status(500).json({ msg: "DB error", error: err });
+        }
+        else if (results.length === 1){
+            return res.status(200).json({msg: "Bienvenue Admin !"});
+        }
+        else{
+            return res.status(404).json({msg: "Tu ne peux pas faire ça"});
+        }
+    })
+});
+ 
+ 
 
 app.get("/", (req, res) => { 
     res.send("Hello World") 
