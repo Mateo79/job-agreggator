@@ -5,7 +5,7 @@ export default function LandingPage() {
 
     return (
         <div className="min-h-screen bg-white">
-            {/* ===== HEADER ===== */}
+            {/*Header*/}
             <header className="sticky top-0 z-50 bg-gradient-to-r from-blue-900 via-blue-800 to-gray-900 shadow-lg">
                 <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
                     <div className="flex items-center justify-between h-16">
@@ -19,7 +19,7 @@ export default function LandingPage() {
                             <span className="text-xl font-bold text-white">JobAggregator</span>
                         </div>
 
-                        {/* Navigation Desktop */}
+                        {/*Navigation Desktop*/}
                         <nav className="hidden md:flex items-center gap-8">
                             <a href="#" className="text-white font-medium border-b-2 border-white pb-1">Accueil</a>
                             <a href="#recruteurs" className="text-gray-200 hover:text-white transition font-medium">Recruteurs</a>
@@ -27,7 +27,7 @@ export default function LandingPage() {
                             <a href="#candidature" className="text-gray-200 hover:text-white transition font-medium">Candidature</a>
                         </nav>
 
-                        {/* Boutons */}
+                        {/*Boutons*/}
                         <div className="hidden md:flex items-center gap-4">
                             <select className="bg-transparent text-gray-200 border-none cursor-pointer hover:text-white focus:outline-none">
                                 <option value="fr">Français</option>
@@ -40,8 +40,6 @@ export default function LandingPage() {
                                 Connexion
                             </a>
                         </div>
-
-                        {/* Menu Mobile */}
                         <button
                             onClick={() => setIsMenuOpen(!isMenuOpen)}
                             className="md:hidden p-2 text-white hover:text-blue-300"
@@ -52,7 +50,7 @@ export default function LandingPage() {
                         </button>
                     </div>
 
-                    {/* Menu Mobile Déroulant */}
+                    {/*Menu Mobile Déroulant*/}
                     {isMenuOpen && (
                         <div className="md:hidden py-4 border-t border-blue-700">
                             <a href="#" className="block py-2 text-white font-medium">Accueil</a>
@@ -147,7 +145,7 @@ export default function LandingPage() {
                                         </div>
                                     </div>
                                 </div>
-                                {/* Éléments décoratifs */}
+                                {/*Éléments décoratifs*/}
                                 <div className="absolute -top-4 -right-4 w-20 h-20 bg-blue-600 rounded-2xl flex items-center justify-center shadow-xl">
                                     <svg className="w-10 h-10 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                         <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
