@@ -16,7 +16,7 @@ CREATE TABLE users (
 );
 
 CREATE TABLE entreprises (
-    id SERIAL PRIMARY KEY,
+    id INT PRIMARY KEY NOT NULL AUTO_INCREMENT,
     name TEXT,
     seo_alias TEXT,
     company_type TEXT,
@@ -27,18 +27,18 @@ CREATE TABLE entreprises (
 );
 
 CREATE TABLE offres (
-    id SERIAL PRIMARY KEY,
-    company_id INTEGER REFERENCES companies(id) ON DELETE CASCADE,
-    title TEXT,
-    description TEXT,
-    created_at DATE,
-    published_at DATE,
+    id INT PRIMARY KEY NOT NULL AUTO_INCREMENT,
+    company_id INT REFERENCES companies(id) NOT NULL,
+    title TEXT NOT NULL,
+    description TEXT NOT NULL,
+    created_at DATE NOT NULL,
+    published_at DATE NOT NULL,
     updated_at DATE,
-    country TEXT,
+    country  NOT NULL,
     remote_days INTEGER,
     remote_frequency TEXT,
     experience INTEGER,
-    salary_min INTEGER,
+    salary_min INTEGER NOT NULL,
     salary_max INTEGER,
     salary_currency TEXT,
     recurrence VARCHAR(255),
