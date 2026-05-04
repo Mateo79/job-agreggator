@@ -15,13 +15,12 @@ CREATE TABLE users (
 
 );
 
-
 CREATE TABLE entreprises (
     id SERIAL PRIMARY KEY,
     name TEXT,
     seo_alias TEXT,
     company_type TEXT,
-    sectors TEXT[],
+    sectors TEXT,
     location TEXT,
     latitude FLOAT,
     longitude FLOAT,
