@@ -1,3 +1,7 @@
+CREATE DATABASE IF NOT EXISTS Job_Aggregator_AinCrad;
+
+USE Job_Aggregator_AinCrad;
+
 CREATE TABLE users (
     id INT PRIMARY KEY NOT NULL AUTO_INCREMENT,
     name VARCHAR(100) NOT NULL,
@@ -11,12 +15,16 @@ CREATE TABLE users (
     experience VARCHAR(255),
     ageVerify BOOLEAN,
     premium BOOLEAN,
-    levelVerify FLOAT
+    levelVerify FLOAT,
+    country VARCHAR(255),
+    latitude TEXT,
+    longitude TEXT,
+    english_name TEXT
 );
-
+ 
 CREATE TABLE entreprises (
     id INT PRIMARY KEY NOT NULL AUTO_INCREMENT,
-    company_id_API TEXT,
+    company_id_API VARCHAR(255) UNIQUE,
     name TEXT,
     seo_alias TEXT,
     company_type TEXT,
@@ -25,7 +33,7 @@ CREATE TABLE entreprises (
     latitude TEXT,
     longitude TEXT
 );
-
+ 
 CREATE TABLE offres (
     id INT PRIMARY KEY NOT NULL AUTO_INCREMENT,
     company_id INT,

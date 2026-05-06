@@ -2,7 +2,7 @@ require("dotenv").config();
 
 const express = require("express") 
 const mysql = require("mysql2") 
-const port = process.env.PORT || 5000
+const port = process.env.ROUTES_PORT || 5000
 const bcrypt = require("bcrypt")
 const jwt = require('jsonwebtoken');
 
@@ -25,11 +25,6 @@ connection.connect((err) => {
 
     console.log("Connexion réussie à la db !") 
 }) 
-
-// connection.query("SELECT * FROM users", (err, rows, fields) => { 
-//     if (err) throw err; 
-//     console.log("Les données sont :", rows) 
-// }) 
 
 app.post('/register', (req, res) => {   //routes post register, permet de créer un nouvel utilisateur 
     const {surname, name, email, password } = req.body;     //récupère les "futurs" infos de l'utilisateur
@@ -149,12 +144,6 @@ app.get("/admin", authenticateToken, (req, res) => {
         }
     })
 });
- 
- 
-
-app.get("/", (req, res) => { 
-    res.send("Hello World") 
-}) 
 
 app.listen(port, () => { 
     console.log("Serveur est en ligne !") 
