@@ -10,54 +10,46 @@ const app = express()
 app.use(express.json()) 
 
 const connection = mysql.createConnection({
-    host: "127.0.0.1", 
-    port: 3306, 
-    user: "root", 
-    password: "root", 
-    database: "node", 
-}) 
+    host: process.env.DB_HOST || "127.0.0.1",
+    port: process.env.DB_PORT ? Number(process.env.DB_PORT) : 3306,
+    user: process.env.DB_USER || "root",
+    password: process.env.DB_PASSWORD || "root",
+    database: process.env.DB_NAME || "Job_Aggregator_AinCrad",
+})
 
-connection.connect((err) => { 
-    if (err){ 
-        console.log("Erreur de connexion :", err.stack) 
-        return; 
-    } 
-
-    console.log("Connexion réussie à la db !") 
-}) 
+connection.connect((err) => {
+    if (err) {
+        console.error("Erreur de connexion MySQL :", err);
+        process.exit(1);
+    }
+    console.log("Connexion MySQL établie.");
+})
 
 app.post('/register', (req, res) => {   //routes post register, permet de créer un nouvel utilisateur 
     const {surname, name, email, password } = req.body;     //récupère les "futurs" infos de l'utilisateur
 
-    if (!surname || !name || !email || !password) {     //S'il manque des infos necessaire informer l'utilisateur 
-        return res.status(400).json({msg: "Veuillez renseigner tous les champs" }); 
-    } 
+    if (!surname || !name || !email || !password) return res.status(400).json({msg: "Veuillez renseigner tous les champs" }); 
     
-    connection.query( //Vérifie que l'utilisateur n'existe pas déjà 
-    "SELECT * FROM users WHERE email = ?", [email], (err, results) => { 
-        if (err) { 
-            return res.status(500).json({ msg: "DB error", error: err }); 
-        } 
+    connection.query("SELECT * FROM users WHERE email = ?", [email], (err, results) => { 
 
-        if (results.length > 0) 
-            return res.status(400).json({"msg": "Account already exists"}); 
+        if (err) return res.status(500).json({ msg: "Erreur base de données", error: err }); 
+
+        if (results.length > 0) return res.status(400).json({msg: "Email déjà prise"}); 
         
         bcrypt.hash(password, 10, (err, hashedPassword) => {    //S'il existe pas encore crypter le mdp
-            if (err) return res.status(500).json({ msg: "Hash error" });
+            if (err) return res.status(500).json({ msg: "Erreur lors du hashage du mot de passe" });
 
-            connection.query( //Et essayer d'ajouter le nouvelle utilisateur 
-                "INSERT INTO users (surname, name, email, password, roles) VALUES (?, ?, ?, ?, 'user')", 
-                [surname, name, email, hashedPassword], (err, result) => { 
-                    if (err) return res.status(500).json({msg: "Erreur d'insertion", err});
+            connection.query("INSERT INTO users (surname, name, email, password, roles) VALUES (?, ?, ?, ?, 'user')", [surname, name, email, hashedPassword], (err) => { 
+                if (err) return res.status(500).json({msg: "Erreur d'insertion", err});
 
-                    const token = jwt.sign(
-                        {email, name, surname},
-                        process.env.JWT_SECRET,
-                        { expiresIn: "24h" }
-                    );
+                const token = jwt.sign(
+                    {email, name, surname},
+                    process.env.JWT_SECRET,
+                    { expiresIn: "24h" }
+                );
 
-                    console.log("Yep c'est bon !") 
-                    return res.status(201).json({msg : "Utilisateur crée", "token" : token});
+                console.log("Yep c'est bon !") 
+                return res.status(201).json({msg : "Utilisateur crée", "token" : token});
             })
         }); 
     });
@@ -66,51 +58,30 @@ app.post('/register', (req, res) => {   //routes post register, permet de créer
 app.post('/login', (req, res) => {
     const {email, password} = req.body;
 
-    if (!email || !password) {
-        return res.status(400).json({ msg: "Bad parameter" });
-    }
+    if (!email || !password) return res.status(400).json({ msg: "Renseigner tous les champs !" });
 
-    connection.query(
-        "SELECT id, email, password FROM users WHERE email = ?",
-        [email],
-        (err, results) => {
-            if (err) {
-                return res.status(500).json({ msg: "Internal server error", err });
+    connection.query("SELECT id, email, password FROM users WHERE email = ?", [email], (err, results) => {
+        if (err) return res.status(500).json({ msg: "Erreur interne", err });
+
+        if (results.length === 0) return res.status(401).json({ msg: "Email ou Mot de passe incorrecte" });
+
+        const user = results[0];
+
+        bcrypt.compare(password, user.password, (err, isMatch) => {
+            if (err) return res.status(500).json({ msg: "Erreur interne" });
+
+            else if (!isMatch) return res.status(401).json({ msg: "Mot de passe incorrecte" });
+            
+            else {
+                const secret = process.env.JWT_SECRET;
+                if (!secret) return res.status(500).json({ msg: "Erreur interne" });
+
+                const token = jwt.sign({id: user.id}, secret, {expiresIn: "24h"});
+
+                return res.status(200).json({token});
             }
-
-            if (results.length === 0){
-                return res.status(401).json({ msg: "Invalid Credentials" });
-            }
-
-            const user = results[0];
-
-            bcrypt.compare(password, user.password, (err, isMatch) => {
-                if (err) {
-                    return res.status(500).json({ msg: "Internal server error" });
-                }
-
-                else if (!isMatch) {
-                    return res.status(401).json({ msg: "Invalid Credentials" });
-                }
-                
-                else {
-                    console.log("JWT_SECRET:", process.env.JWT_SECRET);
-                    const secret = process.env.JWT_SECRET;
-                        if (!secret) {
-                            return res.status(500).json({ msg: "Erreur interne" });
-                        }
-        
-                        const token = jwt.sign(
-                            { id: user.id },
-                            secret,
-                            { expiresIn: "24h" }
-                        );
-        
-                        return res.status(200).json({token});
-                }
-            });
-        }
-    );
+        });
+    });
 });
 
 app.post('/logout', (req, res) => {
@@ -126,25 +97,49 @@ function authenticateToken(req, res, next) {
     jwt.verify(token, process.env.JWT_SECRET, (err, user) => {
         if (err) return res.sendStatus(403);
         req.user = user;
+        next();
     });
-}
+};
 
 app.get("/admin", authenticateToken, (req, res) => {
     const userId = req.user.id;
-    connection.query(
-    "SELECT * FROM users WHERE roles = 'admin' AND id = ?", [userId], (err, results) => {
-        if (err) {
-            return res.status(500).json({ msg: "DB error", error: err });
-        }
-        else if (results.length === 1){
-            return res.status(200).json({msg: "Bienvenue Admin !"});
-        }
-        else{
-            return res.status(404).json({msg: "Tu ne peux pas faire ça"});
-        }
+    connection.query("SELECT * FROM users WHERE roles = 'admin' AND id = ?", [userId], (err, results) => {
+        if (err) return res.status(500).json({msg: "Erreur base de données", erreur: err});
+
+        if (results.length === 1) return res.status(200).json({msg: "Accès admin autorisé"});
+
+        return res.status(404).json({msg: "Tu ne peux pas faire ça"});
     })
 });
 
-app.listen(port, () => { 
+app.get("/posts", authenticateToken, (req, res) => {
+    connection.query("SELECT * FROM offres", (err, results) => {
+        if (err) return res.status(500).json({msg : "Erreur base de données", erreur: err});
+
+        if (!results || results.length === 0) return res.status(200).json({msg: "Aucune information dans la base de données, réessayer plus tard"});
+
+        return res.status(200).json(results);
+    })
+});
+
+app.post("/offers", authenticateToken, (req, res) => {
+    const {title, description, create_at, country, remote_days, remote_frequency, experience, 
+        salary_min, salary_max, salary_currency, reccurence, type_alegoria, english_name, french_name, skills} = req.body;
+    const userId = req.user.id;
+    let date = new Date();
+    
+    if (!title || !country || !remote_days || !remote_frequency) return res.status(400).json({ msg: "Renseigner tous les champs obligatoire!" });
+
+    connection.query("INSERT INTO offres (user_id, title, description, created_at, published_at, country, remote_days, remote_frequency, experience, salary_min, salary_max, salary_currency, recurrence, type_alegoria, english_name, french_name, skills) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)", 
+        [userId , title, description || null, create_at || null, date, country, remote_days, remote_frequency, experience || null,
+        salary_min || null, salary_max || null, salary_currency || null, reccurence || null, type_alegoria || null, english_name || null, 
+        french_name || null, skills || null], (err) => { 
+            if (err) return res.status(500).json({msg : "Erreur base de données", err});
+            
+            return res.status(200).json({msg: "Offre ajoutée"});
+    })
+});
+
+app.listen(port, "0.0.0.0", () => { 
     console.log("Serveur est en ligne !") 
 })

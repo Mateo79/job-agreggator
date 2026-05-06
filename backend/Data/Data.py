@@ -148,9 +148,6 @@ async def save_to_db(all_data):
             entreprise = item["Entreprise"]
             post = item["Offers"]
 
-            if not entreprise["ID_entreprise"]:
-                continue
-
             await cur.execute("""
                 INSERT INTO entreprises (company_id_API, name, seo_alias, company_type, sectors, location, latitude, longitude)
                 VALUES (%s, %s, %s, %s, %s, %s, %s, %s) AS new_val

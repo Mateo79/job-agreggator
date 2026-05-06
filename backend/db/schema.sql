@@ -37,10 +37,11 @@ CREATE TABLE entreprises (
 CREATE TABLE offres (
     id INT PRIMARY KEY NOT NULL AUTO_INCREMENT,
     company_id INT,
-    title TEXT,
+    user_id INT,
+    title TEXT NOT NULL,
     description TEXT,
     created_at DATE,
-    published_at DATE,
+    published_at DATE NOT NULL,
     updated_at DATE,
     country VARCHAR(255),
     remote_days TEXT,
@@ -62,5 +63,6 @@ CREATE TABLE offres (
     nbr_person_postulation TEXT,
     nbr_person_distanciel TEXT,
     nbr_visite TEXT,
-    FOREIGN KEY (company_id) REFERENCES entreprises(id)
+    FOREIGN KEY (company_id) REFERENCES entreprises(id),
+    FOREIGN KEY (user_id) REFERENCES users(id)
 );
