@@ -11,12 +11,13 @@ export const STEPS = [
   { num: 3, title: 'Postule facilement', desc: 'Envoie ta candidature en un clic et suis son avancement' },
 ];
 
+// Offres factices
 export const JOBS = [
   { id: 1, company: 'Airbnb', logo: 'AIR', color: 'red', title: 'Développeur Fullstack', location: 'Paris, France', type: 'Full-time' },
   { id: 2, company: 'Amazon', logo: 'AMZ', color: 'orange', title: 'Data Scientist', location: 'Luxembourg, Luxembourg', type: 'CDI' },
   { id: 3, company: 'Spotify', logo: 'SPT', color: 'green', title: 'Product Manager', location: 'Paris, France', type: 'CDI' },
-  { id: 4, company: 'Microsoft', logo: 'MSF', color: 'blue', title: 'Ingénieur Logiciel', location: 'Issy-les-Moulineaux, France', type: 'CDI' },
-  { id: 5, company: 'IBM', logo: 'IBM', color: 'blue', title: 'Business Analyst', location: 'Bois-Colombes, France', type: 'Freelance' },
+  { id: 4, company: 'Microsoft', logo: 'MSF', color: 'blue', title: 'Ingénieur Logiciel', location: 'Lille, France', type: 'CDI' },
+  { id: 5, company: 'IBM', logo: 'IBM', color: 'blue', title: 'Business Analyst', location: 'Marseil, France', type: 'Freelance' },
   { id: 6, company: 'Google', logo: 'GGL', color: 'red', title: 'UX/UI Designer', location: 'Paris, France', type: 'CDI' },
 ];
 
@@ -26,10 +27,22 @@ export const FEATURES = [
   { icon: '⏱️', title: 'Délais de réponse garantis', desc: 'Les entreprises s\'engagent sur un délai de réponse. Fini le ghosting après un entretien.' },
 ];
 
+// numbers and stats
 export const STATS = [
   { value: 500, label: 'Offres disponibles', icon: '🔍' },
   { value: 2000, label: 'Candidats inscrits', icon: '👥' },
   { value: 100, label: 'Entreprises partenaires', icon: '🏢' },
 ];
 
-export const TRUSTED_COMPANIES = ['Google', 'Microsoft', 'Airbnb', 'Amazon', 'LinkedIn', 'Spotify', 'Uber', 'Meta', 'Netflix', 'Stripe'];
+export const TRUSTED_COMPANIES = [
+  'Google',
+  'Microsoft',
+  'Airbnb',
+  'Amazon',
+  'LinkedIn',
+  'Spotify',
+  'Uber',
+  'Meta',
+  'Netflix',
+  'Stripe'
+];
