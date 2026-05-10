@@ -6,7 +6,7 @@ export default function CandidateRecruiterSection() {
     <SectionWrapper id="candidate-recruiter" bgClass="bg-white">
       <div className="grid md:grid-cols-2 gap-8">
         
-        {/* Carte Candidat: écrite en dur, pas besoin de .map() pour 2 éléments */}
+        {/* Carte Candidat */}
         <motion.div 
           initial={{ opacity: 0, y: 20 }} 
           whileInView={{ opacity: 1, y: 0 }} 
@@ -33,12 +33,11 @@ export default function CandidateRecruiterSection() {
           </motion.a>
         </motion.div>
 
-        {/* Carte Recruteur: structure similaire */}
+        {/* Carte Recruteur */}
         <motion.div 
           initial={{ opacity: 0, y: 20 }} 
           whileInView={{ opacity: 1, y: 0 }} 
           viewport={{ once: true }} 
-          // delay un peu arbitraire, j'ai testé 0.15 puis 0.2, celui-ci rend bien
           transition={{ delay: 0.15 }}
           whileHover={{ y: -5 }} 
           className="bg-gradient-to-br from-purple-50 to-purple-100 p-8 rounded-2xl"

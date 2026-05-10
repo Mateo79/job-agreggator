@@ -12,7 +12,6 @@ import CTASection from '../components/sections/CTASection';
 
 export default function LandingPage() {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
-
   const scrollToSection = (id) => {
     const element = document.getElementById(id);
     if (element) {
@@ -24,7 +23,6 @@ export default function LandingPage() {
   return (
     <div className="min-h-screen bg-white">
       <Header isMenuOpen={isMenuOpen} onToggleMenu={setIsMenuOpen} onNavigate={scrollToSection} />
-      
       <main>
         <HeroSection onNavigate={scrollToSection} />
         <HowItWorksSection />
@@ -34,7 +32,6 @@ export default function LandingPage() {
         <TestimonialsSection />
         <CTASection />
       </main>
-      
       <Footer />
       <ScrollNav />
     </div>

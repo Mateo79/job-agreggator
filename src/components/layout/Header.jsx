@@ -1,31 +1,86 @@
-import { motion } from 'framer-motion';
-import { NAV_LINKS } from '../../data/landingPage';
+import { useState } from 'react';
+import { motion, AnimatePresence } from 'framer-motion';
+import ProfileDropdown from '../sections/ProfileDropdown';
 
 export default function Header({ isMenuOpen, onToggleMenu, onNavigate }) {
+  // To backend
+  const [isProfileOpen, setIsProfileOpen] = useState(false);
+  const handleLogout = () => {
+    console.log('Déconnexion en cours...');
+    window.location.href = '/';
+  };
+
   return (
     <header className="sticky top-0 z-50 bg-gradient-to-r from-blue-900 via-blue-800 to-gray-900 shadow-lg">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex items-center justify-between h-16">
-          <motion.div whileHover={{scale:1.05}} className="flex items-center gap-2 cursor-pointer" onClick={()=>onNavigate?.('hero')}>
-            <div className="w-10 h-10 bg-white rounded-lg flex items-center justify-center">
-              <svg className="w-6 h-6 text-blue-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M21 13.255A23.931 23.931 0 0112 15c-3.183 0-6.22-.62-9-1.745M16 6V4a2 2 0 00-2-2h-4a2 2 0 00-2 2v2m4 6h.01M5 20h14a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/></svg>
-            </div>
+          
+          {/* Logo */}
+          <motion.div whileHover={{ scale: 1.07 }} className="flex items-center gap-2 cursor-pointer" onClick={() => onNavigate?.('hero')}>
+            <div className="w-10 h-10 bg-white rounded-lg flex items-center justify-center text-2xl">🚀</div>
             <span className="text-xl font-bold text-white">Git Your Job</span>
           </motion.div>
 
+          {/* Navigation */}
           <nav className="hidden md:flex items-center gap-8">
-            {NAV_LINKS.map(link=>(<motion.button key={link.label} onClick={()=>onNavigate?.(link.section)} whileHover={{y:-2}} className={`font-medium transition ${link.active?'text-white border-b-2 border-white pb-1':'text-gray-200 hover:text-white'}`}>{link.label}</motion.button>))}
+            <motion.button onClick={() => onNavigate?.('hero')} whileHover={{ y: -3 }} className="text-white border-b-2 border-white pb-1 font-medium">Accueil</motion.button>
+            <motion.button onClick={() => onNavigate?.('comment-ca-marche')} whileHover={{ y: -2 }} className="text-gray-200 hover:text-white font-medium transition">Comment ça marche</motion.button>
+            <motion.button onClick={() => onNavigate?.('offres')} whileHover={{ y: -4 }} className="text-gray-200 hover:text-white font-medium transition">Offres</motion.button>
+            <motion.button onClick={() => onNavigate?.('pourquoi-nous')} whileHover={{ y: -2.5 }} className="text-gray-200 hover:text-white font-medium transition">Pourquoi nous</motion.button>
           </nav>
 
+          {/* Language + Profil */}
           <div className="hidden md:flex items-center gap-4">
-            <select className="bg-transparent text-gray-200 border-none cursor-pointer hover:text-white focus:outline-none"><option value="fr">Français</option><option value="en">English</option></select>
-            <motion.a href="/login" whileHover={{x:3}} className="text-gray-200 hover:text-white font-medium transition flex items-center gap-1"><svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z"/></svg>Connexion</motion.a>
+            <select className="bg-transparent text-gray-200 border-none cursor-pointer hover:text-white focus:outline-none">
+              <option value="fr">Français</option>
+              <option value="en">English</option>
+              <option value="it">Italien</option>
+              <option value="ch">Chinois</option>
+              <option value="jp">Japonais</option>
+            </select>
+
+            {/* Bouton profil */}
+            <div className="relative">
+              <motion.button
+                onClick={() => setIsProfileOpen(!isProfileOpen)}
+                whileHover={{ scale: 1.04 }}
+                whileTap={{ scale: 0.96 }}
+                className="flex items-center gap-2 text-gray-200 hover:text-white transition"
+              >
+                <span className="text-xl">👤</span>
+                <motion.span className={`text-sm transition-transform ${isProfileOpen ? 'rotate-180' : ''}`}>🔽</motion.span>
+              </motion.button>
+
+              <AnimatePresence>
+                {isProfileOpen && (
+                  <ProfileDropdown
+                    isOpen={isProfileOpen}
+                    onClose={() => setIsProfileOpen(false)}
+                    onNavigate={(page) => window.location.href = `/${page}`}
+                    onLogout={handleLogout}
+                  />
+                )}
+              </AnimatePresence>
+            </div>
           </div>
 
-          <motion.button whileTap={{scale:0.9}} onClick={onToggleMenu} className="md:hidden p-2 text-white hover:text-blue-300"><svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M4 6h16M4 12h16M4 18h16"/></svg></motion.button>
+          {/* Bouton menu mobile */}
+          <motion.button whileTap={{ scale: 0.93 }} onClick={onToggleMenu} className="md:hidden p-2 text-white hover:text-blue-300 text-xl">
+            ☰
+          </motion.button>
         </div>
 
-        {isMenuOpen && (<motion.div initial={{opacity:0,height:0}} animate={{opacity:1,height:'auto'}} className="md:hidden py-4 border-t border-blue-700">{NAV_LINKS.map(link=>(<button key={link.label} onClick={()=>{onNavigate?.(link.section);onToggleMenu?.(false);}} className="block py-2 text-gray-200 hover:text-white w-full text-left">{link.label}</button>))}<a href="/login" className="block py-2 text-blue-300 font-medium">Se connecter</a><a href="/register" className="block py-2 text-blue-300 font-medium">S'inscrire</a></motion.div>)}
+        {/* Menu mobile déroulant */}
+        {isMenuOpen && (
+          <motion.div initial={{ opacity: 0, height: 0 }} animate={{ opacity: 1, height: 'auto' }} className="md:hidden py-4 border-t border-blue-700">
+            <button onClick={() => { onNavigate?.('hero'); onToggleMenu?.(false); }} className="block py-2 text-white font-medium w-full text-left">Accueil</button>
+            <button onClick={() => { onNavigate?.('comment-ca-marche'); onToggleMenu?.(false); }} className="block py-2 text-gray-200 hover:text-white w-full text-left">Comment ça marche</button>
+            <button onClick={() => { onNavigate?.('offres'); onToggleMenu?.(false); }} className="block py-2 text-gray-200 hover:text-white w-full text-left">Offres</button>
+            <button onClick={() => { onNavigate?.('pourquoi-nous'); onToggleMenu?.(false); }} className="block py-2 text-gray-200 hover:text-white w-full text-left">Pourquoi nous</button>
+            <a href="/login" className="block py-2 text-blue-300 font-medium">Se connecter</a>
+            <a href="/register" className="block py-2 text-blue-300 font-medium">S'inscrire</a>
+          </motion.div>
+        )}
       </div>
     </header>
   );

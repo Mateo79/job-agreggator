@@ -4,6 +4,8 @@ import AllJobsPage from './pages/AllJobsPage';
 import JobDetailPage from './pages/JobDetailPage';
 import Login from './pages/Login';
 import Register from './pages/Register';
+import SettingsPage from './pages/SettingsPage';
+
 
 function App() {
   return (
@@ -14,6 +16,7 @@ function App() {
         <Route path="/job/:id" element={<JobDetailPage />} />
         <Route path="/login" element={<Login />} />
         <Route path="/register" element={<Register />} />
+        <Route path="/settings" element={<SettingsPage />} />
       </Routes>
     </Router>
   );
