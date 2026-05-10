@@ -23,7 +23,6 @@ export default function LandingPage() {
   return (
     <div className="min-h-screen bg-white">
       <Header isMenuOpen={isMenuOpen} onToggleMenu={setIsMenuOpen} onNavigate={scrollToSection} />
-
       <main>
         <HeroSection onNavigate={scrollToSection} />
         <HowItWorksSection />
