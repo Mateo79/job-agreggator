@@ -16,8 +16,10 @@ app.use(cors({
 }));
 app.use(express.json()) 
 
+let connection = null;
+
 function createConnectionWithRetry() {
-  const connection = mysql.createConnection({
+  const conn = mysql.createConnection({
     host: process.env.DB_HOST || 'db',
     port: process.env.DB_PORT ? Number(process.env.DB_PORT) : 3306,
     user: process.env.DB_USER || "root",
@@ -25,28 +27,37 @@ function createConnectionWithRetry() {
     database: process.env.DB_NAME || "Job_Aggregator_AinCrad",
   });
 
-  connection.connect((err) => {
+  conn.connect((err) => {
     if (err) {
       console.error('Erreur de connexion MySQL, nouvelle tentative dans 5s...', err.code);
       setTimeout(createConnectionWithRetry, 5000);
-    } else {
-      console.log('Connexion MySQL établie.');
+      return;
     }
+
+    connection = conn;
+    console.log('Connexion MySQL établie.');
   });
 
-  connection.on('error', (err) => {
-    if (err.code === 'PROTOCOL_CONNECTION_LOST') {
-      console.error('Connexion MySQL perdue, reconnexion...');
-      createConnectionWithRetry();
+  conn.on('error', (err) => {
+    console.error('Erreur MySQL détectée:', err.code);
+
+    if ([
+      'PROTOCOL_CONNECTION_LOST',
+      'ECONNREFUSED',
+      'ECONNRESET',
+      'PROTOCOL_ENQUEUE_AFTER_FATAL_ERROR',
+    ].includes(err.code)) {
+      console.error('Tentative de reconnexion dans 5 secondes...');
+      setTimeout(createConnectionWithRetry, 5000);
     } else {
       throw err;
     }
   });
 
-  return connection;
+  return conn;
 }
 
-const connection = createConnectionWithRetry();
+createConnectionWithRetry();
 
 app.post('/register', (req, res) => {   //routes post register, permet de créer un nouvel utilisateur 
     const {surname, name, email, password } = req.body;     //récupère les "futurs" infos de l'utilisateur
