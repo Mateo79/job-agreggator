@@ -10,7 +10,7 @@ const app = express()
 app.use(express.json()) 
 
 const connection = mysql.createConnection({
-    host: process.env.DB_HOST || "127.0.0.1",
+    host: process.env.DB_HOST || "db",
     port: process.env.DB_PORT ? Number(process.env.DB_PORT) : 3306,
     user: process.env.DB_USER || "root",
     password: process.env.DB_PASSWORD || "root",

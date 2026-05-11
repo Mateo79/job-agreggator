@@ -24,8 +24,8 @@ CREATE TABLE users (
  
 CREATE TABLE entreprises (
     id INT PRIMARY KEY NOT NULL AUTO_INCREMENT,
-    company_id_API VARCHAR(255) UNIQUE,
-    name TEXT,
+    company_id_API VARCHAR(255),
+    name VARCHAR(255) UNIQUE,
     seo_alias TEXT,
     company_type TEXT,
     sectors TEXT,
@@ -38,10 +38,10 @@ CREATE TABLE offres (
     id INT PRIMARY KEY NOT NULL AUTO_INCREMENT,
     company_id INT,
     user_id INT,
-    title TEXT NOT NULL,
+    title TEXT,
     description TEXT,
     created_at DATE,
-    published_at DATE NOT NULL,
+    published_at DATE,
     updated_at DATE,
     country VARCHAR(255),
     remote_days TEXT,
