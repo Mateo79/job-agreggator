@@ -14,7 +14,7 @@ import aiomysql
 load_dotenv()
 API_KEY = os.getenv('API_KEY')
 DB_CONFIG = {
-    'host': '127.0.0.1',
+    'host': os.getenv('DB_HOST'),
     'user': os.getenv('DB_USER'),
     'password': os.getenv('DB_PASSWORD'),
     'db': os.getenv('DB_NAME')
@@ -138,57 +138,73 @@ async def RequestAll():
 
 async def save_to_db(all_data):
     connection = await aiomysql.connect(**DB_CONFIG)
+
     async with connection.cursor() as cur:
-        await cur.execute("DELETE FROM offres")
-        await cur.execute("DELETE FROM entreprises")
-        await cur.execute("ALTER TABLE offres AUTO_INCREMENT = 1")
-        await cur.execute("ALTER TABLE entreprises AUTO_INCREMENT = 1")
 
         for item in all_data:
+
             entreprise = item["Entreprise"]
             post = item["Offers"]
 
-            await cur.execute("""
-                INSERT INTO entreprises (company_id_API, name, seo_alias, company_type, sectors, location, latitude, longitude)
-                VALUES (%s, %s, %s, %s, %s, %s, %s, %s) AS new_val
-                ON DUPLICATE KEY UPDATE name = new_val.name
-            """, (
-                entreprise["ID_entreprise"], entreprise["Nom_de_la_compagnie"], entreprise["seoAlias"],
-                entreprise["type_de_entreprise"], str(entreprise["secteur_de_entreprise"]),
-                str(entreprise["Ville"]), entreprise["latitude"], entreprise["longitude"]
-            ))
+            await cur.execute("""SELECT id FROM entreprises WHERE name = %s""", (entreprise["Nom_de_la_compagnie"],))
 
-            await cur.execute("SELECT id FROM entreprises WHERE company_id_API = %s", (entreprise["ID_entreprise"],))
-            row = await cur.fetchone()
+            existing_company = await cur.fetchone()
 
-            if not row:
-                print(f"Entreprise introuvable : {entreprise['ID_entreprise']}")
-                continue
+            if existing_company:
+                internal_company_id = existing_company[0]
 
-            internal_company_id = row[0]
+            else:
+                await cur.execute("""
+                    INSERT INTO entreprises (company_id_API,name,seo_alias,company_type,sectors,location,latitude,longitude)
+                    VALUES (%s,%s,%s,%s,%s,%s,%s,%s)
+                """, (
+                    entreprise["ID_entreprise"],entreprise["Nom_de_la_compagnie"],entreprise["seoAlias"], entreprise["type_de_entreprise"],str(entreprise["secteur_de_entreprise"]),
+                    str(entreprise["Ville"]),entreprise["latitude"],entreprise["longitude"]
+                    )
+                )
+
+                internal_company_id = cur.lastrowid
 
             await cur.execute("""
                 INSERT INTO offres (
-                    company_id, title, description, created_at, published_at, updated_at,
-                    country, remote_days, remote_frequency, experience, salary_min, salary_max,
-                    salary_currency, recurrence, type_alegoria, english_name, french_name,
-                    skills, ranking, nbr_postulation, nbr_person_click, nbr_candidature,
-                    click_through_rate, nbr_person_postulation, nbr_person_distanciel, nbr_visite
-                ) VALUES (%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s)
-            """, (
-                internal_company_id,
-                post["Titre"], post["Description"], post["Date_creation"],
-                post["Date_de_publication"], post["date_mise_a_jour"], post["Pays_du_poste"],
-                post["Remote_policy"], post["Frequency_du_remote"], post["Années_experiences_demandées"],
-                post["Salaire_min"], post["Salaire_max"], post["Salaire_currency"], post["recurrence"],
-                post["Type_alegoria"], post["Display_name_anglais"], post["Display_name_français"],
-                str(post["skills_list"]), post["ranking"], post["nombre_personne_ayant_postuler"],
-                post["nombre_de_personne_ayant_cliquer_sur_le_btn"], post["candidature_reçu_par_le_systeme_ATS"],
-                post["clique_trough_rate"], post["nombre_totale_de_personnage_ayant_postuler_donc_application_ats"],
-                post["nbr_personne_ayant_postuler_pour_le_distantiel"], post["nombre_de_visite_total"]
-            ))
+                    company_id,
+                    title,
+                    description,
+                    created_at,
+                    published_at,
+                    updated_at,
+                    country,
+                    remote_days,
+                    remote_frequency,
+                    experience,
+                    salary_min,
+                    salary_max,
+                    salary_currency,
+                    recurrence,
+                    type_alegoria,
+                    english_name,
+                    french_name,
+                    skills,
+                    ranking,
+                    nbr_postulation,
+                    nbr_person_click,
+                    nbr_candidature,
+                    click_through_rate,
+                    nbr_person_postulation,
+                    nbr_person_distanciel,
+                    nbr_visite
+                )
+                VALUES (%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s)""", (
+                internal_company_id, post["Titre"], post["Description"], post["Date_creation"], post["Date_de_publication"], post["date_mise_a_jour"], post["Pays_du_poste"],
+                post["Remote_policy"], post["Frequency_du_remote"], post["Années_experiences_demandées"], post["Salaire_min"],post["Salaire_max"],post["Salaire_currency"],
+                post["recurrence"],post["Type_alegoria"],post["Display_name_anglais"],post["Display_name_français"], (post["skills_list"]),post["ranking"],
+                post["nombre_personne_ayant_postuler"], post["nombre_de_personne_ayant_cliquer_sur_le_btn"], post["candidature_reçu_par_le_systeme_ATS"], post["clique_trough_rate"],
+                post["nombre_totale_de_personnage_ayant_postuler_donc_application_ats"], post["nbr_personne_ayant_postuler_pour_le_distantiel"], post["nombre_de_visite_total"]
+                )
+            )
 
         await connection.commit()
+
     connection.close()
 
 def start():
