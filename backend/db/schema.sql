@@ -1,6 +1,6 @@
-CREATE DATABASE IF NOT EXISTS Job_Aggregator_AinCrad;
+CREATE DATABASE IF NOT EXISTS jobdb;
 
-USE Job_Aggregator_AinCrad;
+USE jobdb;
 
 CREATE TABLE users (
     id INT PRIMARY KEY NOT NULL AUTO_INCREMENT,

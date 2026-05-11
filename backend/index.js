@@ -2,28 +2,51 @@ require("dotenv").config();
 
 const express = require("express") 
 const mysql = require("mysql2") 
-const port = process.env.ROUTES_PORT || 5000
+const port = process.env.ROUTES_PORT || 3000
 const bcrypt = require("bcrypt")
 const jwt = require('jsonwebtoken');
 
 const app = express() 
+const cors = require('cors');
+
+app.use(cors({
+  origin: 'http://localhost:5173',
+  methods: ['GET', 'POST', 'PUT', 'DELETE'],
+  allowedHeaders: ['Content-Type', 'Authorization']
+}));
 app.use(express.json()) 
 
-const connection = mysql.createConnection({
-    host: process.env.DB_HOST || "127.0.0.1",
+function createConnectionWithRetry() {
+  const connection = mysql.createConnection({
+    host: process.env.DB_HOST || 'db',
     port: process.env.DB_PORT ? Number(process.env.DB_PORT) : 3306,
     user: process.env.DB_USER || "root",
     password: process.env.DB_PASSWORD || "root",
     database: process.env.DB_NAME || "Job_Aggregator_AinCrad",
-})
+  });
 
-connection.connect((err) => {
+  connection.connect((err) => {
     if (err) {
-        console.error("Erreur de connexion MySQL :", err);
-        process.exit(1);
+      console.error('Erreur de connexion MySQL, nouvelle tentative dans 5s...', err.code);
+      setTimeout(createConnectionWithRetry, 5000);
+    } else {
+      console.log('Connexion MySQL établie.');
     }
-    console.log("Connexion MySQL établie.");
-})
+  });
+
+  connection.on('error', (err) => {
+    if (err.code === 'PROTOCOL_CONNECTION_LOST') {
+      console.error('Connexion MySQL perdue, reconnexion...');
+      createConnectionWithRetry();
+    } else {
+      throw err;
+    }
+  });
+
+  return connection;
+}
+
+const connection = createConnectionWithRetry();
 
 app.post('/register', (req, res) => {   //routes post register, permet de créer un nouvel utilisateur 
     const {surname, name, email, password } = req.body;     //récupère les "futurs" infos de l'utilisateur
@@ -112,14 +135,19 @@ app.get("/admin", authenticateToken, (req, res) => {
     })
 });
 
-app.get("/posts", authenticateToken, (req, res) => {
-    connection.query("SELECT * FROM offres", (err, results) => {
-        if (err) return res.status(500).json({msg : "Erreur base de données", erreur: err});
-
-        if (!results || results.length === 0) return res.status(200).json({msg: "Aucune information dans la base de données, réessayer plus tard"});
-
-        return res.status(200).json(results);
-    })
+app.get("/posts", (req, res) => {
+  const query = `
+    SELECT offres.*, entreprises.name AS company_name, entreprises.location AS company_location
+    FROM offres
+    LEFT JOIN entreprises ON offres.company_id = entreprises.id
+  `;
+  connection.query(query, (err, results) => {
+    if (err) {
+      console.error("Erreur SQL /posts :", err);
+      return res.status(500).json({ msg: "Erreur base de données", erreur: err });
+    }
+    return res.status(200).json(results);
+  });
 });
 
 app.post("/offers", authenticateToken, (req, res) => {
