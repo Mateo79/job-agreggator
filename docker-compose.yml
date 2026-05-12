@@ -81,24 +81,6 @@ services:
       - db
     networks:
       - app-network
-  frontend:
-    build:
-      context: ./frontend
-    container_name: frontend
-    working_dir: /usr/src/app
-    volumes:
-      - ./frontend:/usr/src/app
-      - /usr/src/app/node_modules
-    ports:
-      - "5173:5173"
-    environment:
-      NODE_ENV: development
-      VITE_API_URL: "http://backend:3000"
-    command: sh -c "npm install && npm run dev -- --host"
-    depends_on:
-      - backend
-    networks:
-      - app-network
 
 volumes:
   db_data:

@@ -39,6 +39,7 @@ CREATE TABLE offres (
     company_id INT,
     user_id INT,
     title TEXT,
+    Type_de_contract TEXT,
     description TEXT,
     created_at DATE,
     published_at DATE,

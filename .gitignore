@@ -7,3 +7,12 @@ node_modules
 public
 
 *.json/
+
+db_data/
+*.ibd
+*.ibdata1
+*.frm
+*.MYD
+*.MYI
+*.dblwr
+*.log

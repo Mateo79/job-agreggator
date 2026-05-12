@@ -1,6 +1,7 @@
 import { motion } from 'framer-motion';
 import { useState, useEffect } from 'react';
 import SectionWrapper from '../ui/SectionWrapper';
+import { CiLocationOn } from "react-icons/ci";
 
 export default function JobsSection() {
   const [offres, setOffres] = useState([]);
@@ -24,12 +25,14 @@ export default function JobsSection() {
       .finally(() => setLoading(false));
   }, []);
 
+  
+
   return (
     <SectionWrapper id="offres" bgClass="bg-gray-50" className="py-20">
       <div className="flex items-center justify-between mb-12">
         <h2 className="text-3xl md:text-4xl font-bold text-gray-900">Offres récentes</h2>
         <motion.a
-          href="#"
+          href="/offres"
           whileHover={{ x: 3 }}
           className="text-blue-600 font-medium hover:text-blue-700 flex items-center gap-1"
         >
@@ -48,7 +51,20 @@ export default function JobsSection() {
       )}
 
       <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
-        {offres.map((offre, index) => (
+        {offres.slice(0,6).map((offre, index) => {
+          let contract = "N/A";
+
+          try {
+            const parsed = JSON.parse(offre.Type_de_contract);
+            contract = Array.isArray(parsed)
+              ? parsed.join(", ")
+              : parsed;
+          } catch {
+            contract = offre.Type_de_contract || "N/A";
+          }
+          
+          return(
+          
           <motion.div
             key={offre.id}
             initial={{ opacity: 0, y: 25 }}
@@ -65,26 +81,26 @@ export default function JobsSection() {
                 </span>
               </div>
               <span className="px-2 py-1 bg-blue-50 text-blue-600 text-xs rounded-full font-medium">
-                {offre.type_alegoria || 'N/A'}
+                {contract}
               </span>
             </div>
 
             <h3 className="text-lg font-bold text-gray-900 mb-1">{offre.title}</h3>
             <p className="text-gray-600 text-sm mb-3">{offre.company_name || 'Entreprise inconnue'}</p>
-
-            <div className="flex items-center gap-2 text-sm text-gray-500 mb-4">
-              <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <a href={`/job/${offre.id}`}>
+              <div className="flex items-center gap-1 text-sm text-gray-500 mb-4">
+                <CiLocationOn size={20}/>
                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" />
                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" />
-              </svg>
-              {offre.company_location || offre.country || 'Localisation inconnue'}
-            </div>
+                {offre.company_location || offre.country || 'Localisation inconnue'}
+              </div>
 
-            <button className="w-full py-2 border-2 border-blue-600 text-blue-600 font-medium rounded-lg hover:bg-blue-600 hover:text-white transition">
-              Voir l'offre
-            </button>
+                <button className="w-full py-2 border-2 border-blue-600 text-blue-600 font-medium rounded-lg hover:bg-blue-600 hover:text-white transition">
+                  Voir l'offre
+                </button>
+            </a>
           </motion.div>
-        ))}
+        )})}
       </div>
     </SectionWrapper>
   );

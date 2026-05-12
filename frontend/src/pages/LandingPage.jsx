@@ -19,7 +19,7 @@ export default function LandingPage() {
       setIsMenuOpen(false);
     }
   };
-
+  
   return (
     <div className="min-h-screen bg-white">
       <Header isMenuOpen={isMenuOpen} onToggleMenu={setIsMenuOpen} onNavigate={scrollToSection} />

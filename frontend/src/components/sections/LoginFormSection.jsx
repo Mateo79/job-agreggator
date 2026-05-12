@@ -6,11 +6,41 @@ export default function LoginFormSection() {
   const [password, setPassword] = useState('');
   const [loading, setLoading] = useState(false);
 
-  // Fonction de soumission basique
-  const handleSubmit = (e) => {
+  const handleSubmit = async (e) => {
     e.preventDefault();
     setLoading(true);
-    setTimeout(() => setLoading(false), 1000);
+
+    try {
+      const response = await fetch("http://localhost:3000/login", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify({
+          email,
+          password,
+        }),
+      });
+
+      const data = await response.json();
+
+      if (!response.ok) {
+        alert(data.msg || "Erreur de connexion");
+        return;
+      }
+
+      localStorage.setItem("token", data.token);
+
+      alert("Connexion réussie !");
+
+      window.location.href = "/dashboard";
+
+    } catch (error) {
+      console.error(error);
+      alert("Erreur serveur");
+    } finally {
+      setLoading(false);
+    }
   };
 
   return (

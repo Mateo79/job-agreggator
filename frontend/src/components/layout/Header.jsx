@@ -1,5 +1,7 @@
 import { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
+import { RxHamburgerMenu } from "react-icons/rx";
+import { RxCross1 } from "react-icons/rx";
 import ProfileDropdown from '../sections/ProfileDropdown';
 
 export default function Header({ isMenuOpen, onToggleMenu, onNavigate }) {
@@ -16,10 +18,12 @@ export default function Header({ isMenuOpen, onToggleMenu, onNavigate }) {
         <div className="flex items-center justify-between h-16">
           
           {/* Logo */}
-          <motion.div whileHover={{ scale: 1.07 }} className="flex items-center gap-2 cursor-pointer" onClick={() => onNavigate?.('hero')}>
-            <div className="w-10 h-10 bg-white rounded-lg flex items-center justify-center text-2xl">🚀</div>
-            <span className="text-xl font-bold text-white">Git Your Job</span>
-          </motion.div>
+          <a href='/#'>
+            <motion.div whileHover={{ scale: 1.07 }} className="flex items-center gap-2 cursor-pointer" onClick={() => onNavigate?.('hero')}>
+              <div className="w-10 h-10 bg-white rounded-lg flex items-center justify-center text-2xl">🚀</div>
+              <span className="text-xl font-bold text-white">Git Your Job</span>
+            </motion.div>
+          </a>
 
           {/* Navigation */}
           <nav className="hidden md:flex items-center gap-8">
@@ -47,8 +51,7 @@ export default function Header({ isMenuOpen, onToggleMenu, onNavigate }) {
                 whileTap={{ scale: 0.96 }}
                 className="flex items-center gap-2 text-gray-200 hover:text-white transition"
               >
-                <span className="text-xl">👤</span>
-                <motion.span className={`text-sm transition-transform ${isProfileOpen ? 'rotate-180' : ''}`}>🔽</motion.span>
+                {isProfileOpen ? <RxCross1 /> : <RxHamburgerMenu />}
               </motion.button>
 
               <AnimatePresence>
@@ -66,7 +69,7 @@ export default function Header({ isMenuOpen, onToggleMenu, onNavigate }) {
 
           {/* Bouton menu mobile */}
           <motion.button whileTap={{ scale: 0.93 }} onClick={onToggleMenu} className="md:hidden p-2 text-white hover:text-blue-300 text-xl">
-            ☰
+            {isProfileOpen ? <RxCross1 /> : <RxHamburgerMenu />}
           </motion.button>
         </div>
 

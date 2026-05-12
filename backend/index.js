@@ -16,8 +16,10 @@ app.use(cors({
 }));
 app.use(express.json()) 
 
+let connection;
+
 function createConnectionWithRetry() {
-  const connection = mysql.createConnection({
+  connection = mysql.createConnection({
     host: process.env.DB_HOST || 'db',
     port: process.env.DB_PORT ? Number(process.env.DB_PORT) : 3306,
     user: process.env.DB_USER || "root",
@@ -27,54 +29,66 @@ function createConnectionWithRetry() {
 
   connection.connect((err) => {
     if (err) {
-      console.error('Erreur de connexion MySQL, nouvelle tentative dans 5s...', err.code);
+      console.error('MySQL KO, retry...', err.code);
       setTimeout(createConnectionWithRetry, 5000);
     } else {
-      console.log('Connexion MySQL établie.');
+      console.log('MySQL OK');
     }
   });
 
   connection.on('error', (err) => {
+    console.error("MySQL error:", err.code);
+
     if (err.code === 'PROTOCOL_CONNECTION_LOST') {
-      console.error('Connexion MySQL perdue, reconnexion...');
       createConnectionWithRetry();
-    } else {
-      throw err;
     }
   });
-
-  return connection;
 }
 
-const connection = createConnectionWithRetry();
+createConnectionWithRetry();
 
 app.post('/register', (req, res) => {   //routes post register, permet de créer un nouvel utilisateur 
+
+    if (!req.body) {
+          return res.status(400).json({ msg: "Body manquant" });
+    }
+
     const {surname, name, email, password } = req.body;     //récupère les "futurs" infos de l'utilisateur
 
     if (!surname || !name || !email || !password) return res.status(400).json({msg: "Veuillez renseigner tous les champs" }); 
     
     connection.query("SELECT * FROM users WHERE email = ?", [email], (err, results) => { 
 
-        if (err) return res.status(500).json({ msg: "Erreur base de données", error: err }); 
+        if (err) {
+          console.error(err);
+          return res.status(500).json({ msg: "Erreur base de données" });
+        }
 
         if (results.length > 0) return res.status(400).json({msg: "Email déjà prise"}); 
         
-        bcrypt.hash(password, 10, (err, hashedPassword) => {    //S'il existe pas encore crypter le mdp
-            if (err) return res.status(500).json({ msg: "Erreur lors du hashage du mot de passe" });
+        
 
-            connection.query("INSERT INTO users (surname, name, email, password, roles) VALUES (?, ?, ?, ?, 'user')", [surname, name, email, hashedPassword], (err) => { 
-                if (err) return res.status(500).json({msg: "Erreur d'insertion", err});
+        if (!password) {
+          return res.status(400).json({ msg: "Mot de passe manquant" });
+        }
+        else{
+          bcrypt.hash(password, 10, (err, hashedPassword) => {    //S'il existe pas encore crypter le mdp
+              if (err) return res.status(500).json({ msg: "Erreur lors du hashage du mot de passe" });
 
-                const token = jwt.sign(
-                    {email, name, surname},
+              connection.query("INSERT INTO users (surname, name, email, password, roles) VALUES (?, ?, ?, ?, 'user')", [surname, name, email, hashedPassword], (err) => { 
+                  if (err) return res.status(500).json({msg: "Erreur d'insertion", err});
+
+                  const token = jwt.sign(
+                    { id: userId },
                     process.env.JWT_SECRET,
                     { expiresIn: "24h" }
-                );
+                  );
 
-                console.log("Yep c'est bon !") 
-                return res.status(201).json({msg : "Utilisateur crée", "token" : token});
-            })
-        }); 
+                  console.log("Yep c'est bon !") 
+                  return res.status(201).json({msg : "Utilisateur crée", "token" : token});
+              })
+          }); 
+        }
     });
 });
 
@@ -135,7 +149,7 @@ app.get("/admin", authenticateToken, (req, res) => {
     })
 });
 
-app.get("/posts", (req, res) => {
+app.get("/posts", authenticateToken, (req, res) => {
   const query = `
     SELECT offres.*, entreprises.name AS company_name, entreprises.location AS company_location
     FROM offres

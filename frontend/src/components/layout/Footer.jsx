@@ -1,4 +1,6 @@
 import { motion } from 'framer-motion';
+import { CiTwitter } from "react-icons/ci";
+import { HiMiniLink } from "react-icons/hi2";
 
 export default function Footer() {
   return (
@@ -17,9 +19,8 @@ export default function Footer() {
 
             {/* Réseaux sociaux */}
             <div className="flex gap-4 text-xl">
-              <motion.a href="#" whileHover={{ y: -4 }} className="text-gray-400 hover:text-white transition">🔗</motion.a>
-              <motion.a href="#" whileHover={{ y: -3 }} className="text-gray-400 hover:text-white transition">🐦</motion.a>
-              <motion.a href="#" whileHover={{ y: -5 }} className="text-gray-400 hover:text-white transition">🐙</motion.a>
+              <motion.a href="#" whileHover={{ y: -4 }} className="text-gray-400 hover:text-white transition"><HiMiniLink size={28}/></motion.a>
+              <motion.a href="#" whileHover={{ y: -3 }} className="text-gray-400 hover:text-white transition"><CiTwitter size={30}/></motion.a>
             </div>
           </div>
 

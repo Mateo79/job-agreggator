@@ -1,10 +1,10 @@
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 import { motion } from 'framer-motion';
 
 export default function RegisterFormSection() {
   // Etat du formulaire
   const [formData, setFormData] = useState({
-    firstName: '', lastName: '', age: '', gender: '', status: '',
+    surname: '', lastName: '', age: '', gender: '', status: '',
     email: '', password: '', confirmPassword: '', diplomas: '',
     isCandidate: true, isRecruiter: false, acceptCGU: false
   });
@@ -20,18 +20,45 @@ export default function RegisterFormSection() {
   };
 
   // Validation basique, pour la démo
-  const handleSubmit = (e) => {
+  const handleSubmit = async (e) => {
     e.preventDefault();
     setError('');
-    if (formData.password !== formData.confirmPassword) return setError('Les mots de passe ne correspondent pas');
-    if (!formData.acceptCGU) return setError('Vous devez accepter les CGU pour continuer');
-    
+
+    if (formData.password !== formData.confirmPassword)
+      return setError('Les mots de passe ne correspondent pas');
+
+    if (!formData.acceptCGU)
+      return setError('Vous devez accepter les CGU pour continuer');
+
     setLoading(true);
-    setTimeout(() => {
-      setLoading(false);
-      console.log('Inscription réussie', formData);
+
+    try {
+      const res = await fetch(`${import.meta.env.VITE_API_URL}/register`, {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+        },
+        body: JSON.stringify({
+          surname: formData.surname,
+          name: formData.lastName,
+          email: formData.email,
+          password: formData.password,
+        }),
+      });
+
+      const data = await res.json();
+
+      if (!res.ok) {
+        setError(data.msg || "Erreur lors de l'inscription");
+        return;
+      }
+
       alert('Compte créé avec succès !');
-    }, 800);
+    } catch (err) {
+      setError("Erreur de connexion à l'API");
+    } finally {
+      setLoading(false);
+    }
   };
 
   return (
@@ -83,7 +110,7 @@ export default function RegisterFormSection() {
               initial={{ opacity: 0, y: 28 }} 
               animate={{ opacity: 1, y: 0 }} 
               transition={{ delay: 0.25 }} 
-              type="text" name="firstName" placeholder="Prénom" value={formData.firstName} onChange={handleChange} required
+              type="text" name="surname" placeholder="Prénom" value={formData.surname} onChange={handleChange} required
               className="w-full px-4 py-3 bg-white/5 border border-white/20 rounded-xl text-white placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-blue-500" 
             />
             <motion.input 
