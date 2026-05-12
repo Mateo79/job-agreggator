@@ -1,4 +1,5 @@
 import { motion } from 'framer-motion';
+import { TbArrowBackUp } from "react-icons/tb";
 
 export default function SettingsHeaderSection({ onBack }) {
   return (
@@ -14,7 +15,7 @@ export default function SettingsHeaderSection({ onBack }) {
         whileTap={{ scale: 0.98 }}
         className="flex items-center gap-2 text-gray-500 hover:text-blue-600 transition font-medium mb-4 text-xl"
       >
-        ⬅️
+        <TbArrowBackUp size= {30}/>
         Retour au profil
       </motion.button>
       

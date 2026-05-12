@@ -1,4 +1,5 @@
 import { motion } from 'framer-motion';
+import { FaFireAlt } from "react-icons/fa";
 
 export default function OffersHeaderSection() {
   return (
@@ -18,7 +19,10 @@ export default function OffersHeaderSection() {
             whileHover={{ scale: 1.04 }}
             className="inline-block px-3 py-1 bg-blue-100 text-blue-700 text-xs font-bold rounded-full mb-3 cursor-default"
           >
-            🔥 +120 nouvelles cette semaine
+            <div className="flex items-center gap-1">
+              <FaFireAlt color="red" />
+              <span>+120 nouvelles cette semaine</span>
+            </div>
           </motion.span>
 
           {/* Titre: arrive juste après, y: un peu plus grand (35) */}
