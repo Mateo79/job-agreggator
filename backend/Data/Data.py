@@ -72,7 +72,7 @@ async def RequestAll():
                                 creation2 = datetime.date.fromtimestamp(creation / 1000000.0).isoformat() if creation else None
                                 Update = offer.get("lastUpdate")
                                 Update2 = datetime.date.fromtimestamp(Update / 1000000.0).isoformat() if Update else None
-                                publishDate = offer.get("publishDate", offer)
+                                publishDate = offer.get("publishDate")
                                 publishDate2 = datetime.date.fromtimestamp(publishDate / 1000000.0).isoformat() if publishDate else None
                                 ID_entreprise = await get_val("$.companyId", offer)
                                 Titre = await get_val("$.title", offer)
@@ -84,6 +84,7 @@ async def RequestAll():
                                 Salaire_currency = await get_val("$.details.salary.currency", offer)
                                 Salaire_max = await get_val("$.details.salary.max", offer)
                                 Salaire_min = await get_val("$.details.salary.min", offer)
+                                contractTypes = await get_val("$.contractTypes", offer)
                                 recurrence = await get_val("$.details.salary.recurrence", offer)
                                 Type_alegoria = await get_val("$.profession.algoliaKeyword", offer)
                                 Display_name_anglais = await get_val("$.profession.langContent.en.displayName", offer)
@@ -100,6 +101,7 @@ async def RequestAll():
                                 dico_offer = {
                                     "ID_entreprise": ID_entreprise,
                                     "Titre": Titre,
+                                    "Type_de_contract" : contractTypes,
                                     "Description": Description,
                                     "Date_creation": creation2,
                                     "Date_de_publication": publishDate2,
@@ -158,8 +160,8 @@ async def save_to_db(all_data):
                     INSERT INTO entreprises (company_id_API,name,seo_alias,company_type,sectors,location,latitude,longitude)
                     VALUES (%s,%s,%s,%s,%s,%s,%s,%s)
                 """, (
-                    entreprise["ID_entreprise"],entreprise["Nom_de_la_compagnie"],entreprise["seoAlias"], entreprise["type_de_entreprise"],str(entreprise["secteur_de_entreprise"]),
-                    str(entreprise["Ville"]),entreprise["latitude"],entreprise["longitude"]
+                    entreprise["ID_entreprise"],entreprise["Nom_de_la_compagnie"],entreprise["seoAlias"], entreprise["type_de_entreprise"],json.dumps(entreprise["secteur_de_entreprise"]),
+                    json.dumps(entreprise["Ville"]),entreprise["latitude"],entreprise["longitude"]
                     )
                 )
 
@@ -170,6 +172,7 @@ async def save_to_db(all_data):
                     company_id,
                     title,
                     description,
+                    Type_de_contract,
                     created_at,
                     published_at,
                     updated_at,
@@ -194,10 +197,10 @@ async def save_to_db(all_data):
                     nbr_person_distanciel,
                     nbr_visite
                 )
-                VALUES (%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s)""", (
-                internal_company_id, post["Titre"], post["Description"], post["Date_creation"], post["Date_de_publication"], post["date_mise_a_jour"], post["Pays_du_poste"],
+                VALUES (%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s)""", (
+                internal_company_id, post["Titre"], post["Description"],json.dumps(post["Type_de_contract"]), post["Date_creation"], post["Date_de_publication"], post["date_mise_a_jour"], post["Pays_du_poste"],
                 post["Remote_policy"], post["Frequency_du_remote"], post["Années_experiences_demandées"], post["Salaire_min"],post["Salaire_max"],post["Salaire_currency"],
-                post["recurrence"],post["Type_alegoria"],post["Display_name_anglais"],post["Display_name_français"], (post["skills_list"]),post["ranking"],
+                post["recurrence"],post["Type_alegoria"],post["Display_name_anglais"],post["Display_name_français"], json.dumps(post["skills_list"]),post["ranking"],
                 post["nombre_personne_ayant_postuler"], post["nombre_de_personne_ayant_cliquer_sur_le_btn"], post["candidature_reçu_par_le_systeme_ATS"], post["clique_trough_rate"],
                 post["nombre_totale_de_personnage_ayant_postuler_donc_application_ats"], post["nbr_personne_ayant_postuler_pour_le_distantiel"], post["nombre_de_visite_total"]
                 )
