@@ -8,14 +8,30 @@ export default function JobsSection() {
   const [loading, setLoading] = useState(true);
   const [erreur, setErreur] = useState(null);
 
-  useEffect(() => {
+  const handleOfferClick = (id) => {
     const token = localStorage.getItem('token');
 
-    fetch(`${import.meta.env.VITE_API_URL}/posts`, {
-      headers: {
-        Authorization: `Bearer ${token}`
-      }
-    })
+    if (!token) {
+      window.location.href = '/login';
+      return;
+    }
+
+    window.location.href = `/job/${id}`;
+  };
+
+  const handleAllOffersClick = (path) => {
+    const token = localStorage.getItem('token');
+
+    if (!token) {
+      window.location.href = '/login';
+      return;
+    }
+
+    window.location.href = path;
+  };
+
+  useEffect(() => {
+    fetch(`${import.meta.env.VITE_API_URL}/posts`)
       .then(res => res.json())
       .then(data => {
         if (Array.isArray(data)) setOffres(data);
@@ -31,16 +47,21 @@ export default function JobsSection() {
     <SectionWrapper id="offres" bgClass="bg-gray-50" className="py-20">
       <div className="flex items-center justify-between mb-12">
         <h2 className="text-3xl md:text-4xl font-bold text-gray-900">Offres récentes</h2>
-        <motion.a
-          href="/offres"
+        <motion.button
+          onClick={() => handleAllOffersClick('/offres')}
           whileHover={{ x: 3 }}
           className="text-blue-600 font-medium hover:text-blue-700 flex items-center gap-1"
         >
           Voir toutes les offres
           <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-            <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5l7 7-7 7" />
+            <path
+              strokeLinecap="round"
+              strokeLinejoin="round"
+              strokeWidth={2}
+              d="M9 5l7 7-7 7"
+            />
           </svg>
-        </motion.a>
+        </motion.button>
       </div>
 
       {loading && (
@@ -87,7 +108,7 @@ export default function JobsSection() {
 
             <h3 className="text-lg font-bold text-gray-900 mb-1">{offre.title}</h3>
             <p className="text-gray-600 text-sm mb-3">{offre.company_name || 'Entreprise inconnue'}</p>
-            <a href={`/job/${offre.id}`}>
+            <div onClick={() => handleOfferClick(offre.id)}>
               <div className="flex items-center gap-1 text-sm text-gray-500 mb-4">
                 <CiLocationOn size={20}/>
                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" />
@@ -98,7 +119,7 @@ export default function JobsSection() {
                 <button className="w-full py-2 border-2 border-blue-600 text-blue-600 font-medium rounded-lg hover:bg-blue-600 hover:text-white transition">
                   Voir l'offre
                 </button>
-            </a>
+            </div>
           </motion.div>
         )})}
       </div>

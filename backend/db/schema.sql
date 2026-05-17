@@ -67,3 +67,25 @@ CREATE TABLE offres (
     FOREIGN KEY (company_id) REFERENCES entreprises(id),
     FOREIGN KEY (user_id) REFERENCES users(id)
 );
+
+CREATE TABLE user_settings (
+    id INT PRIMARY KEY NOT NULL AUTO_INCREMENT,
+    user_id INT NOT NULL UNIQUE,
+    bio TEXT,
+    min_salary INT DEFAULT 0,
+    locations TEXT,
+    skills TEXT,
+    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+    updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+    FOREIGN KEY (user_id) REFERENCES users(id) ON DELETE CASCADE
+);
+
+CREATE TABLE user_interactions (
+    id INT PRIMARY KEY AUTO_INCREMENT,
+    user_id INT,
+    offre_id INT,
+    clicked BOOLEAN DEFAULT FALSE,
+    applied BOOLEAN DEFAULT FALSE,
+    bookmarked BOOLEAN DEFAULT FALSE,
+    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+);

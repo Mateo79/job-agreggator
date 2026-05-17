@@ -1,25 +1,28 @@
 import aiohttp
 import asyncio
 import os
-import aiohttp
 import json
+import datetime
+import aiomysql
 from dotenv import load_dotenv
 from jsonpath_ng.ext import parse
-import datetime
-from datetime import timedelta
 import schedule
-import aiomysql
-
 
 load_dotenv()
-API_KEY = os.getenv('API_KEY')
+
+API_KEY = os.getenv("API_KEY")
+
 DB_CONFIG = {
-    'host': os.getenv('DB_HOST'),
-    'user': os.getenv('DB_USER'),
-    'password': os.getenv('DB_PASSWORD'),
-    'db': os.getenv('DB_NAME')
+    "host": os.getenv("DB_HOST"),
+    "user": os.getenv("DB_USER"),
+    "password": os.getenv("DB_PASSWORD"),
+    "db": os.getenv("DB_NAME"),
+    "autocommit": False
 }
 
+# -----------------------------
+# SAFE JSON PATH
+# -----------------------------
 async def get_val(path, obj):
     try:
         matches = parse(path).find(obj)
@@ -27,210 +30,226 @@ async def get_val(path, obj):
     except:
         return None
 
+
+# -----------------------------
+# REQUEST API
+# -----------------------------
 async def RequestAll():
     url = "https://epi-api.welovedevs.com/v1?page=0&size=100"
+
     headers = {
-        "X-API-Key": f"{API_KEY}",
+        "X-API-Key": API_KEY,
         "accept": "application/json"
     }
-    all_data = []
-    async with aiohttp.ClientSession(headers=headers) as session:
-        await asyncio.sleep(1)
-        async with session.get(url=url) as response:
-            if response.status == 200:
-                data_json = await response.json()
-                totalcount = data_json["totalCount"]
-                pages = (totalcount // 100) + 1
-                print(f"Nombre de posts : {totalcount}")
-                for i in range(pages + 1):
-                    new_url = f"https://epi-api.welovedevs.com/v1?page={i}&size=100"
-                    await asyncio.sleep(1)
-                    async with session.get(url=new_url) as new_response:
-                        if new_response.status == 200:
-                            new_json = await new_response.json()
-                            offers = new_json.get("values", [])                    
-                            for offer in offers:
-                                companyId = await get_val("$.companyId", offer)
-                                Nom_de_la_compagnie = await get_val("$.smallCompany.companyName", offer)
-                                seoAlias = await get_val("$.smallCompany.seoAlias", offer)
-                                type_de_entreprise = await get_val("$.smallCompany.companyTypeExplicit", offer)
-                                secteur_de_entreprise = await get_val("$.smallCompany.sectors", offer)
-                                Ville = await get_val("$.formattedPlaces", offer)
-                                laittude = await get_val("$.lat", offer)
-                                longitude = await get_val("$.lng", offer)
-                                dico_entreprise = {
-                                    "ID_entreprise": companyId,
-                                    "Nom_de_la_compagnie": Nom_de_la_compagnie,
-                                    "seoAlias": seoAlias,
-                                    "type_de_entreprise": type_de_entreprise,
-                                    "secteur_de_entreprise": secteur_de_entreprise,
-                                    "Ville": Ville,
-                                    "latitude": laittude,
-                                    "longitude": longitude
-                                }
-                                creation = offer.get("createdAt")
-                                creation2 = datetime.date.fromtimestamp(creation / 1000000.0).isoformat() if creation else None
-                                Update = offer.get("lastUpdate")
-                                Update2 = datetime.date.fromtimestamp(Update / 1000000.0).isoformat() if Update else None
-                                publishDate = offer.get("publishDate")
-                                publishDate2 = datetime.date.fromtimestamp(publishDate / 1000000.0).isoformat() if publishDate else None
-                                ID_entreprise = await get_val("$.companyId", offer)
-                                Titre = await get_val("$.title", offer)
-                                Description = await get_val("$.descriptionPreview", offer)
-                                Pays_du_poste = await get_val("$.details.locale", offer)
-                                Remote_policy = await get_val("$.details.remotePolicy.daysPerWeek", offer)
-                                Frequency_du_remote = await get_val("$.details.remotePolicy.frequency", offer)
-                                Années_experiences_demandées = await get_val("$.details.requiredExperience", offer)
-                                Salaire_currency = await get_val("$.details.salary.currency", offer)
-                                Salaire_max = await get_val("$.details.salary.max", offer)
-                                Salaire_min = await get_val("$.details.salary.min", offer)
-                                contractTypes = await get_val("$.contractTypes", offer)
-                                recurrence = await get_val("$.details.salary.recurrence", offer)
-                                Type_alegoria = await get_val("$.profession.algoliaKeyword", offer)
-                                Display_name_anglais = await get_val("$.profession.langContent.en.displayName", offer)
-                                Display_name_français = await get_val("$.profession.langContent.fr.displayName", offer)
-                                skills_list = await get_val("$.skillsList", offer)
-                                ranking = await get_val("$.ranking", offer)
-                                nombre_personne_ayant_postuler = await get_val("$.analytics.applications", offer)
-                                nombre_de_personne_ayant_cliquer_sur_le_btn = await get_val("$.analytics.applyBtnClicks", offer)
-                                candidature_reçu_par_le_systeme_ATS = await get_val("$.analytics.atsApplications", offer)
-                                clique_trough_rate = await get_val("$.analytics.ctr",offer)
-                                nombre_totale_de_personnage_ayant_postuler_donc_application_ats = await get_val("$.analytics.totalApplications", offer)
-                                nbr_personne_ayant_postuler_pour_le_distantiel = await get_val("$.analytics.remoteApplications", offer)
-                                nombre_de_visite_total = await get_val("$..visitsCount", offer)
-                                dico_offer = {
-                                    "ID_entreprise": ID_entreprise,
-                                    "Titre": Titre,
-                                    "Type_de_contract" : contractTypes,
-                                    "Description": Description,
-                                    "Date_creation": creation2,
-                                    "Date_de_publication": publishDate2,
-                                    "date_mise_a_jour" : Update2,
-                                    "Pays_du_poste": Pays_du_poste,
-                                    "Remote_policy": Remote_policy,
-                                    "Frequency_du_remote": Frequency_du_remote,
-                                    "Années_experiences_demandées": Années_experiences_demandées ,
-                                    "Salaire_currency": Salaire_currency,
-                                    "Salaire_max": Salaire_max,
-                                    "Salaire_min": Salaire_min,
-                                    "recurrence": recurrence,
-                                    "Type_alegoria": Type_alegoria,
-                                    "Display_name_anglais": Display_name_anglais,
-                                    "Display_name_français": Display_name_français,
-                                    "skills_list": skills_list,
-                                    "ranking": ranking,
-                                    "nombre_personne_ayant_postuler": nombre_personne_ayant_postuler,
-                                    "nombre_de_personne_ayant_cliquer_sur_le_btn": nombre_de_personne_ayant_cliquer_sur_le_btn,
-                                    "candidature_reçu_par_le_systeme_ATS": candidature_reçu_par_le_systeme_ATS,
-                                    "clique_trough_rate": clique_trough_rate,
-                                    "nombre_totale_de_personnage_ayant_postuler_donc_application_ats": nombre_totale_de_personnage_ayant_postuler_donc_application_ats,
-                                    "nbr_personne_ayant_postuler_pour_le_distantiel": nbr_personne_ayant_postuler_pour_le_distantiel,
-                                    "nombre_de_visite_total": nombre_de_visite_total
-                                }
-                                all_data.append({"Entreprise": dico_entreprise, "Offers": dico_offer})   
-                            print(f"{i}")
-                        else:
-                            print(f"{i} : {new_response.status}")
-                with open("data.json", "wt") as f:
-                    json.dump(all_data, f, indent=4, ensure_ascii=False)
-                await save_to_db(all_data)
-                print(f"PITIÉ FONCTIONNE")
-            else:
-                print(f"Erreur : {response.status}")
 
+    all_data = []
+
+    async with aiohttp.ClientSession(headers=headers) as session:
+
+        async with session.get(url) as response:
+
+            if response.status != 200:
+                print("API ERROR:", response.status)
+                return
+
+            data_json = await response.json()
+            totalcount = data_json.get("totalCount", 0)
+            pages = (totalcount // 100) + 1
+
+            print(f"Total offers: {totalcount}")
+
+            for i in range(pages):
+                await asyncio.sleep(1)
+                new_url = f"https://epi-api.welovedevs.com/v1?page={i}&size=100"
+
+                async with session.get(new_url) as r:
+
+                    if r.status != 200:
+                        print(f"Page {i} error:", r.status)
+                        continue
+
+                    data = await r.json()
+                    offers = data.get("values", [])
+
+                    print(f"Page {i} -> {len(offers)} offers")
+
+                    for offer in offers:
+
+                        company_id = await get_val("$.companyId", offer)
+                        company_name = await get_val("$.smallCompany.companyName", offer)
+
+                        if not company_name:
+                            continue
+
+                        entreprise = {
+                            "id": company_id,
+                            "name": company_name,
+                            "seo": await get_val("$.smallCompany.seoAlias", offer),
+                            "type": await get_val("$.smallCompany.companyTypeExplicit", offer),
+                            "sectors": await get_val("$.smallCompany.sectors", offer),
+                            "location": await get_val("$.formattedPlaces", offer),
+                            "lat": await get_val("$.lat", offer),
+                            "lng": await get_val("$.lng", offer)
+                        }
+
+                        offer_data = {
+                            "company_id": company_id,
+                            "title": await get_val("$.title", offer),
+                            "description": await get_val("$.descriptionPreview", offer),
+                            "country": await get_val("$.details.locale", offer),
+                            "remote_days": await get_val("$.details.remotePolicy.daysPerWeek", offer),
+                            "remote_frequency": await get_val("$.details.remotePolicy.frequency", offer),
+                            "experience": await get_val("$.details.requiredExperience", offer),
+                            "currency": await get_val("$.details.salary.currency", offer),
+                            "salary_max": await get_val("$.details.salary.max", offer),
+                            "salary_min": await get_val("$.details.salary.min", offer),
+                            "contract": await get_val("$.contractTypes", offer),
+                            "recurrence": await get_val("$.details.salary.recurrence", offer),
+                            "type": await get_val("$.profession.algoliaKeyword", offer),
+                            "english_name": await get_val("$.profession.langContent.en.displayName", offer),
+                            "french_name": await get_val("$.profession.langContent.fr.displayName", offer),
+                            "skills": await get_val("$.skillsList", offer),
+                            "ranking": await get_val("$.ranking", offer)
+                        }
+
+                        if offer_data["title"] is None:
+                            continue
+
+                        all_data.append({
+                            "entreprise": entreprise,
+                            "offer": offer_data
+                        })
+
+    await save_to_db(all_data)
+
+    with open("data.json", "w", encoding="utf-8") as f:
+        json.dump(all_data, f, indent=4, ensure_ascii=False)
+
+
+# -----------------------------
+# SAVE TO DB
+# -----------------------------
 async def save_to_db(all_data):
+
+    if len(all_data) == 0:
+        print("No data to insert")
+        return
+
     connection = await aiomysql.connect(**DB_CONFIG)
 
     async with connection.cursor() as cur:
 
         for item in all_data:
 
-            entreprise = item["Entreprise"]
-            post = item["Offers"]
+            ent = item["entreprise"]
+            off = item["offer"]
 
-            await cur.execute("""SELECT id FROM entreprises WHERE name = %s""", (entreprise["Nom_de_la_compagnie"],))
+            # ---------------- COMPANY ----------------
+            await cur.execute(
+                "SELECT id FROM entreprises WHERE name=%s",
+                (ent["name"],)
+            )
 
-            existing_company = await cur.fetchone()
+            row = await cur.fetchone()
 
-            if existing_company:
-                internal_company_id = existing_company[0]
-
+            if row:
+                company_id = row[0]
             else:
                 await cur.execute("""
-                    INSERT INTO entreprises (company_id_API,name,seo_alias,company_type,sectors,location,latitude,longitude)
+                    INSERT INTO entreprises
+                    (company_id_API, name, seo_alias, company_type, sectors, location, latitude, longitude)
                     VALUES (%s,%s,%s,%s,%s,%s,%s,%s)
                 """, (
-                    entreprise["ID_entreprise"],entreprise["Nom_de_la_compagnie"],entreprise["seoAlias"], entreprise["type_de_entreprise"],json.dumps(entreprise["secteur_de_entreprise"]),
-                    json.dumps(entreprise["Ville"]),entreprise["latitude"],entreprise["longitude"]
+                    ent["id"],
+                    ent["name"],
+                    ent["seo"],
+                    ent["type"],
+                    json.dumps(ent["sectors"]),
+                    json.dumps(ent["location"]),
+                    ent["lat"],
+                    ent["lng"]
+                ))
+
+                company_id = cur.lastrowid
+
+            # ---------------- OFFER ----------------
+            try:
+                await cur.execute("""
+                    INSERT INTO offres (
+                        company_id,
+                        title,
+                        description,
+                        Type_de_contract,
+                        created_at,
+                        published_at,
+                        updated_at,
+                        country,
+                        remote_days,
+                        remote_frequency,
+                        experience,
+                        salary_min,
+                        salary_max,
+                        salary_currency,
+                        recurrence,
+                        type_alegoria,
+                        english_name,
+                        french_name,
+                        skills,
+                        ranking
                     )
-                )
-
-                internal_company_id = cur.lastrowid
-
-            await cur.execute("""
-                INSERT INTO offres (
+                    VALUES (%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s)
+                """, (
                     company_id,
-                    title,
-                    description,
-                    Type_de_contract,
-                    created_at,
-                    published_at,
-                    updated_at,
-                    country,
-                    remote_days,
-                    remote_frequency,
-                    experience,
-                    salary_min,
-                    salary_max,
-                    salary_currency,
-                    recurrence,
-                    type_alegoria,
-                    english_name,
-                    french_name,
-                    skills,
-                    ranking,
-                    nbr_postulation,
-                    nbr_person_click,
-                    nbr_candidature,
-                    click_through_rate,
-                    nbr_person_postulation,
-                    nbr_person_distanciel,
-                    nbr_visite
-                )
-                VALUES (%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s)""", (
-                internal_company_id, post["Titre"], post["Description"],json.dumps(post["Type_de_contract"]), post["Date_creation"], post["Date_de_publication"], post["date_mise_a_jour"], post["Pays_du_poste"],
-                post["Remote_policy"], post["Frequency_du_remote"], post["Années_experiences_demandées"], post["Salaire_min"],post["Salaire_max"],post["Salaire_currency"],
-                post["recurrence"],post["Type_alegoria"],post["Display_name_anglais"],post["Display_name_français"], json.dumps(post["skills_list"]),post["ranking"],
-                post["nombre_personne_ayant_postuler"], post["nombre_de_personne_ayant_cliquer_sur_le_btn"], post["candidature_reçu_par_le_systeme_ATS"], post["clique_trough_rate"],
-                post["nombre_totale_de_personnage_ayant_postuler_donc_application_ats"], post["nbr_personne_ayant_postuler_pour_le_distantiel"], post["nombre_de_visite_total"]
-                )
-            )
+                    off["title"],
+                    off["description"],
+                    json.dumps(off["contract"]),
+                    None,
+                    None,
+                    None,
+                    off["country"],
+                    off["remote_days"],
+                    off["remote_frequency"],
+                    off["experience"],
+                    off["salary_min"],
+                    off["salary_max"],
+                    off["currency"],
+                    off["recurrence"],
+                    off["type"],
+                    off["english_name"],
+                    off["french_name"],
+                    json.dumps(off["skills"]),
+                    off["ranking"]
+                ))
+
+            except Exception as e:
+                print("Insert offer error:", e)
+                continue
 
         await connection.commit()
 
     connection.close()
+    print("DB updated")
 
+
+# -----------------------------
+# RUN
+# -----------------------------
 def start():
     try:
-        path = "data.json"
-        m_timestamp = os.path.getmtime(path)
-        m_datestamp = datetime.datetime.fromtimestamp(m_timestamp).date()
+        asyncio.run(RequestAll())
+    except Exception as e:
+        print("error:", e)
 
-        current_time = datetime.datetime.now().date()
-        m_datestamp += datetime.timedelta(days=2)
-        print(f'Modified Date/Time:{m_datestamp}, {current_time}')
-        if m_datestamp <= current_time:
-            asyncio.run(RequestAll())
-            print("Téléchargement des données...")
-        else:
-            print("Fichier trop récent prochaine vérification dans 12 heures.")
-    except:
-        print("Fichier non trouvé.")
 
-asyncio.run(RequestAll())
-
+# -----------------------------
+# SCHEDULER
+# -----------------------------
 schedule.every().day.at("12:00").do(start)
 schedule.every().day.at("00:00").do(start)
 
-while True:
-    schedule.run_pending()
+if __name__ == "__main__":
+
+    start()
+
+    while True:
+        schedule.run_pending()

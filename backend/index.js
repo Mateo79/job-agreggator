@@ -47,49 +47,59 @@ function createConnectionWithRetry() {
 
 createConnectionWithRetry();
 
-app.post('/register', (req, res) => {   //routes post register, permet de créer un nouvel utilisateur 
+app.post('/register', (req, res) => {
 
-    if (!req.body) {
-          return res.status(400).json({ msg: "Body manquant" });
+    const { surname, name, email, password } = req.body;
+
+    if (!surname || !name || !email || !password) {
+        return res.status(400).json({
+            msg: "Veuillez renseigner tous les champs"
+        });
     }
 
-    const {surname, name, email, password } = req.body;     //récupère les "futurs" infos de l'utilisateur
-
-    if (!surname || !name || !email || !password) return res.status(400).json({msg: "Veuillez renseigner tous les champs" }); 
-    
-    connection.query("SELECT * FROM users WHERE email = ?", [email], (err, results) => { 
-
-        if (err) {
-          console.error(err);
-          return res.status(500).json({ msg: "Erreur base de données" });
+    connection.query(
+        "SELECT * FROM users WHERE email = ?",
+        [email],
+        (err, results) => {
+            if (err) {
+                return res.status(500).json({
+                    msg: "Erreur base de données"
+                });
+            }
+            if (results.length > 0) {
+                return res.status(400).json({
+                    msg: "Email déjà pris"
+                });
+            }
+            bcrypt.hash(password, 10, (err, hashedPassword) => {
+                if (err) {
+                    return res.status(500).json({
+                        msg: "Erreur hash mot de passe"
+                    });
+                }
+                connection.query(
+                    "INSERT INTO users (surname, name, email, password, roles) VALUES (?, ?, ?, ?, 'user')",
+                    [surname, name, email, hashedPassword],
+                    (err, result) => {
+                        if (err) {
+                            return res.status(500).json({
+                                msg: "Erreur insertion"
+                            });
+                        }
+                        const token = jwt.sign(
+                            { id: result.insertId },
+                            process.env.JWT_SECRET,
+                            { expiresIn: "24h" }
+                        );
+                        return res.status(201).json({
+                            msg: "Utilisateur créé",
+                            token
+                        });
+                    }
+                );
+            });
         }
-
-        if (results.length > 0) return res.status(400).json({msg: "Email déjà prise"}); 
-        
-        
-
-        if (!password) {
-          return res.status(400).json({ msg: "Mot de passe manquant" });
-        }
-        else{
-          bcrypt.hash(password, 10, (err, hashedPassword) => {    //S'il existe pas encore crypter le mdp
-              if (err) return res.status(500).json({ msg: "Erreur lors du hashage du mot de passe" });
-
-              connection.query("INSERT INTO users (surname, name, email, password, roles) VALUES (?, ?, ?, ?, 'user')", [surname, name, email, hashedPassword], (err) => { 
-                  if (err) return res.status(500).json({msg: "Erreur d'insertion", err});
-
-                  const token = jwt.sign(
-                    { id: userId },
-                    process.env.JWT_SECRET,
-                    { expiresIn: "24h" }
-                  );
-
-                  console.log("Yep c'est bon !") 
-                  return res.status(201).json({msg : "Utilisateur crée", "token" : token});
-              })
-          }); 
-        }
-    });
+    );
 });
 
 app.post('/login', (req, res) => {
@@ -149,7 +159,7 @@ app.get("/admin", authenticateToken, (req, res) => {
     })
 });
 
-app.get("/posts", authenticateToken, (req, res) => {
+app.get("/posts", (req, res) => {
   const query = `
     SELECT offres.*, entreprises.name AS company_name, entreprises.location AS company_location
     FROM offres
@@ -182,6 +192,154 @@ app.post("/offers", authenticateToken, (req, res) => {
     })
 });
 
+app.get("/getsettings", authenticateToken, (req, res) => {
+    const userId = req.user.id;
+
+    connection.query(
+        "SELECT * FROM user_settings WHERE user_id = ?",
+        [userId],
+        (err, results) => {
+            if (err) {
+                return res.status(500).json({
+                    msg: "Erreur base de données",
+                    err
+                });
+            }
+
+            if (results.length === 0) {
+                return res.status(200).json({
+                    bio: "",
+                    min_salary: 0,
+                    locations: []
+                });
+            }
+
+            const settings = results[0];
+
+            return res.status(200).json({
+                bio: settings.bio || "",
+                skills: settings.skills || "",
+                min_salary: settings.min_salary || 0,
+                locations: settings.locations
+                    ? JSON.parse(settings.locations)
+                    : []
+            });
+        }
+    );
+});
+
+app.post("/savesettings", authenticateToken, (req, res) => {
+
+    const userId = req.user.id;
+
+    const {
+        bio,
+        locations,
+        minSalary,
+        skills
+    } = req.body;
+
+    console.log(req.body);
+
+    connection.query(
+        `
+        INSERT INTO user_settings
+        (user_id, bio, min_salary, locations, skills)
+
+        VALUES (?, ?, ?, ?, ?)
+
+        ON DUPLICATE KEY UPDATE
+            bio = VALUES(bio),
+            min_salary = VALUES(min_salary),
+            locations = VALUES(locations),
+            skills = VALUES(skills)
+        `,
+        [
+            userId,
+            bio || "",
+            minSalary || 0,
+            JSON.stringify(locations || []),
+            skills || ""
+        ],
+        (err) => {
+
+            if (err) {
+
+                console.error("MYSQL SETTINGS ERROR :", err);
+
+                return res.status(500).json({
+                    msg: "Erreur insertion",
+                    err
+                });
+
+            }
+
+            return res.status(200).json({
+                msg: "Settings sauvegardés"
+            });
+
+        }
+    );
+
+});
+
+app.get("/recommendations", authenticateToken, (req, res) => {
+
+  const userId = req.user.id;
+
+  const query = `
+    SELECT offres.*, entreprises.name AS company_name, entreprises.location AS company_location
+    FROM offres
+    LEFT JOIN entreprises ON offres.company_id = entreprises.id
+  `;
+
+  connection.query(query, (err, jobs) => {
+    if (err) return res.status(500).json({ msg: "DB error" });
+
+    connection.query(
+      "SELECT * FROM user_settings WHERE user_id = ?",
+      [userId],
+      (err2, settings) => {
+
+        const user = settings[0] || {};
+
+        const enriched = jobs.map(job => {
+
+          let score = 0;
+
+          if (user.skills && job.skills) {
+            const userSkills = user.skills.toLowerCase();
+            const jobSkills = job.skills.toLowerCase();
+
+            const overlap = userSkills.split(",")
+              .filter(s => jobSkills.includes(s.trim())).length;
+
+            score += overlap * 3;
+          }
+          if (user.min_salary && job.salary_min) {
+            if (parseInt(job.salary_min) >= user.min_salary) {
+              score += 2;
+            }
+          }
+          if (user.locations && job.company_location) {
+            if (job.company_location.includes(user.locations)) {
+              score += 2;
+            }
+          }
+
+          return {
+            ...job,
+            score
+          };
+        });
+
+        res.json(enriched.sort((a, b) => b.score - a.score));
+      }
+    );
+  });
+});
+
 app.listen(port, "0.0.0.0", () => { 
     console.log("Serveur est en ligne !") 
 })
+

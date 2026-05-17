@@ -5,18 +5,41 @@ import JobDetailPage from './pages/JobDetailPage';
 import Login from './pages/Login';
 import Register from './pages/Register';
 import SettingsPage from './pages/SettingsPage';
-
+import ProtectedRoute from './components/ProtectedRoutes';
 
 function App() {
   return (
     <Router>
       <Routes>
         <Route path="/" element={<LandingPage />} />
-        <Route path="/offres" element={<AllJobsPage />} />
-        <Route path="/job/:id" element={<JobDetailPage />} />
+        <Route
+          path="/offres"
+          element={
+            <ProtectedRoute>
+              <AllJobsPage />
+            </ProtectedRoute>
+          }
+        />
+
+        <Route
+          path="/settings"
+          element={
+            <ProtectedRoute>
+              <SettingsPage />
+            </ProtectedRoute>
+          }
+        />
+        <Route
+          path="/job/:id"
+          element={
+            <ProtectedRoute>
+              <JobDetailPage />
+            </ProtectedRoute>
+          }
+        />
         <Route path="/login" element={<Login />} />
         <Route path="/register" element={<Register />} />
-        <Route path="/settings" element={<SettingsPage />} />
+
       </Routes>
     </Router>
   );

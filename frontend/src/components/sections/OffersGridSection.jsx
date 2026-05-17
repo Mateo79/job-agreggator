@@ -12,7 +12,7 @@ export default function OffersGridSection({ filters }) {
   useEffect(() => {
     const token = localStorage.getItem('token');
 
-    fetch(`${import.meta.env.VITE_API_URL}/posts`, {
+    fetch(`${import.meta.env.VITE_API_URL}/recommendations`, {
       headers: {
         Authorization: `Bearer ${token}`
       }
@@ -30,14 +30,16 @@ export default function OffersGridSection({ filters }) {
       job.company_name?.toLowerCase().includes(filters.search.toLowerCase());
 
     const matchType =
-      filters.type === 'all' || job.Type_de_contract === filters.type;
+      filters.type === 'all' ||
+      job.Type_de_contract === filters.type;
 
     const matchLoc =
       filters.location === 'all' ||
       job.company_location?.toLowerCase().includes(filters.location.toLowerCase());
 
     return matchSearch && matchType && matchLoc;
-  });
+  })
+  .sort((a, b) => b.score - a.score);
 
   const totalPages = Math.ceil(filteredJobs.length / itemsPerPage);
 

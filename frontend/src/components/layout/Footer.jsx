@@ -1,6 +1,7 @@
 import { motion } from 'framer-motion';
 import { CiTwitter } from "react-icons/ci";
 import { HiMiniLink } from "react-icons/hi2";
+import Logo from '/Logo_Git_Your_Job_Without_Text.png';
 
 export default function Footer() {
   return (
@@ -11,8 +12,8 @@ export default function Footer() {
           {/* Logo + Description + Réseaux */}
           <div className="md:col-span-2">
             <div className="flex items-center gap-2 mb-4">
-              <div className="w-8 h-8 bg-blue-600 rounded-lg flex items-center justify-center text-lg">🚀</div>
-              <span className="text-xl font-bold text-white">JOB</span>
+              <div className="w-8 h-8 bg-blue-600 rounded-lg flex items-center justify-center text-lg"><img src={Logo} alt = "Logo Git Your Job"></img></div>
+              <span className="text-xl font-bold text-white">GIT YOUR JOB</span>
             </div>
 
             <p className="text-sm mb-4">La plateforme de recherche d'emploi transparente et respectueuse des candidats.</p>
