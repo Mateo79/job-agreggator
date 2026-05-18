@@ -131,10 +131,20 @@ Via un script python, on vient récupérer toutes les informations de L'API
 
 - Avantage : 
 
-### AI choices
+### Choix sur l'intelligence artificielle
 
 
-### Security choices
+### Choix pour la sécurité du projet
 
 
 ### CI choices
+
+### Alternatives rejetées
+
+Durant le projet, nous avons réfléchi à différentes manières de développer notre résultat. Certaines étaient utiles et précieuse pour notre avancée, et d'autres ne correspondait pas à ce que nous recherchions pour différentes raisons. 
+
+- Prisma : Au départ, notre base de données devait être faite via l'outil Prisma. Cependant, connecter au reste du projet était fastidieux et nous avons préféré du Mysql, bien plus simple à utiliser et à introduire dans notre solution. 
+
+- MongoDB : Fonctionnant avec Python, et au vu du fait que les requêtes vers l'API WeLoveDevs étaient faite en Python, nous avions d'abord, à la suite de l'échec de Prisma, réfléchi à cette alternative. Cependant, cela nous aurait contraint de faire l'entièrté du Backend en Python. Ce qui ne nous à pas du tout plu et convaincu.
+
+- 
