@@ -83,6 +83,17 @@ Nous avons mis en place un système de recommandation basé sur le traitement du
 
 ## Data choices
 
+L'élément centrale de ce projet ce trouve dans cette partie. Elle y décrit le script Python utilisé pour récupérer les offres depuis l’API WeLoveDevs, les transformer, puis les stocker en base de données MySQL.
+Notre objectif est de construire un pipeline automatisé capable de récupérer des offres d’emploi paginées, normaliser les données et éviter les doublons côté entreprise
+
+Nous avons mis en place ce script pour résoudre plusieurs problèmes :
+- Les données d’offres d’emploi changent fréquemment
+Nous avons donc besoin d’une base locale rapide et structurée. L’API externe n’est pas directement optimisée pour toutes les requêtes frontend
+Nous voulons éviter les appels API en temps réel côté utilisateur. Ce script agit donc comme un ETL (Extract - Transform - Load) simplifié.
+
+Le script utilise dotenv pour sécuriser les informations sensibles comme la clé API ou encore les identifiants MySQL. Cela permet de ne jamais hardcoder les secrets dans le code, puis de pouvoir récupération de manière sécurisée les données dans un JSON.
+
+Cela permet pas mal d'avantage. D'abord, une architecture simple et lisible, mais surtout une gestion asynchrone mais surtout une automatisation complète. Elle a tout de mène ses défault : Une forte dépendance envers l’API WeLoveDevs et pas de cache intelligent.
 
 
 ### Strategie d'integration de l'API WeLoveDevs
