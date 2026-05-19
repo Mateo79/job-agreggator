@@ -20,43 +20,61 @@ SELECT
     user_settings.locations,
     user_settings.min_salary,
     user_settings.skills
+
 FROM users
+
 LEFT JOIN user_settings
 ON users.id = user_settings.user_id
 """
 
 jobs_query = """
 SELECT
-    id,
-    title,
-    description,
-    skills,
-    experience,
-    salary_min,
-    country,
-    Type_de_contract
+    offres.id,
+    offres.title,
+    offres.description,
+    offres.skills,
+    offres.experience,
+    offres.salary_min,
+    offres.country,
+    offres.Type_de_contract,
+
+    entreprises.name AS company_name,
+    entreprises.location AS company_location
+
 FROM offres
+
+LEFT JOIN entreprises
+ON offres.company_id = entreprises.id
 """
 
 users_df = pd.read_sql(users_query, db)
 jobs_df = pd.read_sql(jobs_query, db)
-
 users_df = users_df.fillna("")
 jobs_df = jobs_df.fillna("")
 
+users_df["min_salary"] = pd.to_numeric(
+    users_df["min_salary"],
+    errors="coerce"
+).fillna(0)
+
+jobs_df["salary_min"] = pd.to_numeric(
+    jobs_df["salary_min"],
+    errors="coerce"
+).fillna(0)
+
 users_df["profile"] = (
-    users_df["bio"] + " " +
-    users_df["skills"] + " " +
-    users_df["degrees"] + " " +
-    users_df["experience"] + " " +
-    users_df["english_name"]
+    users_df["bio"].astype(str) + " " +
+    users_df["skills"].astype(str) + " " +
+    users_df["degrees"].astype(str) + " " +
+    users_df["experience"].astype(str) + " " +
+    users_df["english_name"].astype(str)
 )
 
 jobs_df["job_profile"] = (
-    jobs_df["title"] + " " +
-    jobs_df["description"] + " " +
-    jobs_df["skills"] + " " +
-    jobs_df["experience"]
+    jobs_df["title"].astype(str) + " " +
+    jobs_df["description"].astype(str) + " " +
+    jobs_df["skills"].astype(str) + " " +
+    jobs_df["experience"].astype(str)
 )
 
 vectorizer = TfidfVectorizer(
@@ -64,10 +82,19 @@ vectorizer = TfidfVectorizer(
     max_features=5000
 )
 
-vectorizer.fit(pd.concat([users_df["profile"], jobs_df["job_profile"]]))
+vectorizer.fit(
+    pd.concat([
+        users_df["profile"],
+        jobs_df["job_profile"]
+    ])
+)
+
+# ---------------- VECTORIZE ----------------
 
 user_vectors = vectorizer.transform(users_df["profile"])
 job_vectors = vectorizer.transform(jobs_df["job_profile"])
+
+# ---------------- SAVE MODEL ----------------
 
 with open("Recommendation.pkl", "wb") as f:
     pickle.dump({
@@ -78,4 +105,4 @@ with open("Recommendation.pkl", "wb") as f:
         "jobs_df": jobs_df
     }, f)
 
-print("Model saved: recommender.pkl")
+print("Recommendation model saved")

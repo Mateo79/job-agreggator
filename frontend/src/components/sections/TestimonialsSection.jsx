@@ -1,6 +1,9 @@
 import { motion } from 'framer-motion';
 import { useCountUp } from '../../hooks/useCountUp';
 import SectionWrapper from '../ui/SectionWrapper';
+import { IoPersonOutline } from "react-icons/io5";
+import { FaMagnifyingGlass } from "react-icons/fa6";
+import { PiBuildingApartmentLight } from "react-icons/pi";
 
 export default function TestimonialsSection() {
   const offersCount = useCountUp(500, 1600, true);
@@ -83,7 +86,7 @@ export default function TestimonialsSection() {
                 whileHover={{ x: 4 }}
                 className="flex items-center gap-3"
               >
-                <div className="w-10 h-10 bg-blue-500 rounded-lg flex items-center justify-center text-lg">🔍</div>
+                <div className="w-10 h-10 bg-blue-500 rounded-lg flex items-center justify-center text-lg"><FaMagnifyingGlass /></div>
                 <div>
                   <p className="text-2xl font-bold">+{offersCount}</p>
                   <p className="text-sm text-blue-200">Offres disponibles</p>
@@ -98,7 +101,7 @@ export default function TestimonialsSection() {
                 whileHover={{ x: 6 }}
                 className="flex items-center gap-3"
               >
-                <div className="w-10 h-10 bg-blue-500 rounded-lg flex items-center justify-center text-lg">👥</div>
+                <div className="w-10 h-10 bg-blue-500 rounded-lg flex items-center justify-center text-lg"><IoPersonOutline /></div>
                 <div>
                   <p className="text-2xl font-bold">+{usersCount}</p>
                   <p className="text-sm text-blue-200">Candidats inscrits</p>
@@ -113,7 +116,7 @@ export default function TestimonialsSection() {
                 whileHover={{ scale: 1.03 }}
                 className="flex items-center gap-3"
               >
-                <div className="w-10 h-10 bg-blue-500 rounded-lg flex items-center justify-center text-lg">🏢</div>
+                <div className="w-10 h-10 bg-blue-500 rounded-lg flex items-center justify-center text-lg"><PiBuildingApartmentLight /></div>
                 <div>
                   <p className="text-2xl font-bold">+{partnersCount}</p>
                   <p className="text-sm text-blue-200">Entreprises partenaires</p>

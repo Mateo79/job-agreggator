@@ -13,7 +13,6 @@ export default function SettingsJobPrefsSection() {
       <p className="text-sm text-gray-500 mb-4">Coche les types de contrats qui t'intéressent. Les offres correspondantes seront prioritaires.</p>
       
       <div className="grid grid-cols-2 md:grid-cols-3 gap-3">
-        {/* CDI avec un delay */}
         <motion.label
           initial={{ opacity: 0, y: 28 }}
           animate={{ opacity: 1, y: 0 }}
@@ -24,7 +23,6 @@ export default function SettingsJobPrefsSection() {
           <span className="text-sm text-gray-700">CDI</span>
         </motion.label>
 
-        {/* CDD avec un delay différent */}
         <motion.label
           initial={{ opacity: 0, y: 35 }}
           animate={{ opacity: 1, y: 0 }}
@@ -35,7 +33,6 @@ export default function SettingsJobPrefsSection() {
           <span className="text-sm text-gray-700">CDD</span>
         </motion.label>
 
-        {/* Stage (pour une potencielle recherche) */}
         <motion.label
           initial={{ opacity: 0, y: 30 }}
           animate={{ opacity: 1, y: 0 }}
@@ -46,7 +43,6 @@ export default function SettingsJobPrefsSection() {
           <span className="text-sm text-gray-700">Stage</span>
         </motion.label>
 
-        {/* Freelance, en variant le style pour marquer une différence */}
         <label
           className={`flex items-center gap-2 px-3 py-2 rounded-lg border cursor-pointer transition ${jobTypes.freelance ? 'bg-blue-50 border-blue-300' : 'bg-gray-50 border-gray-200 hover:border-blue-200'}`}
         >
@@ -54,7 +50,6 @@ export default function SettingsJobPrefsSection() {
           <span className="text-sm text-gray-700">Freelance</span>
         </label>
 
-        {/* Alternance */}
         <motion.label
           initial={{ opacity: 0, y: 40 }}
           animate={{ opacity: 1, y: 0 }}

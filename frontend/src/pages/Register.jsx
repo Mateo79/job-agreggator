@@ -14,7 +14,6 @@ export default function Register() {
         <RegisterFormSection />
         <RegisterHeroSection />
       </main>
-      <ScrollNav />
     </div>
   );
 }

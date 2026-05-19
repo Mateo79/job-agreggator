@@ -17,16 +17,15 @@ export default function Dashboard() {
         <DashboardStatsSection />
         <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
           <div className="lg:col-span-2 space-y-8">
-            <DashboardRecentApplicationsSection />
-            <DashboardRecommendationsSection />
+            <DashboardRecentApplicationsSection />  
           </div>
           <div className="space-y-8">
             <DashboardQuickActionsSection />
           </div>
         </div>
+        <DashboardRecommendationsSection />
       </main>
       <Footer />
-      <ScrollNav />
     </div>
   );
 }

@@ -5,14 +5,18 @@ import SectionWrapper from '../components/ui/SectionWrapper';
 import OffersHeaderSection from '../components/sections/OffersHeaderSection';
 import OffersFilterSection from '../components/sections/OffersFilterSection';
 import OffersGridSection from '../components/sections/OffersGridSection';
+
 export default function AllJobsPage() {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
+  
   const [filters, setFilters] = useState({
     search: '',
     type: 'all',
     location: 'all'
   });
+
   const [currentPage, setCurrentPage] = useState(1);
+
   return (
     <div className="min-h-screen bg-gradient-to-br from-gray-50 via-blue-50/40 to-gray-100">
       <Header
@@ -41,7 +45,6 @@ export default function AllJobsPage() {
           </div>
         </SectionWrapper>
       </main>
-
       <Footer />
     </div>
   );

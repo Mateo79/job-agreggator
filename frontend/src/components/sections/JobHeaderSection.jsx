@@ -1,9 +1,22 @@
 import { motion } from 'framer-motion';
 import { Link } from 'react-router-dom';
 import { BiArrowBack } from "react-icons/bi";
+import { IoBriefcaseOutline } from "react-icons/io5";
+import { CiLocationOn } from "react-icons/ci";
+import { TbUserDollar } from "react-icons/tb";
+import { FaUserTie } from "react-icons/fa6";
+import { IoHomeOutline } from "react-icons/io5";
 
+export default function JobHeaderSection({ job }) {
+  const initials = job?.company_name?.slice(0, 2).toUpperCase() || '??';
 
-export default function JobHeaderSection() {
+  const salary =
+    job?.salary_min && job?.salary_max
+      ? `${job.salary_min} – ${job.salary_max} ${job?.salary_currency || '€'}`
+      : job?.salary_min
+      ? `À partir de ${job.salary_min} ${job?.salary_currency || '€'}`
+      : null;
+
   return (
     <motion.div 
       initial={{ opacity: 0, y: 25 }} 
@@ -18,7 +31,6 @@ export default function JobHeaderSection() {
         Retour aux offres
       </Link>
       
-      {/* Affichage du titre et du logo avec un délais */}
       <motion.div 
         initial={{ opacity: 0, y: 35 }} 
         whileInView={{ opacity: 1, y: 0 }} 
@@ -26,14 +38,15 @@ export default function JobHeaderSection() {
         transition={{ delay: 0.2 }} 
         className="flex flex-col sm:flex-row items-start gap-6"
       >
-        <div className="w-20 h-20 bg-blue-100 rounded-2xl flex items-center justify-center text-blue-600 text-2xl font-bold shadow-inner">TC</div>
+        <div className="w-20 h-20 bg-blue-100 rounded-2xl flex items-center justify-center text-blue-600 text-2xl font-bold shadow-inner">
+          {initials}
+        </div>
         <div className="flex-1">
-          <h1 className="text-3xl font-bold text-gray-900 mb-2">Développeur Fullstack React</h1>
-          <p className="text-lg text-blue-600 font-medium">TechCorp Solutions</p>
+          <h1 className="text-3xl font-bold text-gray-900 mb-2">{job?.title || '—'}</h1>
+          <p className="text-lg text-blue-600 font-medium">{job?.company_name || '—'}</p>
         </div>
       </motion.div>
 
-      {/* Ajout d'un effet cascade pour les tags */}
       <motion.div 
         initial={{ opacity: 0, y: 30 }} 
         whileInView={{ opacity: 1, y: 0 }} 
@@ -41,9 +54,41 @@ export default function JobHeaderSection() {
         transition={{ delay: 0.45 }} 
         className="flex flex-wrap gap-3 mt-6"
       >
-        <span className="px-4 py-1.5 bg-blue-50 text-blue-700 rounded-full text-sm font-semibold">💼 CDI</span>
-        <span className="px-4 py-1.5 bg-gray-100 text-gray-600 rounded-full text-sm font-medium">📍 Paris (Hybride)</span>
-        <span className="px-4 py-1.5 bg-green-50 text-green-700 rounded-full text-sm font-medium">💰 45k€ - 55k€</span>
+        {job?.Type_de_contract && (
+          <span className="px-4 py-1.5 bg-blue-50 text-blue-700 rounded-full text-sm font-semibold">
+            <div className='flex items-center gap-1'>
+              <IoBriefcaseOutline size={15}/> {job.Type_de_contract}
+            </div>
+          </span>
+        )}
+        {job?.company_location && (
+          <span className="px-4 py-1.5 bg-gray-100 text-gray-600 rounded-full text-sm font-medium">
+            <div className='flex items-center gap-1'>
+              <CiLocationOn color={"blue"} size={20}/> {job.company_location}
+            </div>
+          </span>
+        )}
+        {job?.remote_days && (
+          <span className="px-4 py-1.5 bg-purple-50 text-purple-700 rounded-full text-sm font-medium">
+            <div className='flex items-center gap-1'>
+              <IoHomeOutline size={15}/> {job.remote_days} jours de remote
+            </div>
+          </span>
+        )}
+        {salary && (
+          <span className="px-4 py-1.5 bg-green-50 text-green-700 rounded-full text-sm font-medium">
+            <div className='flex items-center gap-1'>
+              <TbUserDollar size={20}/> {salary}
+            </div>
+          </span>
+        )}
+        {job?.experience && (
+          <span className="px-4 py-1.5 bg-orange-50 text-orange-700 rounded-full text-sm font-medium">
+            <div className='flex items-center gap-1'>
+              <FaUserTie size={15}/> {job.experience} ans d'experience
+            </div>
+          </span>
+        )}
       </motion.div>
     </motion.div>
   );
