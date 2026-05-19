@@ -17,7 +17,6 @@ export default function ResetPassword() {
                 <ResetPasswordFormSection token={token} onSuccess={() => navigate('/login')} />
             </main>
             <Footer />
-            <ScrollNav />
         </div>
     );
 }

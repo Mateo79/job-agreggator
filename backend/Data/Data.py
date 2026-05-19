@@ -1,3 +1,7 @@
+# -----------------------------
+# CONFIG
+# -----------------------------
+
 import aiohttp
 import asyncio
 import os
@@ -23,6 +27,7 @@ DB_CONFIG = {
 # -----------------------------
 # SAFE JSON PATH
 # -----------------------------
+
 async def get_val(path, obj):
     try:
         matches = parse(path).find(obj)
@@ -30,10 +35,10 @@ async def get_val(path, obj):
     except:
         return None
 
-
 # -----------------------------
 # REQUEST API
 # -----------------------------
+
 async def RequestAll():
     url = "https://epi-api.welovedevs.com/v1?page=0&size=100"
 
@@ -124,7 +129,6 @@ async def RequestAll():
 
     with open("data.json", "w", encoding="utf-8") as f:
         json.dump(all_data, f, indent=4, ensure_ascii=False)
-
 
 # -----------------------------
 # SAVE TO DB
@@ -230,7 +234,6 @@ async def save_to_db(all_data):
     connection.close()
     print("DB updated")
 
-
 # -----------------------------
 # RUN
 # -----------------------------
@@ -240,16 +243,5 @@ def start():
     except Exception as e:
         print("error:", e)
 
-
-# -----------------------------
-# SCHEDULER
-# -----------------------------
-schedule.every().day.at("12:00").do(start)
-schedule.every().day.at("00:00").do(start)
-
 if __name__ == "__main__":
-
     start()
-
-    while True:
-        schedule.run_pending()

@@ -1,7 +1,7 @@
 import { useState } from 'react';
+import { useLocation, useNavigate } from "react-router-dom";
 import { motion, AnimatePresence } from 'framer-motion';
 import { RxHamburgerMenu, RxCross1 } from "react-icons/rx";
-import { useNavigate } from 'react-router-dom';
 import ProfileDropdown from '../sections/ProfileDropdown';
 import Logo from '/Logo_Git_Your_Job_Without_Text.png';
 
@@ -11,7 +11,16 @@ export default function Header({
   onNavigate
 }) {
   const [isProfileOpen, setIsProfileOpen] = useState(false);
+  const location = useLocation();
   const navigate = useNavigate();
+  const target = location.pathname === "/dashboard" ? "/#" : "/dashboard";
+
+  const handleClick = (e) => {
+    e.preventDefault();
+    navigate(target);
+    onNavigate?.("hero");
+  };
+
   const handleLogout = async () => {
     try {
       const token = localStorage.getItem("token");
@@ -37,15 +46,15 @@ export default function Header({
         <div className="flex items-center justify-between h-16">
 
           {/* Logo */}
-          <a href="/#">
+          <a href={target} onClick={handleClick}>
             <motion.div
               whileHover={{ scale: 1.07 }}
               className="flex items-center gap-2 cursor-pointer"
-              onClick={() => onNavigate?.('hero')}
             >
               <div className="w-10 h-10 bg-white rounded-lg flex items-center justify-center text-2xl">
-                <img src={Logo} alt = "Logo Git Your Job"></img>
-              </div>  
+                <img src={Logo} alt="Logo Git Your Job" />
+              </div>
+        
               <span className="text-xl font-bold text-white">
                 Git Your Job
               </span>

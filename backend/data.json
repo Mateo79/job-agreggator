@@ -1,0 +1,4156 @@
+[
+    {
+        "entreprise": {
+            "id": "qzoUORv54tPiZ8yQBlFU0zIMrq12",
+            "name": "Le Cab by WeLoveDevs",
+            "seo": "le-cab-by-welovedevs",
+            "type": "consultiung_company",
+            "sectors": [
+                "B_B",
+                "SAAS",
+                "Human_Resources"
+            ],
+            "location": [
+                "France"
+            ],
+            "lat": null,
+            "lng": null
+        },
+        "offer": {
+            "company_id": "qzoUORv54tPiZ8yQBlFU0zIMrq12",
+            "title": "Principal Software Engineer Python en startup - Full remote 75/90K",
+            "description": "Description🚀 **Rejoins Mergify en tant que Principal Software Engineer expert Python**  \n  \n**Rémunération brute annuelle : 75k€ à 90k€ en full remote  \nStatut cadre au forfait  \n  \nAvantages : Flexibilité horaire, Full Remote, Tickets Restaurants, BSPCE**  \n  \n  \n🏗️ **L'entreprise : un produit par les techs pour les techs  \n  \nMergify** révolutionne la manière dont les ingénieurs logiciels gère",
+            "country": null,
+            "remote_days": null,
+            "remote_frequency": "fullTime",
+            "experience": 8,
+            "currency": "€",
+            "salary_max": 90,
+            "salary_min": 75,
+            "contract": [
+                "permanent"
+            ],
+            "recurrence": "year",
+            "type": "fullstack",
+            "english_name": "Fullstack developer",
+            "french_name": "Développeur.euse Full stack",
+            "skills": [
+                {
+                    "name": "Python",
+                    "value": 50.0
+                },
+                {
+                    "name": "Typescript",
+                    "value": 50.0
+                },
+                {
+                    "name": "Bootstrap",
+                    "value": 50.0
+                },
+                {
+                    "name": "Docker",
+                    "value": 50.0
+                },
+                {
+                    "name": "Github",
+                    "value": 50.0
+                },
+                {
+                    "name": "PostgreSQL",
+                    "value": 50.0
+                },
+                {
+                    "name": "React",
+                    "value": 50.0
+                },
+                {
+                    "name": "Redis",
+                    "value": 50.0
+                }
+            ],
+            "ranking": 10
+        }
+    },
+    {
+        "entreprise": {
+            "id": "qzoUORv54tPiZ8yQBlFU0zIMrq12",
+            "name": "Le Cab by WeLoveDevs",
+            "seo": "le-cab-by-welovedevs",
+            "type": "consultiung_company",
+            "sectors": [
+                "B_B",
+                "SAAS",
+                "Human_Resources"
+            ],
+            "location": [
+                "Rennes, France"
+            ],
+            "lat": null,
+            "lng": null
+        },
+        "offer": {
+            "company_id": "qzoUORv54tPiZ8yQBlFU0zIMrq12",
+            "title": "Lead Software Engineer Fullstack (Node & Vue) 45/60K hybride à Rennes",
+            "description": "🎯L'entrepriseCYIM fondée en 2001, se positionne à l'avant-garde du numérique au service des sociétés savantes de spécialité médicale. Notre mission est d'accompagner ces institutions prestigieuses dans leur transition numérique, en leur fournissant des services informatiques adaptés à leurs besoins spécifiques.  \n**Nos Services Clés :****Gestion d'Événements :** Nous fournissons des plateformes c",
+            "country": null,
+            "remote_days": 2,
+            "remote_frequency": "hybrid",
+            "experience": 6,
+            "currency": "€",
+            "salary_max": 60,
+            "salary_min": 55,
+            "contract": [
+                "permanent"
+            ],
+            "recurrence": "year",
+            "type": "fullstack",
+            "english_name": "Fullstack developer",
+            "french_name": "Développeur.euse Full stack",
+            "skills": [
+                {
+                    "name": "NodeJS",
+                    "value": 50.0
+                },
+                {
+                    "name": "Anglais",
+                    "value": 50.0
+                },
+                {
+                    "name": "Gestion de projet",
+                    "value": 50.0
+                },
+                {
+                    "name": "Management",
+                    "value": 50.0
+                },
+                {
+                    "name": "React",
+                    "value": 50.0
+                },
+                {
+                    "name": "Typescript",
+                    "value": 50.0
+                }
+            ],
+            "ranking": 10
+        }
+    },
+    {
+        "entreprise": {
+            "id": "qzoUORv54tPiZ8yQBlFU0zIMrq12",
+            "name": "Le Cab by WeLoveDevs",
+            "seo": "le-cab-by-welovedevs",
+            "type": "consultiung_company",
+            "sectors": [
+                "B_B",
+                "SAAS",
+                "Human_Resources"
+            ],
+            "location": [
+                "Paris, France"
+            ],
+            "lat": null,
+            "lng": null
+        },
+        "offer": {
+            "company_id": "qzoUORv54tPiZ8yQBlFU0zIMrq12",
+            "title": "Fullstack Software Engineer Saas (Symfony & React) 50/65K full remote",
+            "description": "Description**🚀Rejoins Octorenov pour donner du sens à ta carrière !**  \n  \nOctorenov, une jeune pousse dynamique, qui a vu le jour il y a un an. Filiale de la société NeedHelp, qui opère depuis 2014, Octorenov s'appuie sur son expertise dans le développement d'applications SaaS pour être rapidement opérationnelle.  \n  \nLe produit est un outil de suivi dédié au suivi des prestations d'installation",
+            "country": null,
+            "remote_days": 3,
+            "remote_frequency": "hybrid",
+            "experience": 8,
+            "currency": "€",
+            "salary_max": 65,
+            "salary_min": 50,
+            "contract": [
+                "permanent"
+            ],
+            "recurrence": "year",
+            "type": "fullstack",
+            "english_name": "Fullstack developer",
+            "french_name": "Développeur.euse Full stack",
+            "skills": [
+                {
+                    "name": "Symfony",
+                    "value": 50.0
+                },
+                {
+                    "name": "DDD",
+                    "value": 50.0
+                },
+                {
+                    "name": "PHP",
+                    "value": 50.0
+                },
+                {
+                    "name": "React",
+                    "value": 50.0
+                },
+                {
+                    "name": "Github",
+                    "value": 50.0
+                },
+                {
+                    "name": "Gitlab",
+                    "value": 50.0
+                },
+                {
+                    "name": "Docker",
+                    "value": 50.0
+                },
+                {
+                    "name": "Javascript",
+                    "value": 50.0
+                },
+                {
+                    "name": "Jira",
+                    "value": 50.0
+                },
+                {
+                    "name": "Notion",
+                    "value": 50.0
+                },
+                {
+                    "name": "PostgreSQL",
+                    "value": 50.0
+                },
+                {
+                    "name": "Slack",
+                    "value": 50.0
+                },
+                {
+                    "name": "Typescript",
+                    "value": 50.0
+                }
+            ],
+            "ranking": 10
+        }
+    },
+    {
+        "entreprise": {
+            "id": "V7ZCnmC525dlzVcy9NwRiGFg5AF3",
+            "name": "Seedfence",
+            "seo": "seedfence",
+            "type": "startup",
+            "sectors": [
+                "Security",
+                "B_B",
+                "SAAS",
+                "Aerospace_Defense"
+            ],
+            "location": [
+                "France"
+            ],
+            "lat": null,
+            "lng": null
+        },
+        "offer": {
+            "company_id": "V7ZCnmC525dlzVcy9NwRiGFg5AF3",
+            "title": "Tech Lead - Full Stack Web (Cybersécurité)",
+            "description": "Descriptif du poste\nNous recherchons un·e Développeur·se Full Stack Web Senior pour prendre en charge les développements autour de notre Manager central, véritable plateforme de gestion d'agents de détection d'attaques XDR et de réponse sur incident de sécurité ciblant les systèmes embarqués et les terminaux mobiles.\nVotre terrain de jeu : Python/Flask, React, Figma, PostgreSQL, OpenSearch, WASM, ",
+            "country": "fr",
+            "remote_days": 3,
+            "remote_frequency": "hybrid",
+            "experience": 3,
+            "currency": "€",
+            "salary_max": 85,
+            "salary_min": 45,
+            "contract": [
+                "permanent"
+            ],
+            "recurrence": "year",
+            "type": "tech-lead",
+            "english_name": "Tech Lead",
+            "french_name": "Tech Lead",
+            "skills": [
+                {
+                    "name": "Python",
+                    "value": 50.0
+                },
+                {
+                    "name": "Flask",
+                    "value": 50.0
+                },
+                {
+                    "name": "React",
+                    "value": 50.0
+                },
+                {
+                    "name": "PostgreSQL",
+                    "value": 50.0
+                },
+                {
+                    "name": "Elasticsearch",
+                    "value": 50.0
+                },
+                {
+                    "name": "Figma",
+                    "value": 50.0
+                },
+                {
+                    "name": "Docker",
+                    "value": 50.0
+                },
+                {
+                    "name": "Kubernetes",
+                    "value": 50.0
+                },
+                {
+                    "name": "WebAssembly (WASM)",
+                    "value": 50.0
+                }
+            ],
+            "ranking": 10
+        }
+    },
+    {
+        "entreprise": {
+            "id": "wRSsPwMWZXbxdMj3TyYGBIa6uZC3",
+            "name": "Insitoo Freelances",
+            "seo": "insitoo-freelance",
+            "type": "service_company",
+            "sectors": [
+                "Services"
+            ],
+            "location": [
+                "Bordeaux, France"
+            ],
+            "lat": null,
+            "lng": null
+        },
+        "offer": {
+            "company_id": "wRSsPwMWZXbxdMj3TyYGBIa6uZC3",
+            "title": "DevSecops",
+            "description": "Missions : Mettre en place et maintenir les pipelines CI/CD, automatiser les processus de test et déploiement. Assurer la sécurité (Security by Design), l'observabilité (monitoring, logs) et l'optimisation des ressources Cloud.\nObligatoires : AWS SysOps Admin Associate (33% du dispositif). \nRecommandées : AWS Security Specialty (33%) ou AWS DevOps Professional (33%).\nTechnos : JAVA SPRING PYTHON A",
+            "country": "fr",
+            "remote_days": 2,
+            "remote_frequency": "hybrid",
+            "experience": 5,
+            "currency": "€",
+            "salary_max": 506,
+            "salary_min": 489,
+            "contract": [
+                "freelance"
+            ],
+            "recurrence": "day",
+            "type": "devops",
+            "english_name": "DevOps",
+            "french_name": "DevOps",
+            "skills": [
+                {
+                    "name": "Amazon Web Services",
+                    "value": 50.0
+                },
+                {
+                    "name": "Java",
+                    "value": 50.0
+                },
+                {
+                    "name": "Python",
+                    "value": 50.0
+                },
+                {
+                    "name": "Angular",
+                    "value": 50.0
+                },
+                {
+                    "name": "Spring",
+                    "value": 50.0
+                }
+            ],
+            "ranking": 10
+        }
+    },
+    {
+        "entreprise": {
+            "id": "wRSsPwMWZXbxdMj3TyYGBIa6uZC3",
+            "name": "Insitoo Freelances",
+            "seo": "insitoo-freelance",
+            "type": "service_company",
+            "sectors": [
+                "Services"
+            ],
+            "location": [
+                "Bordeaux, France"
+            ],
+            "lat": null,
+            "lng": null
+        },
+        "offer": {
+            "company_id": "wRSsPwMWZXbxdMj3TyYGBIa6uZC3",
+            "title": "Lead développeur (H/F)  ",
+            "description": "Missions :\n-Piloter techniquement l'équipe, garantir la qualité des livrables et la cohérence de l'architecture logicielle. \n-Assurer les revues de code (Merge Requests en < 24h), le pair programming et la montée en compétences des développeurs.\n\nTechnos : JAVA SPRING PYTHON ANGULAR AWS\n\nObligatoires : AWS Developer Associate (67% du dispositif). \nRecommandées : AWS Solution Architect Associate (6",
+            "country": "fr",
+            "remote_days": 2,
+            "remote_frequency": "hybrid",
+            "experience": 5,
+            "currency": "€",
+            "salary_max": 579,
+            "salary_min": 555,
+            "contract": [
+                "freelance"
+            ],
+            "recurrence": "day",
+            "type": "lead developer",
+            "english_name": "Lead developer",
+            "french_name": "Lead developer",
+            "skills": [
+                {
+                    "name": "Python",
+                    "value": 50.0
+                },
+                {
+                    "name": "Angular",
+                    "value": 50.0
+                },
+                {
+                    "name": "Java",
+                    "value": 50.0
+                },
+                {
+                    "name": "Spring",
+                    "value": 50.0
+                },
+                {
+                    "name": "Amazon Web Services",
+                    "value": 50.0
+                }
+            ],
+            "ranking": 10
+        }
+    },
+    {
+        "entreprise": {
+            "id": "RuLqSXVa5qeFSOcTrDGVxmjpbZW2",
+            "name": "Jetdev",
+            "seo": "jetdev",
+            "type": "service_company",
+            "sectors": [
+                "B_B"
+            ],
+            "location": [
+                "Villeneuve-d'Ascq, France"
+            ],
+            "lat": null,
+            "lng": null
+        },
+        "offer": {
+            "company_id": "RuLqSXVa5qeFSOcTrDGVxmjpbZW2",
+            "title": "Développeur Java / Spring",
+            "description": "“Jetdev c’est tout ce que vous m’aviez vendu”, “La co-construction et le bien-être des collabs ce n’est pas du bullshit”, “On est une famille”, “Quand on est Jetdev et qu’on arrive chez un client, on a l’impression d’être un super-héros” … Et ce n’est qu’une infime partie des retours des JetDevelopers ! Beaucoup d’ESN vont vous vendre “une boite à taille humaine” qui met “le collaborateur au coeur",
+            "country": "fr",
+            "remote_days": 3,
+            "remote_frequency": "hybrid",
+            "experience": 2,
+            "currency": null,
+            "salary_max": 55,
+            "salary_min": 36,
+            "contract": [
+                "permanent"
+            ],
+            "recurrence": "year",
+            "type": "backend",
+            "english_name": "Back-end developer",
+            "french_name": "Développeur·euse Back-end",
+            "skills": [
+                {
+                    "name": "Spring",
+                    "value": 50.0
+                },
+                {
+                    "name": "Spring Boot",
+                    "value": 50.0
+                },
+                {
+                    "name": "Java",
+                    "value": 50.0
+                },
+                {
+                    "name": "PostgreSQL",
+                    "value": 50.0
+                },
+                {
+                    "name": "MongoDB",
+                    "value": 50.0
+                },
+                {
+                    "name": "Google Cloud",
+                    "value": 50.0
+                },
+                {
+                    "name": "Git",
+                    "value": 50.0
+                }
+            ],
+            "ranking": 10
+        }
+    },
+    {
+        "entreprise": {
+            "id": "RuLqSXVa5qeFSOcTrDGVxmjpbZW2",
+            "name": "Jetdev",
+            "seo": "jetdev",
+            "type": "service_company",
+            "sectors": [
+                "B_B"
+            ],
+            "location": [
+                "Villeneuve-d'Ascq, France"
+            ],
+            "lat": null,
+            "lng": null
+        },
+        "offer": {
+            "company_id": "RuLqSXVa5qeFSOcTrDGVxmjpbZW2",
+            "title": "Développeur Fullstack",
+            "description": "“Jetdev c’est tout ce que vous m’aviez vendu”, “La co-construction et le bien-être des collabs ce n’est pas du bullshit”, “On est une famille”, “Quand on est Jetdev et qu’on arrive chez un client, on a l’impression d’être un super-héros” … Et ce n’est qu’une infime partie des retours des JetDevelopers ! Beaucoup d’ESN vont vous vendre “une boite à taille humaine” qui met “le collaborateur au coeur",
+            "country": "fr",
+            "remote_days": 3,
+            "remote_frequency": "hybrid",
+            "experience": 2,
+            "currency": null,
+            "salary_max": 55,
+            "salary_min": 36,
+            "contract": [
+                "permanent"
+            ],
+            "recurrence": "year",
+            "type": "fullstack",
+            "english_name": "Fullstack developer",
+            "french_name": "Développeur.euse Full stack",
+            "skills": [
+                {
+                    "name": "React",
+                    "value": 50.0
+                },
+                {
+                    "name": "VueJS",
+                    "value": 50.0
+                },
+                {
+                    "name": "Angular",
+                    "value": 50.0
+                },
+                {
+                    "name": "Spring Boot",
+                    "value": 50.0
+                },
+                {
+                    "name": "Kubernetes",
+                    "value": 50.0
+                },
+                {
+                    "name": "Nest",
+                    "value": 50.0
+                },
+                {
+                    "name": "Docker",
+                    "value": 50.0
+                },
+                {
+                    "name": "Blockchain",
+                    "value": 50.0
+                },
+                {
+                    "name": "Agile",
+                    "value": 50.0
+                }
+            ],
+            "ranking": 10
+        }
+    },
+    {
+        "entreprise": {
+            "id": "qzoUORv54tPiZ8yQBlFU0zIMrq12",
+            "name": "Le Cab by WeLoveDevs",
+            "seo": "le-cab-by-welovedevs",
+            "type": "consultiung_company",
+            "sectors": [
+                "B_B",
+                "SAAS",
+                "Human_Resources"
+            ],
+            "location": [
+                "Rennes, France"
+            ],
+            "lat": null,
+            "lng": null
+        },
+        "offer": {
+            "company_id": "qzoUORv54tPiZ8yQBlFU0zIMrq12",
+            "title": "Lead Software Engineer Fullstack (Node & Vue) 45/60K hybride à Rennes",
+            "description": "🎯L'entrepriseCYIM fondée en 2001, se positionne à l'avant-garde du numérique au service des sociétés savantes de spécialité médicale. Notre mission est d'accompagner ces institutions prestigieuses dans leur transition numérique, en leur fournissant des services informatiques adaptés à leurs besoins spécifiques.  \n\n##### **Nos Services Clés :**\n\n**Gestion d'Événements :** Nous fournissons des plat",
+            "country": null,
+            "remote_days": 2,
+            "remote_frequency": "hybrid",
+            "experience": 6,
+            "currency": "€",
+            "salary_max": 60,
+            "salary_min": 55,
+            "contract": [
+                "permanent"
+            ],
+            "recurrence": "year",
+            "type": "fullstack",
+            "english_name": "Fullstack developer",
+            "french_name": "Développeur.euse Full stack",
+            "skills": [
+                {
+                    "name": "NodeJS",
+                    "value": 50.0
+                },
+                {
+                    "name": "Anglais",
+                    "value": 50.0
+                },
+                {
+                    "name": "Gestion de projet",
+                    "value": 50.0
+                },
+                {
+                    "name": "Management",
+                    "value": 50.0
+                },
+                {
+                    "name": "React",
+                    "value": 50.0
+                },
+                {
+                    "name": "Typescript",
+                    "value": 50.0
+                }
+            ],
+            "ranking": 10
+        }
+    },
+    {
+        "entreprise": {
+            "id": "qzoUORv54tPiZ8yQBlFU0zIMrq12",
+            "name": "Le Cab by WeLoveDevs",
+            "seo": "le-cab-by-welovedevs",
+            "type": "consultiung_company",
+            "sectors": [
+                "B_B",
+                "SAAS",
+                "Human_Resources"
+            ],
+            "location": [
+                "Paris, France"
+            ],
+            "lat": null,
+            "lng": null
+        },
+        "offer": {
+            "company_id": "qzoUORv54tPiZ8yQBlFU0zIMrq12",
+            "title": "Fullstack Software Engineer Saas (Symfony & React) 50/65K full remote",
+            "description": "Description**🚀Rejoins Octorenov pour donner du sens à ta carrière !**  \n  \nOctorenov, une jeune pousse dynamique, qui a vu le jour il y a un an. Filiale de la société NeedHelp, qui opère depuis 2014, Octorenov s'appuie sur son expertise dans le développement d'applications SaaS pour être rapidement opérationnelle.  \n  \nLe produit est un outil de suivi dédié au suivi des prestations d'installation",
+            "country": null,
+            "remote_days": 3,
+            "remote_frequency": "hybrid",
+            "experience": 8,
+            "currency": "€",
+            "salary_max": 65,
+            "salary_min": 50,
+            "contract": [
+                "permanent"
+            ],
+            "recurrence": "year",
+            "type": "fullstack",
+            "english_name": "Fullstack developer",
+            "french_name": "Développeur.euse Full stack",
+            "skills": [
+                {
+                    "name": "Symfony",
+                    "value": 50.0
+                },
+                {
+                    "name": "DDD",
+                    "value": 50.0
+                },
+                {
+                    "name": "PHP",
+                    "value": 50.0
+                },
+                {
+                    "name": "React",
+                    "value": 50.0
+                },
+                {
+                    "name": "Github",
+                    "value": 50.0
+                },
+                {
+                    "name": "Gitlab",
+                    "value": 50.0
+                },
+                {
+                    "name": "Docker",
+                    "value": 50.0
+                },
+                {
+                    "name": "Javascript",
+                    "value": 50.0
+                },
+                {
+                    "name": "Jira",
+                    "value": 50.0
+                },
+                {
+                    "name": "Notion",
+                    "value": 50.0
+                },
+                {
+                    "name": "PostgreSQL",
+                    "value": 50.0
+                },
+                {
+                    "name": "Slack",
+                    "value": 50.0
+                },
+                {
+                    "name": "Typescript",
+                    "value": 50.0
+                }
+            ],
+            "ranking": 10
+        }
+    },
+    {
+        "entreprise": {
+            "id": "Ez2Qxq43l6aAfUC1fLrWPItns6J2",
+            "name": "BNP Paribas",
+            "seo": "bnp-paribas",
+            "type": "product_company",
+            "sectors": [
+                "Finance"
+            ],
+            "location": [
+                "Paris, France"
+            ],
+            "lat": null,
+            "lng": null
+        },
+        "offer": {
+            "company_id": "Ez2Qxq43l6aAfUC1fLrWPItns6J2",
+            "title": "Auditeur - Inspecteur IT H/F",
+            "description": "Vous rejoindrez une fonction d'audit intégrée, mondiale et indépendante, rattachée à la Direction Générale du Groupe. Elle intervient sur l'ensemble des activités, en France comme à l'international, afin d'évaluer la gouvernance, la gestion des risques et les dispositifs de contrôle interne, en toute indépendance. Vous évoluerez dans un environnement stimulant, exigeant et collaboratif, au contact",
+            "country": null,
+            "remote_days": 2,
+            "remote_frequency": "hybrid",
+            "experience": 3,
+            "currency": "€",
+            "salary_max": 65,
+            "salary_min": 45,
+            "contract": [
+                "permanent"
+            ],
+            "recurrence": "year",
+            "type": "développeur web",
+            "english_name": "Web developer",
+            "french_name": "Développeur·euse Web",
+            "skills": [
+                {
+                    "name": "Management",
+                    "value": 100.0
+                }
+            ],
+            "ranking": 30
+        }
+    },
+    {
+        "entreprise": {
+            "id": "RCN9QBZ6uJUlKc1e5UJ3MCJC46H3",
+            "name": "IBM Consulting Strasbourg",
+            "seo": "ibm-consulting-strasbourg",
+            "type": "consultiung_company",
+            "sectors": [
+                "Computer_Programming",
+                "Software",
+                "Professional_Services",
+                "Design_Services",
+                "Integration_Services",
+                "IT_Management",
+                "Consulting_Professional_Services",
+                "Cloud_Services"
+            ],
+            "location": [
+                "Strasbourg, France"
+            ],
+            "lat": null,
+            "lng": null
+        },
+        "offer": {
+            "company_id": "RCN9QBZ6uJUlKc1e5UJ3MCJC46H3",
+            "title": "Leader Technique C# .NET",
+            "description": "Your Role and Responsibilities\nEn tant que Leader Technique C**.NET, vous participerez à de nombreux aspects du cycle de vie du développement logiciel, tels que la conception, la mise en œuvre du code, les tests et le support. Une expérience cloud serait un plus.\nVos principales responsabilités sont les suivantes :\n\nEncadrer et coordonner les équipes techniques, afin de s’assurer qu’elles développ",
+            "country": "fr",
+            "remote_days": 2,
+            "remote_frequency": "hybrid",
+            "experience": 10,
+            "currency": null,
+            "salary_max": null,
+            "salary_min": null,
+            "contract": [
+                "permanent"
+            ],
+            "recurrence": null,
+            "type": "client lourd",
+            "english_name": "Application developer",
+            "french_name": "Développeur·euse applicatif",
+            "skills": [
+                {
+                    "name": ".NET core",
+                    "value": 50.0
+                },
+                {
+                    "name": "SQL",
+                    "value": 50.0
+                },
+                {
+                    "name": "NoSQL",
+                    "value": 50.0
+                },
+                {
+                    "name": "C++",
+                    "value": 50.0
+                },
+                {
+                    "name": "Java",
+                    "value": 50.0
+                }
+            ],
+            "ranking": 30
+        }
+    },
+    {
+        "entreprise": {
+            "id": "TXFk4c3VzmOY4peDogx8ifonGU23",
+            "name": "AKAOLIFE",
+            "seo": "akaolife",
+            "type": "software_publisher",
+            "sectors": [
+                "Consulting_Professional_Services",
+                "Accounting"
+            ],
+            "location": [
+                "Lille, France"
+            ],
+            "lat": null,
+            "lng": null
+        },
+        "offer": {
+            "company_id": "TXFk4c3VzmOY4peDogx8ifonGU23",
+            "title": "Développeur C# ",
+            "description": "Descriptif entreprise :\nChez AKAOLIFE, nous mettons notre énergie et notre enthousiasme au service de l’innovation pour accompagner nos clients afin de leur simplifier la prise de décision, de leur redonner du temps et de leur faire bénéficier du meilleur de la digitalisation.\nGrâce à nos solutions fullweb, agiles et personnalisables, vous optimisez la gestion des flux d’information et rationalise",
+            "country": "fr",
+            "remote_days": 2,
+            "remote_frequency": "hybrid",
+            "experience": 5,
+            "currency": "€",
+            "salary_max": 50,
+            "salary_min": 35,
+            "contract": [
+                "permanent"
+            ],
+            "recurrence": "year",
+            "type": "fullstack",
+            "english_name": "Fullstack developer",
+            "french_name": "Développeur.euse Full stack",
+            "skills": [
+                {
+                    "name": "C#",
+                    "value": 50.0
+                },
+                {
+                    "name": "Azure",
+                    "value": 50.0
+                },
+                {
+                    "name": "Angular",
+                    "value": 50.0
+                },
+                {
+                    "name": "Git",
+                    "value": 50.0
+                },
+                {
+                    "name": "Azure Devops",
+                    "value": 50.0
+                },
+                {
+                    "name": "Agile",
+                    "value": 50.0
+                }
+            ],
+            "ranking": 30
+        }
+    },
+    {
+        "entreprise": {
+            "id": "TXFk4c3VzmOY4peDogx8ifonGU23",
+            "name": "AKAOLIFE",
+            "seo": "akaolife",
+            "type": "software_publisher",
+            "sectors": [
+                "Consulting_Professional_Services",
+                "Accounting"
+            ],
+            "location": [
+                "Lille, France",
+                "Valenciennes, France"
+            ],
+            "lat": null,
+            "lng": null
+        },
+        "offer": {
+            "company_id": "TXFk4c3VzmOY4peDogx8ifonGU23",
+            "title": "DEVELOPPER FONT END",
+            "description": "Mission Votre mission est de compléter une équipe qui développe une application cloud , chez Microsoft AZURE, dans le domaine de la dématérialisation.  Cette solution connaît une forte croissance depuis plusieurs années, nous redéveloppons le front sous ANGULAR .   Nous utilisons des technologies importantes sur base d' IA et une infrastructure orientée pour accueillir du haut volume.  L'ensemble ",
+            "country": null,
+            "remote_days": null,
+            "remote_frequency": "hybrid",
+            "experience": 1,
+            "currency": null,
+            "salary_max": 48,
+            "salary_min": 35,
+            "contract": [
+                "permanent"
+            ],
+            "recurrence": null,
+            "type": "front-end",
+            "english_name": "Front-end developer",
+            "french_name": "Développeur·euse Front-end",
+            "skills": [
+                {
+                    "name": ".NET core",
+                    "value": 50.0
+                },
+                {
+                    "name": "Angular",
+                    "value": 50.0
+                },
+                {
+                    "name": "PHP",
+                    "value": 50.0
+                }
+            ],
+            "ranking": 30
+        }
+    },
+    {
+        "entreprise": {
+            "id": "TXFk4c3VzmOY4peDogx8ifonGU23",
+            "name": "AKAOLIFE",
+            "seo": "akaolife",
+            "type": "software_publisher",
+            "sectors": [
+                "Consulting_Professional_Services",
+                "Accounting"
+            ],
+            "location": [
+                "Lille, France"
+            ],
+            "lat": null,
+            "lng": null
+        },
+        "offer": {
+            "company_id": "TXFk4c3VzmOY4peDogx8ifonGU23",
+            "title": "Développeur Angular",
+            "description": "Dans le cadre de son développement et pour renforcer son équipe, AKAOLIFE recherche de futurs développeurs Angular souhaitant évoluer dans un contexte stimulant : \nTu interviendras dans un environnement de projet agile sur l'ensemble des phases (conception, implémentation, tests unitaires, tests d'intégration, déploiement). Tu travailles en collaboration avec des équipes multidisciplinaires. \n \nMi",
+            "country": "fr",
+            "remote_days": 2,
+            "remote_frequency": "hybrid",
+            "experience": 5,
+            "currency": "€",
+            "salary_max": 50,
+            "salary_min": 35,
+            "contract": [
+                "permanent"
+            ],
+            "recurrence": "year",
+            "type": "front-end",
+            "english_name": "Front-end developer",
+            "french_name": "Développeur·euse Front-end",
+            "skills": [
+                {
+                    "name": "C#",
+                    "value": 50.0
+                },
+                {
+                    "name": "Git",
+                    "value": 50.0
+                },
+                {
+                    "name": "Azure",
+                    "value": 50.0
+                },
+                {
+                    "name": "Azure Devops",
+                    "value": 50.0
+                },
+                {
+                    "name": "SCRUM",
+                    "value": 50.0
+                },
+                {
+                    "name": "Kanban",
+                    "value": 50.0
+                },
+                {
+                    "name": "Agile",
+                    "value": 50.0
+                }
+            ],
+            "ranking": 30
+        }
+    },
+    {
+        "entreprise": {
+            "id": "U9gzkezSegVLJE6LVBt4omxLSzO2",
+            "name": "Betclic",
+            "seo": "betclic",
+            "type": "product_company",
+            "sectors": [
+                "Entertainment_Recreation"
+            ],
+            "location": [
+                "Bordeaux, France"
+            ],
+            "lat": null,
+            "lng": null
+        },
+        "offer": {
+            "company_id": "U9gzkezSegVLJE6LVBt4omxLSzO2",
+            "title": "Software Engineer Angular H/F",
+            "description": "WE ARE BETCLIC\nBetclic est une société tech de jeu en ligne et leader du pari sportif dans plusieurs pays Européens. Tous les jours Betclic s'engage à satisfaire la passion du sport en fournissant la meilleure expérience de divertissement à ses joueurs grâce à des technologies de pointe innovantes qui leur assurent un environnement de jeu sûr et sain.\nBetclic, dont le siège français est à Bordeaux",
+            "country": "fr",
+            "remote_days": 3,
+            "remote_frequency": "hybrid",
+            "experience": 2,
+            "currency": null,
+            "salary_max": null,
+            "salary_min": null,
+            "contract": [
+                "permanent"
+            ],
+            "recurrence": null,
+            "type": "fullstack",
+            "english_name": "Fullstack developer",
+            "french_name": "Développeur.euse Full stack",
+            "skills": [
+                {
+                    "name": "Angular",
+                    "value": 50.0
+                },
+                {
+                    "name": "AWS Infinidash",
+                    "value": 50.0
+                },
+                {
+                    "name": "RxJS",
+                    "value": 50.0
+                },
+                {
+                    "name": "NgRx",
+                    "value": 50.0
+                },
+                {
+                    "name": "Typescript",
+                    "value": 50.0
+                },
+                {
+                    "name": "Jest",
+                    "value": 50.0
+                }
+            ],
+            "ranking": 30
+        }
+    },
+    {
+        "entreprise": {
+            "id": "yYSXg3ED8kNi04GBc8srtPGzWmg2",
+            "name": "UBIK Ingénierie",
+            "seo": "ubik-ingenierie",
+            "type": "service_company",
+            "sectors": [
+                "Consulting_Professional_Services"
+            ],
+            "location": [
+                "Roubaix, France"
+            ],
+            "lat": null,
+            "lng": null
+        },
+        "offer": {
+            "company_id": "yYSXg3ED8kNi04GBc8srtPGzWmg2",
+            "title": "Développeur.se  Full stack Java",
+            "description": "Concepteur-développeur confirmé, vous disposez d'au moins 2 ans d'expériences en développement en Java.\nNous recherchons des développeurs passionnés qui se démarquent par leur culture technologique, leur esprit d’équipe et leur pragmatisme.\nNous offrons un environnement bienveillant où le partage est une valeur clé tant entre nous qu'envers la communauté open source.\nAu sein d'une équipe, vos miss",
+            "country": "fr",
+            "remote_days": 2,
+            "remote_frequency": "hybrid",
+            "experience": 2,
+            "currency": null,
+            "salary_max": 50,
+            "salary_min": 32,
+            "contract": [
+                "permanent"
+            ],
+            "recurrence": "year",
+            "type": "fullstack",
+            "english_name": "Fullstack developer",
+            "french_name": "Développeur.euse Full stack",
+            "skills": [
+                {
+                    "name": "Java",
+                    "value": 100.0
+                },
+                {
+                    "name": "Spring",
+                    "value": 70.0
+                },
+                {
+                    "name": "Angular",
+                    "value": 50.0
+                },
+                {
+                    "name": "vueJS",
+                    "value": 50.0
+                },
+                {
+                    "name": "React",
+                    "value": 50.0
+                },
+                {
+                    "name": "Javascript",
+                    "value": 30.0
+                },
+                {
+                    "name": "PostgreSQL",
+                    "value": 70.0
+                },
+                {
+                    "name": "Docker",
+                    "value": 70.0
+                },
+                {
+                    "name": "NodeJS",
+                    "value": 50.0
+                },
+                {
+                    "name": "Git",
+                    "value": 80.0
+                },
+                {
+                    "name": "Kubernetes",
+                    "value": 50.0
+                }
+            ],
+            "ranking": 30
+        }
+    },
+    {
+        "entreprise": {
+            "id": "mNmCHA0idmNrdVcceYCQmC6hLYI2",
+            "name": "Diggers Factory",
+            "seo": "diggers-factory",
+            "type": "startup",
+            "sectors": [
+                "Music",
+                "B_C",
+                "B_B"
+            ],
+            "location": [
+                "Paris, France"
+            ],
+            "lat": null,
+            "lng": null
+        },
+        "offer": {
+            "company_id": "mNmCHA0idmNrdVcceYCQmC6hLYI2",
+            "title": "CDI - Développeur.euse Fullstack (Dominante Front) - TypeScript / React / Next / Node.js (F/H)",
+            "description": "🚀 À propos de Diggers Factory\nDiggers Factory est le partenaire privilégié des artistes et des labels pour la production et la distribution de l'ensemble de leur univers. Nous offrons une solution e-commerce et logistique globale et clé en main : production de vinyles, CD, cassettes, création de merchandising sur-mesure, et mise à disposition d'outils avancés comme la création de boutiques en lig",
+            "country": "fr",
+            "remote_days": 1,
+            "remote_frequency": "hybrid",
+            "experience": 2,
+            "currency": "€",
+            "salary_max": 50,
+            "salary_min": 40,
+            "contract": [
+                "permanent"
+            ],
+            "recurrence": "year",
+            "type": "fullstack",
+            "english_name": "Fullstack developer",
+            "french_name": "Développeur.euse Full stack",
+            "skills": [
+                {
+                    "name": "Typescript",
+                    "value": 50.0
+                },
+                {
+                    "name": "NodeJS",
+                    "value": 50.0
+                },
+                {
+                    "name": "Next JS",
+                    "value": 50.0
+                },
+                {
+                    "name": "React",
+                    "value": 50.0
+                },
+                {
+                    "name": "Mysql",
+                    "value": 50.0
+                },
+                {
+                    "name": "Docker",
+                    "value": 50.0
+                },
+                {
+                    "name": "Agile",
+                    "value": 50.0
+                }
+            ],
+            "ranking": 30
+        }
+    },
+    {
+        "entreprise": {
+            "id": "iaD2oRMC7vhVFohrLDKOTYz2C022",
+            "name": "Talosi",
+            "seo": "talosi",
+            "type": "consultiung_company",
+            "sectors": [
+                "Consulting_Professional_Services"
+            ],
+            "location": [
+                "Lille, France"
+            ],
+            "lat": null,
+            "lng": null
+        },
+        "offer": {
+            "company_id": "iaD2oRMC7vhVFohrLDKOTYz2C022",
+            "title": "Techleader ",
+            "description": "🤗 Rejoins notre collectif d’experts et deviens Associé.e Talosi ! Chez Talosi, bienvenue chez toi, bienvenue chez nous 🤗\nQui êtes vous ❓\n🚀 Créée par des passionnées de techs 🤓 qui œuvrent sur l’eco-système depuis des années, Talosi en finnois signifie « ta maison »🏡 . Dans ce collectif et projet commun, tout sera fait pour que tu te sentes chez toi 🙋‍♀️\nPar-delà les valeurs que nous partageo",
+            "country": "fr",
+            "remote_days": 2,
+            "remote_frequency": "hybrid",
+            "experience": 4,
+            "currency": "€",
+            "salary_max": 55,
+            "salary_min": 37,
+            "contract": [
+                "permanent"
+            ],
+            "recurrence": "year",
+            "type": "tech-lead",
+            "english_name": "Tech Lead",
+            "french_name": "Tech Lead",
+            "skills": [
+                {
+                    "name": "NodeJS",
+                    "value": 50.0
+                },
+                {
+                    "name": "Express",
+                    "value": 50.0
+                },
+                {
+                    "name": "Java",
+                    "value": 50.0
+                },
+                {
+                    "name": "Spring Boot",
+                    "value": 50.0
+                },
+                {
+                    "name": "Spring",
+                    "value": 50.0
+                },
+                {
+                    "name": "Docker",
+                    "value": 50.0
+                },
+                {
+                    "name": "Github",
+                    "value": 50.0
+                },
+                {
+                    "name": "Gitlab",
+                    "value": 50.0
+                },
+                {
+                    "name": "Python",
+                    "value": 50.0
+                },
+                {
+                    "name": "React",
+                    "value": 50.0
+                },
+                {
+                    "name": "Terraform",
+                    "value": 50.0
+                },
+                {
+                    "name": "Kubernetes",
+                    "value": 50.0
+                },
+                {
+                    "name": "vueJS",
+                    "value": 50.0
+                },
+                {
+                    "name": "NUXT",
+                    "value": 50.0
+                },
+                {
+                    "name": "Amazon Web Services",
+                    "value": 50.0
+                },
+                {
+                    "name": "Google Cloud",
+                    "value": 50.0
+                },
+                {
+                    "name": "Next JS",
+                    "value": 50.0
+                },
+                {
+                    "name": "Svelte",
+                    "value": 50.0
+                }
+            ],
+            "ranking": 30
+        }
+    },
+    {
+        "entreprise": {
+            "id": "zPHAsLcDjDTsOvw0BnkZEWDDqNw2",
+            "name": "PwC France",
+            "seo": "pwc",
+            "type": "consultiung_company",
+            "sectors": [
+                "Consulting_Professional_Services"
+            ],
+            "location": [
+                "Paris, France"
+            ],
+            "lat": null,
+            "lng": null
+        },
+        "offer": {
+            "company_id": "zPHAsLcDjDTsOvw0BnkZEWDDqNw2",
+            "title": "Chef de Projet IT Débutant / PMO | CDI | H/F",
+            "description": "Au sein de Consulting, la Business Unit Operational Solutions (OPSOL) regroupe près de 300 collaborateurs autour des métiers de l'Expertise Comptable, du Renfort Opérationnel et de l'Externalisation de la Paie.\n\nLe renfort opérationnel aux directions financières et aux directions des Systèmes d'Information chez PwC est l'un des principaux atouts concurrentiels du groupe.\n\nSa promesse ?\n\nUne assist",
+            "country": null,
+            "remote_days": 3,
+            "remote_frequency": "hybrid",
+            "experience": 3,
+            "currency": "€",
+            "salary_max": 0,
+            "salary_min": 0,
+            "contract": [
+                "permanent"
+            ],
+            "recurrence": "year",
+            "type": null,
+            "english_name": null,
+            "french_name": null,
+            "skills": [
+                {
+                    "name": "Gestion de projet",
+                    "value": 100.0
+                },
+                {
+                    "name": "Réseau",
+                    "value": 100.0
+                }
+            ],
+            "ranking": 30
+        }
+    },
+    {
+        "entreprise": {
+            "id": "SvBWq3Ii8WXelrbKOvqosUX7bFP2",
+            "name": "Listen Too",
+            "seo": "listen-too",
+            "type": "consultiung_company",
+            "sectors": [
+                "Consulting_Professional_Services"
+            ],
+            "location": [
+                "Paris, France"
+            ],
+            "lat": null,
+            "lng": null
+        },
+        "offer": {
+            "company_id": "SvBWq3Ii8WXelrbKOvqosUX7bFP2",
+            "title": "Développeur.se iOS",
+            "description": "📢 Imaginez un lieu où votre voix compte autant que vos compétences…\nChez Listen too, nous sommes convaincus que l’écoute est indissociable du progrès. Cultivée au quotidien, elle devient un catalyseur de croissance et de réussite, tant pour l’entreprise que pour ses collaborateur·rice·s.\nListen too est une agence conseil spécialisée depuis 2013 dans la digitalisation de la Relation Client & Colla",
+            "country": "fr",
+            "remote_days": 2,
+            "remote_frequency": "hybrid",
+            "experience": 5,
+            "currency": null,
+            "salary_max": null,
+            "salary_min": null,
+            "contract": [
+                "permanent"
+            ],
+            "recurrence": null,
+            "type": "mobile",
+            "english_name": "Mobile developer",
+            "french_name": "Développeur·euse Mobile",
+            "skills": [
+                {
+                    "name": "Swift",
+                    "value": 50.0
+                },
+                {
+                    "name": "IOS",
+                    "value": 50.0
+                },
+                {
+                    "name": "SwiftUI",
+                    "value": 50.0
+                },
+                {
+                    "name": "Agile",
+                    "value": 50.0
+                }
+            ],
+            "ranking": 30
+        }
+    },
+    {
+        "entreprise": {
+            "id": "SvBWq3Ii8WXelrbKOvqosUX7bFP2",
+            "name": "Listen Too",
+            "seo": "listen-too",
+            "type": "consultiung_company",
+            "sectors": [
+                "Consulting_Professional_Services"
+            ],
+            "location": [
+                "Paris, France"
+            ],
+            "lat": null,
+            "lng": null
+        },
+        "offer": {
+            "company_id": "SvBWq3Ii8WXelrbKOvqosUX7bFP2",
+            "title": "Développeur Fullstack Node.JS",
+            "description": "📢 Imaginez un lieu où votre voix compte autant que vos compétences…\nChez Listen too, nous sommes convaincus que l’écoute est indissociable du progrès. Cultivée au quotidien, elle devient un catalyseur de croissance et de réussite, tant pour l’entreprise que pour ses collaborateur·rice·s.\nListen too est une agence conseil spécialisée depuis 2013 dans la digitalisation de la Relation Client & Colla",
+            "country": "fr",
+            "remote_days": 2,
+            "remote_frequency": "hybrid",
+            "experience": 5,
+            "currency": null,
+            "salary_max": null,
+            "salary_min": null,
+            "contract": [
+                "permanent"
+            ],
+            "recurrence": null,
+            "type": "fullstack",
+            "english_name": "Fullstack developer",
+            "french_name": "Développeur.euse Full stack",
+            "skills": [
+                {
+                    "name": "NodeJS",
+                    "value": 50.0
+                },
+                {
+                    "name": "React",
+                    "value": 50.0
+                },
+                {
+                    "name": "Typescript",
+                    "value": 50.0
+                },
+                {
+                    "name": "Next JS",
+                    "value": 50.0
+                },
+                {
+                    "name": "NestJS",
+                    "value": 50.0
+                },
+                {
+                    "name": "ReactQuery",
+                    "value": 50.0
+                }
+            ],
+            "ranking": 30
+        }
+    },
+    {
+        "entreprise": {
+            "id": "OapS0iaP8BOirFVJJGpF12nZUIJ3",
+            "name": "ACSSI - UNIS",
+            "seo": "unis",
+            "type": "service_company",
+            "sectors": [
+                "B_B",
+                "Consulting_Professional_Services",
+                "SoftwareConception"
+            ],
+            "location": [
+                "Villeneuve-d'Ascq, France"
+            ],
+            "lat": null,
+            "lng": null
+        },
+        "offer": {
+            "company_id": "OapS0iaP8BOirFVJJGpF12nZUIJ3",
+            "title": "⭐ Lead Dev JAVA (H/F)",
+            "description": "⭐ Lead Développeur(euse) JAVA Spring Boot\n\nTu cherches une boite avec des valeurs fortes et à taille humaine, tu as un regard aiguisé sur le code et tu as envie de faire progresser chaque membre de ton équipe, techniquement comme humainement. Alors clique sur « voir plus » !\n\nTu veux faire ça dès demain ?\n\nIntégrer une équipe chez un client, ou à l’agence, pour apporter ton expertise technique et ",
+            "country": "fr",
+            "remote_days": 2,
+            "remote_frequency": "hybrid",
+            "experience": 6,
+            "currency": "€",
+            "salary_max": 57,
+            "salary_min": 47,
+            "contract": [
+                "permanent"
+            ],
+            "recurrence": "year",
+            "type": "lead developer",
+            "english_name": "Lead developer",
+            "french_name": "Lead developer",
+            "skills": [
+                {
+                    "name": "Java",
+                    "value": 70.0
+                },
+                {
+                    "name": "Kafka",
+                    "value": 70.0
+                },
+                {
+                    "name": "Spring Boot",
+                    "value": 70.0
+                },
+                {
+                    "name": "Jenkins",
+                    "value": 70.0
+                },
+                {
+                    "name": "Docker",
+                    "value": 70.0
+                },
+                {
+                    "name": "Angular",
+                    "value": 50.0
+                },
+                {
+                    "name": "Spring",
+                    "value": 50.0
+                },
+                {
+                    "name": "Agile",
+                    "value": 50.0
+                },
+                {
+                    "name": "SCRUM",
+                    "value": 50.0
+                },
+                {
+                    "name": "Git",
+                    "value": 50.0
+                },
+                {
+                    "name": "Kubernetes",
+                    "value": 50.0
+                }
+            ],
+            "ranking": 30
+        }
+    },
+    {
+        "entreprise": {
+            "id": "zPHAsLcDjDTsOvw0BnkZEWDDqNw2",
+            "name": "PwC France",
+            "seo": "pwc",
+            "type": "consultiung_company",
+            "sectors": [
+                "Consulting_Professional_Services"
+            ],
+            "location": [
+                "Paris, France"
+            ],
+            "lat": null,
+            "lng": null
+        },
+        "offer": {
+            "company_id": "zPHAsLcDjDTsOvw0BnkZEWDDqNw2",
+            "title": "EPM Tax Technology Senior Consultant | CDI | H/F",
+            "description": "**Ce que vous pouvez attendre de nous :**\n\nNotre équipe développe et déploie des solutions technologiques permettant aux entreprises de répondre aux exigences croissantes de transparence et de divulgation d'informations, qu'il s'agisse du public, des autorités ou d'autres parties prenantes.\n\nNos clients comptent parmi les plus grandes multinationales françaises opérant dans différents secteurs.\n\nN",
+            "country": null,
+            "remote_days": 2,
+            "remote_frequency": "hybrid",
+            "experience": 4,
+            "currency": "€",
+            "salary_max": 76,
+            "salary_min": 75,
+            "contract": [
+                "permanent"
+            ],
+            "recurrence": "year",
+            "type": null,
+            "english_name": null,
+            "french_name": null,
+            "skills": [
+                {
+                    "name": "SAP",
+                    "value": 100.0
+                },
+                {
+                    "name": "Conception fonctionnelle",
+                    "value": 100.0
+                },
+                {
+                    "name": "Gestion de projet",
+                    "value": 100.0
+                }
+            ],
+            "ranking": 30
+        }
+    },
+    {
+        "entreprise": {
+            "id": "LtehhmpugKddYQSEpKCiOobqsDw2",
+            "name": "norsys",
+            "seo": "norsys",
+            "type": "service_company",
+            "sectors": [
+                "Consulting_Professional_Services",
+                "Services"
+            ],
+            "location": [
+                "Lyon, France"
+            ],
+            "lat": null,
+            "lng": null
+        },
+        "offer": {
+            "company_id": "LtehhmpugKddYQSEpKCiOobqsDw2",
+            "title": "Développeur Java /F",
+            "description": "Chez norsys, on allie innovation pour un numérique efficace et responsable.\nEn 2021, on pose les bases d’un modèle unique : la Permaentreprise. Inspiré de la permaculture, ce concept vise à concilier performance économique, bien-être des collaborateurs et impact positif sur la société et l’environnement.\nAvec 750 permamakers (c'est comme ça qu'on appelle nos collaborateurs.trices), on accompagne n",
+            "country": "fr",
+            "remote_days": 2,
+            "remote_frequency": "hybrid",
+            "experience": 4,
+            "currency": "€",
+            "salary_max": 50,
+            "salary_min": 40,
+            "contract": [
+                "permanent"
+            ],
+            "recurrence": "year",
+            "type": "fullstack",
+            "english_name": "Fullstack developer",
+            "french_name": "Développeur.euse Full stack",
+            "skills": [
+                {
+                    "name": "Java",
+                    "value": 50.0
+                },
+                {
+                    "name": "Angular",
+                    "value": 50.0
+                },
+                {
+                    "name": "Spring Boot",
+                    "value": 50.0
+                },
+                {
+                    "name": "Spring",
+                    "value": 50.0
+                },
+                {
+                    "name": "React",
+                    "value": 50.0
+                },
+                {
+                    "name": "JSS",
+                    "value": 50.0
+                }
+            ],
+            "ranking": 30
+        }
+    },
+    {
+        "entreprise": {
+            "id": "jqYfXk9i2gcnzjmu5SipdsODNSd2",
+            "name": "UMAKE",
+            "seo": "umake",
+            "type": "service_company",
+            "sectors": [
+                "Consulting_Professional_Services",
+                "Services"
+            ],
+            "location": [
+                "Bordeaux, France"
+            ],
+            "lat": null,
+            "lng": null
+        },
+        "offer": {
+            "company_id": "jqYfXk9i2gcnzjmu5SipdsODNSd2",
+            "title": "Ingénieur réseau",
+            "description": "L'Ingénieur Réseau est responsable de la gestion et de la maintenance des infrastructures de réseau de l'entreprise. Il veille à ce que les réseaux soient sécurisés, performants et disponibles, tout en assurant la connectivité entre les différents systèmes et utilisateurs.\n\nResponsabilités :\n\nConfiguration Réseau : Configurer et gérer les équipements réseau tels que les routeurs, les commutateurs ",
+            "country": "fr",
+            "remote_days": 2,
+            "remote_frequency": "hybrid",
+            "experience": 5,
+            "currency": null,
+            "salary_max": null,
+            "salary_min": null,
+            "contract": [
+                "permanent"
+            ],
+            "recurrence": null,
+            "type": "réseaux",
+            "english_name": "Network and Infrastructures engineer",
+            "french_name": "Ingénieur·e Réseau et Infrastructures",
+            "skills": [
+                {
+                    "name": "Windows OS",
+                    "value": 50.0
+                },
+                {
+                    "name": "Linux System",
+                    "value": 50.0
+                },
+                {
+                    "name": "Réseau",
+                    "value": 50.0
+                }
+            ],
+            "ranking": 30
+        }
+    },
+    {
+        "entreprise": {
+            "id": "yo5kEAEMJ6Z7o1Nczyzla1RlczD2",
+            "name": "KARNOTT",
+            "seo": "karnott",
+            "type": "product_company",
+            "sectors": [
+                "Agriculture"
+            ],
+            "location": [
+                "Lille, France"
+            ],
+            "lat": null,
+            "lng": null
+        },
+        "offer": {
+            "company_id": "yo5kEAEMJ6Z7o1Nczyzla1RlczD2",
+            "title": "Développeur·se Backend Golang - Karnott",
+            "description": "Le poste\nTu rejoins l'équipe produit pour concevoir et faire évoluer les services backend qui alimentent notre plateforme. Concrètement :\n\nConcevoir et développer des APIs performantes qui servent notre plateforme web, l'app mobile et nos intégrations partenaires\nTraiter et valoriser de la donnée géospatiale en temps réel et en batch\nModéliser et optimiser notre base de données PostgreSQL pour des",
+            "country": "fr",
+            "remote_days": 3,
+            "remote_frequency": "hybrid",
+            "experience": 2,
+            "currency": "€",
+            "salary_max": 45,
+            "salary_min": 37,
+            "contract": [
+                "permanent"
+            ],
+            "recurrence": "year",
+            "type": "backend",
+            "english_name": "Back-end developer",
+            "french_name": "Développeur·euse Back-end",
+            "skills": [
+                {
+                    "name": "Go",
+                    "value": 50.0
+                },
+                {
+                    "name": "PostgreSQL",
+                    "value": 50.0
+                },
+                {
+                    "name": "API REST",
+                    "value": 50.0
+                },
+                {
+                    "name": "Google Cloud",
+                    "value": 50.0
+                },
+                {
+                    "name": "Kotlin",
+                    "value": 50.0
+                }
+            ],
+            "ranking": 30
+        }
+    },
+    {
+        "entreprise": {
+            "id": "82HBLKhzlAMOGAOYQ2GzsJrDTnH3",
+            "name": "MOFFI",
+            "seo": "moffi",
+            "type": "startup",
+            "sectors": [
+                "B_B",
+                "SAAS"
+            ],
+            "location": [
+                "Lille, France"
+            ],
+            "lat": null,
+            "lng": null
+        },
+        "offer": {
+            "company_id": "82HBLKhzlAMOGAOYQ2GzsJrDTnH3",
+            "title": "Développeur·euse mobile Flutter",
+            "description": "Le poste  Tu rejoindras notre équipe technique de 5 personnes fonctionnant en mode agile et en lien direct avec l’équipe produit.  Missions principales Concevoir et développer de nouvelles fonctionnalités sur l’application mobile Développer nos solutions dans une équipe agile, avec des feedbacks des utilisateurs réguliers Utiliser et améliorer notre API (Java) Assurer la maintenance et la correcti",
+            "country": null,
+            "remote_days": null,
+            "remote_frequency": "hybrid",
+            "experience": 0,
+            "currency": null,
+            "salary_max": 33,
+            "salary_min": 23,
+            "contract": [
+                "permanent"
+            ],
+            "recurrence": null,
+            "type": null,
+            "english_name": null,
+            "french_name": null,
+            "skills": [
+                {
+                    "name": "Flutter",
+                    "value": 70.0
+                },
+                {
+                    "name": "Dart",
+                    "value": 70.0
+                },
+                {
+                    "name": "Java",
+                    "value": 70.0
+                },
+                {
+                    "name": "Spring Boot",
+                    "value": 70.0
+                },
+                {
+                    "name": "Angular",
+                    "value": 70.0
+                }
+            ],
+            "ranking": 30
+        }
+    },
+    {
+        "entreprise": {
+            "id": "USQJzymdWJV6X9LLtA1l6AsqZHj2",
+            "name": "Groover",
+            "seo": "groover",
+            "type": "product_company",
+            "sectors": null,
+            "location": [
+                "Paris, France"
+            ],
+            "lat": null,
+            "lng": null
+        },
+        "offer": {
+            "company_id": "USQJzymdWJV6X9LLtA1l6AsqZHj2",
+            "title": " Devops & backend developer [CDD/CDI]",
+            "description": " - Company Overview - Groover is a web platform that allows musicians to submit their music to relevant media, labels and influencers, for coverage and get feedback guaranteed. We offer a new and innovative way to promote  music that is highly effective, transparent and fair for artists and for music influencers. -  - Opportunity Overview - We are looking for a DevOps & BackEnd Developer to organise the deploy cycle and optimise the communication between product and tech ; and work closely on the backend (architecture, security) with Tim, lead backend developper at Groover. -  - Main Tasks - • Principal features to be implemented  : chat, messaging service, search engine, filters, matching algorithm, architecture, microservices, security, API Rest ; \n• Enhance the organisation of the shipping process (from the product \"spec\" to prod) to ship quality faster ; \n• Contribute to the automation of our product (and help ops & support) ; \n• Develop the platform's BackEnd : Python/Django ;\n• Develop web services ;\n• Contribute to the architecture directly with Tim - lead backend developer ;\n• Join a dynamic and growing start-up. Take initiatives and be curious! -  - Who we are looking for - • You have competencies in backend development: Django, Python, AWS (EC2 ou S3) ; \n• You have at least 1 or 2 years of experience in devops or backend ; \n• You already contributed to the development of a scaling project ; \n• You master devops knowledge : design pattern, AGILE, SCRUM ; \n• You are very well organised and you know how to communicate with others ; \n• If you already managed a development team, its a bonus. -  - Classification - • Salary : depending on profile\n• Perks : a dynamic start-up growing very quickly, concert tickets and cool events\n• Contact : jointheband@groover.co / Tel : 0637331886 \n• Location : Paris, Sentier (75002). Accelerators : Techstars Paris 2018, Schoolab",
+            "country": null,
+            "remote_days": null,
+            "remote_frequency": "no",
+            "experience": 2,
+            "currency": null,
+            "salary_max": null,
+            "salary_min": null,
+            "contract": [
+                "fixedTerm"
+            ],
+            "recurrence": null,
+            "type": null,
+            "english_name": null,
+            "french_name": null,
+            "skills": [
+                {
+                    "name": "Django",
+                    "value": 70.0
+                },
+                {
+                    "name": "Python",
+                    "value": 70.0
+                },
+                {
+                    "name": "Github",
+                    "value": 70.0
+                },
+                {
+                    "name": "Docker",
+                    "value": 70.0
+                },
+                {
+                    "name": "Linux",
+                    "value": 70.0
+                },
+                {
+                    "name": "MongoDB",
+                    "value": 70.0
+                },
+                {
+                    "name": "PostgreSQL",
+                    "value": 70.0
+                },
+                {
+                    "name": "Redis",
+                    "value": 70.0
+                },
+                {
+                    "name": "Flask",
+                    "value": 70.0
+                },
+                {
+                    "name": "Amazon Web Services",
+                    "value": 70.0
+                }
+            ],
+            "ranking": 30
+        }
+    },
+    {
+        "entreprise": {
+            "id": "KU7G3YxSGiOmUvEc0Z4ZeghOg842",
+            "name": "Digitaleo",
+            "seo": "digitaleo-1",
+            "type": "software_publisher",
+            "sectors": [
+                "Marketing_Advertising"
+            ],
+            "location": [
+                "Rennes, France"
+            ],
+            "lat": null,
+            "lng": null
+        },
+        "offer": {
+            "company_id": "KU7G3YxSGiOmUvEc0Z4ZeghOg842",
+            "title": "Développeur fullstack (PHP-VueJS)",
+            "description": "La promesse !  Chez Digitaleo, on fera toujours tout pour simplifier la communication locale ! En rejoignant Digitaleo, tu contribueras à simplifier la communication des points de vente en local. Ambitieux, n’est-ce pas ? Tu participeras au développement fullstack de notre plateforme collaborative de marketing local.  Pourquoi tu devrais nous croire quand on te dit ça ? Parce que : Digitaleo croit",
+            "country": null,
+            "remote_days": null,
+            "remote_frequency": "hybrid",
+            "experience": 1.5,
+            "currency": null,
+            "salary_max": 44,
+            "salary_min": 32,
+            "contract": [
+                "permanent"
+            ],
+            "recurrence": null,
+            "type": "fullstack",
+            "english_name": "Fullstack developer",
+            "french_name": "Développeur.euse Full stack",
+            "skills": [
+                {
+                    "name": "PHP",
+                    "value": 50.0
+                },
+                {
+                    "name": "Laravel",
+                    "value": 50.0
+                },
+                {
+                    "name": "vueJS",
+                    "value": 50.0
+                },
+                {
+                    "name": "MariaDB",
+                    "value": 50.0
+                },
+                {
+                    "name": "MongoDB",
+                    "value": 50.0
+                },
+                {
+                    "name": "RabbitMQ",
+                    "value": 50.0
+                }
+            ],
+            "ranking": 30
+        }
+    },
+    {
+        "entreprise": {
+            "id": "ZVCBpUav5DPV70mzfgWlFES1oGu1",
+            "name": "Synexie",
+            "seo": "synexie",
+            "type": "product_company",
+            "sectors": null,
+            "location": [
+                "Marseille, France",
+                "Aix-en-Provence, France",
+                "Toulon, France"
+            ],
+            "lat": null,
+            "lng": null
+        },
+        "offer": {
+            "company_id": "ZVCBpUav5DPV70mzfgWlFES1oGu1",
+            "title": "Stage de fin d'étude - full stack developer",
+            "description": "Mission\nOn recherche un(e) dev en stage de fin d'études chez Synexie (avec possibilité d'embauche à la fin du stage).\nEn ce moment on bosse sur pas mal de sujets sympa comme Nature O Frais pour propos",
+            "country": null,
+            "remote_days": null,
+            "remote_frequency": "hybrid",
+            "experience": 0,
+            "currency": null,
+            "salary_max": null,
+            "salary_min": null,
+            "contract": [
+                "internship"
+            ],
+            "recurrence": null,
+            "type": null,
+            "english_name": null,
+            "french_name": null,
+            "skills": [
+                {
+                    "name": "C#",
+                    "value": 70.0
+                },
+                {
+                    "name": "Angular",
+                    "value": 70.0
+                },
+                {
+                    "name": "ASP.NET",
+                    "value": 70.0
+                }
+            ],
+            "ranking": 30
+        }
+    },
+    {
+        "entreprise": {
+            "id": "7zbjQTLKKRPdiJyYmdum5qO3Sip1",
+            "name": "TRENOIS DECAMPS",
+            "seo": "trenois-decamps",
+            "type": "product_company",
+            "sectors": [
+                "Retail",
+                "Handtools",
+                "Building_Materials",
+                "Distribution_and_Wholesalers"
+            ],
+            "location": [
+                "Wasquehal, France"
+            ],
+            "lat": null,
+            "lng": null
+        },
+        "offer": {
+            "company_id": "7zbjQTLKKRPdiJyYmdum5qO3Sip1",
+            "title": "Développeur Web Full-Stack H/F",
+            "description": "Un métier passion !\nEt si vous rejoigniez des équipes conviviales au service du client ?\nOn commence par le début, qui sommes-nous ? Trenois Decamps, c’est l’histoire d’une quincaillerie familiale, en pleine expansion, reconnue pour son expertise.\nOk, mais une expertise dans quoi ? Dans le négoce de produits techniques, et, plus particulièrement, dans l’univers de la serrurerie, de l’outillage, de",
+            "country": "fr",
+            "remote_days": 1,
+            "remote_frequency": "hybrid",
+            "experience": 3,
+            "currency": null,
+            "salary_max": 38,
+            "salary_min": 30,
+            "contract": [
+                "permanent"
+            ],
+            "recurrence": "year",
+            "type": "fullstack",
+            "english_name": "Fullstack developer",
+            "french_name": "Développeur.euse Full stack",
+            "skills": [
+                {
+                    "name": "Bootstrap",
+                    "value": 50.0
+                },
+                {
+                    "name": "Docker",
+                    "value": 50.0
+                },
+                {
+                    "name": "Git",
+                    "value": 50.0
+                },
+                {
+                    "name": "Gitlab",
+                    "value": 50.0
+                },
+                {
+                    "name": "Javascript",
+                    "value": 50.0
+                },
+                {
+                    "name": "JQuery",
+                    "value": 50.0
+                },
+                {
+                    "name": "Mysql",
+                    "value": 50.0
+                },
+                {
+                    "name": "PHP",
+                    "value": 50.0
+                },
+                {
+                    "name": "React",
+                    "value": 50.0
+                },
+                {
+                    "name": "Slack",
+                    "value": 50.0
+                },
+                {
+                    "name": "VueJS",
+                    "value": 50.0
+                },
+                {
+                    "name": "Azure",
+                    "value": 50.0
+                },
+                {
+                    "name": "SQL",
+                    "value": 50.0
+                },
+                {
+                    "name": "API Platform",
+                    "value": 50.0
+                },
+                {
+                    "name": "Angular",
+                    "value": 50.0
+                },
+                {
+                    "name": "Jira",
+                    "value": 50.0
+                },
+                {
+                    "name": "Réseau ",
+                    "value": 50.0
+                },
+                {
+                    "name": "Symfony",
+                    "value": 50.0
+                }
+            ],
+            "ranking": 30
+        }
+    },
+    {
+        "entreprise": {
+            "id": "7zbjQTLKKRPdiJyYmdum5qO3Sip1",
+            "name": "TRENOIS DECAMPS",
+            "seo": "trenois-decamps",
+            "type": "product_company",
+            "sectors": [
+                "Retail",
+                "Handtools",
+                "Building_Materials",
+                "Distribution_and_Wholesalers"
+            ],
+            "location": [
+                "Wasquehal, France"
+            ],
+            "lat": null,
+            "lng": null
+        },
+        "offer": {
+            "company_id": "7zbjQTLKKRPdiJyYmdum5qO3Sip1",
+            "title": "Développeur(se) Front-End E-commerce H/F",
+            "description": "Un métier passion !\nEt si vous l’exerciez au sein de nos équipes, dans une entreprise familiale ?\nQui sommes-nous ?\nTRENOIS DECAMPS est un des leaders de la distribution de matériel pour les professionnels du bâtiment et de l’industrie.\nEn pleine expansion, nous sommes reconnus pour notre expertise et la convivialité de nos 850 collaborateurs dans 70 points de vente en France.\nProches de nos clien",
+            "country": "fr",
+            "remote_days": 1,
+            "remote_frequency": "hybrid",
+            "experience": 5,
+            "currency": "€",
+            "salary_max": 50,
+            "salary_min": 35,
+            "contract": [
+                "permanent"
+            ],
+            "recurrence": "year",
+            "type": "lead developer",
+            "english_name": "Lead developer",
+            "french_name": "Lead developer",
+            "skills": [
+                {
+                    "name": "Gitlab",
+                    "value": 50.0
+                },
+                {
+                    "name": "PHP",
+                    "value": 50.0
+                },
+                {
+                    "name": "React",
+                    "value": 50.0
+                },
+                {
+                    "name": "SEO",
+                    "value": 50.0
+                },
+                {
+                    "name": "Angular",
+                    "value": 50.0
+                },
+                {
+                    "name": "Jira",
+                    "value": 50.0
+                },
+                {
+                    "name": "Azure Devops",
+                    "value": 50.0
+                },
+                {
+                    "name": "Algolia",
+                    "value": 50.0
+                },
+                {
+                    "name": "Performance web",
+                    "value": 50.0
+                }
+            ],
+            "ranking": 30
+        }
+    },
+    {
+        "entreprise": {
+            "id": "vMCIgzZYK9g1wtUW1WjRhFsfeqr1",
+            "name": "Beedeez",
+            "seo": "beedeez",
+            "type": "startup",
+            "sectors": null,
+            "location": [
+                "Paris, France"
+            ],
+            "lat": null,
+            "lng": null
+        },
+        "offer": {
+            "company_id": "vMCIgzZYK9g1wtUW1WjRhFsfeqr1",
+            "title": "(Lead) Développeur Fullstack ReactJS/ReactNative/NodeJS ",
+            "description": " - Vous intégrerez une équipe passionnée, à la pointe de son domaine, qui ambitionne de révolutionner la transmission des connaissances en entreprise.  - Vous travaillerez sur des technos passionnantes, serez force de proposition (et écouté), sur une solution de learning  - Apps mobile ReactNative, solution en SaaS / ReactJS / NodeJS / MongoDB sur infrastructures cloud  - Beedeez est en forte croissance, c'est l'occasion d'intégrer / et d'influencer le développement de notre équipe  - Vous aimez l'open source, vous souhaitez contribuer, nous vous y encouragerons. -  - Les responsabilités -  - Etre force de proposition sur l'evolution de l'architecture des différentes applications - Développement de nouveaux micro-services Node.js / MongoDB - Développement de nouvelles fonctionnalités sur une application mobile React Native - Développement sur une solution SaaS / ReactJS Redux - Mise en place d'un serveur Apollo GraphQL -  - Profil recherché -  - De formation Bac+5, autodidacte ou en reconversion, nous recherchons avant tout des personnes passionnées, compétentes et souhaitant apporter leur savoir faire.  Une experience dans un environnement de développement SaaS, de préférences sur les technos Javascript sera un point positif. ",
+            "country": null,
+            "remote_days": null,
+            "remote_frequency": "no",
+            "experience": 0,
+            "currency": null,
+            "salary_max": 50,
+            "salary_min": 40,
+            "contract": [
+                "permanent"
+            ],
+            "recurrence": null,
+            "type": null,
+            "english_name": null,
+            "french_name": null,
+            "skills": [
+                {
+                    "name": "Express",
+                    "value": 70.0
+                },
+                {
+                    "name": "React Native",
+                    "value": 70.0
+                },
+                {
+                    "name": "React",
+                    "value": 70.0
+                },
+                {
+                    "name": "MongoDB",
+                    "value": 70.0
+                },
+                {
+                    "name": "Github",
+                    "value": 70.0
+                },
+                {
+                    "name": "Amazon Web Services",
+                    "value": 70.0
+                }
+            ],
+            "ranking": 30
+        }
+    },
+    {
+        "entreprise": {
+            "id": "ScXUja1iSVNof7AEsvmHo7LQwtg2",
+            "name": "Crème de la Crème",
+            "seo": "creme-de-la-creme",
+            "type": "product_company",
+            "sectors": null,
+            "location": [
+                "Paris, France"
+            ],
+            "lat": null,
+            "lng": null
+        },
+        "offer": {
+            "company_id": "ScXUja1iSVNof7AEsvmHo7LQwtg2",
+            "title": "FULL-STACK DEVELOPER",
+            "description": "Hello, mous recherchons un Fullstack Developer (AngularJS, Golang) en stage pour rejoindre l'équipe tech de Crème de la Crème et nous accompagner dans le développement de nos nouveaux produits/features  pour 2018.  -  - Poste basé à Paris 10. Belle team de 30 personnes. Moyenne d'âge 25 ans. - ",
+            "country": null,
+            "remote_days": null,
+            "remote_frequency": null,
+            "experience": 0,
+            "currency": null,
+            "salary_max": 2,
+            "salary_min": 1,
+            "contract": [
+                "internship"
+            ],
+            "recurrence": null,
+            "type": null,
+            "english_name": null,
+            "french_name": null,
+            "skills": [
+                {
+                    "name": "AngularJS"
+                },
+                {
+                    "name": "Go"
+                },
+                {
+                    "name": "Google Cloud"
+                },
+                {
+                    "name": "HTML5"
+                },
+                {
+                    "name": "CSS3"
+                },
+                {
+                    "name": "Angular"
+                }
+            ],
+            "ranking": 30
+        }
+    },
+    {
+        "entreprise": {
+            "id": "ddz21DeZFzNe0DUTSiqhlFQSspm2",
+            "name": "Finalgo",
+            "seo": "finalgo",
+            "type": "software_publisher",
+            "sectors": null,
+            "location": [
+                "Lyon, France"
+            ],
+            "lat": null,
+            "lng": null
+        },
+        "offer": {
+            "company_id": "ddz21DeZFzNe0DUTSiqhlFQSspm2",
+            "title": "Développeur Full Stack (H/F) ",
+            "description": "Afin d'accompagner notre volonté de digitaliser le marché du financement professionnel, nous sommes aujourd'hui à la recherche de notre futur(e) Développeur(se) Full Stack pour mener notre équipe qui s'agrandit petit à petit.  En raison du confinement, nous sommes tous en télétravail mais continuons malgré tout à innover pour aider les dirigeants et créateurs d'entreprises qui ont un besoin vital ",
+            "country": null,
+            "remote_days": null,
+            "remote_frequency": "hybrid",
+            "experience": 0,
+            "currency": null,
+            "salary_max": 40,
+            "salary_min": 35,
+            "contract": [
+                "permanent"
+            ],
+            "recurrence": null,
+            "type": null,
+            "english_name": null,
+            "french_name": null,
+            "skills": [
+                {
+                    "name": "Java",
+                    "value": 100.0
+                },
+                {
+                    "name": "Angular",
+                    "value": 100.0
+                },
+                {
+                    "name": "Javascript",
+                    "value": 100.0
+                },
+                {
+                    "name": "Mysql",
+                    "value": 70.0
+                },
+                {
+                    "name": "Spring Boot",
+                    "value": 70.0
+                }
+            ],
+            "ranking": 30
+        }
+    },
+    {
+        "entreprise": {
+            "id": "7zbjQTLKKRPdiJyYmdum5qO3Sip1",
+            "name": "TRENOIS DECAMPS",
+            "seo": "trenois-decamps",
+            "type": "product_company",
+            "sectors": [
+                "Retail",
+                "Handtools",
+                "Building_Materials",
+                "Distribution_and_Wholesalers"
+            ],
+            "location": [
+                "Wasquehal, France"
+            ],
+            "lat": null,
+            "lng": null
+        },
+        "offer": {
+            "company_id": "7zbjQTLKKRPdiJyYmdum5qO3Sip1",
+            "title": "Lead Développeur Front-End E-Commerce H/F",
+            "description": "Un métier passion !\nEt si vous l’exerciez au sein de nos équipes, dans une entreprise familiale ?\nQui sommes-nous ?\nTRENOIS DECAMPS est un des leaders de la distribution de matériel pour les professionnels du bâtiment et de l’industrie.\nEn pleine expansion, nous sommes reconnus pour notre expertise et la convivialité de nos 850 collaborateurs dans 70 points de vente en France.\nProches de nos clien",
+            "country": "fr",
+            "remote_days": 1,
+            "remote_frequency": "hybrid",
+            "experience": 3,
+            "currency": null,
+            "salary_max": null,
+            "salary_min": null,
+            "contract": [
+                "permanent"
+            ],
+            "recurrence": null,
+            "type": "front-end",
+            "english_name": "Front-end developer",
+            "french_name": "Développeur·euse Front-end",
+            "skills": [
+                {
+                    "name": "Angular",
+                    "value": 50.0
+                },
+                {
+                    "name": "Jira",
+                    "value": 50.0
+                },
+                {
+                    "name": "Azure Devops",
+                    "value": 50.0
+                },
+                {
+                    "name": "PHP",
+                    "value": 50.0
+                },
+                {
+                    "name": "Performance web",
+                    "value": 50.0
+                },
+                {
+                    "name": "SEO",
+                    "value": 50.0
+                },
+                {
+                    "name": "Algolia",
+                    "value": 50.0
+                },
+                {
+                    "name": "React",
+                    "value": 50.0
+                },
+                {
+                    "name": "Gitlab",
+                    "value": 50.0
+                }
+            ],
+            "ranking": 30
+        }
+    },
+    {
+        "entreprise": {
+            "id": "BRFxDlzadtbkoxvkKEvNs40fdEC3",
+            "name": "Budget Insight",
+            "seo": "budget-insight",
+            "type": "product_company",
+            "sectors": [
+                "Consulting_Professional_Services",
+                "B_B",
+                "SAAS"
+            ],
+            "location": [
+                "Paris, France"
+            ],
+            "lat": null,
+            "lng": null
+        },
+        "offer": {
+            "company_id": "BRFxDlzadtbkoxvkKEvNs40fdEC3",
+            "title": "Développeur python",
+            "description": " - Descriptif du poste - Rattaché directement au pôle Agrégation, vous intégrez Budget Insight en tant que développeur Python : - Vous développez de nouveaux connecteurs (agrégation, initiation de virement, scrapping de sites comme Amazon etc.) - Vous assurez la maintenance des connecteurs existants - Vous contribuez à l'élaboration de nouveaux outils de scraping - Possibilité de faire du reverse engineering  - Vous êtes rigoureux dans votre travail - Profil recherché - Vous êtes passionné par le développement et le scraping. Les API REST ne sont pas des notions étrangères, et vous souhaitez travailler chez Budget Insight pour rendre à leurs utilisateurs leurs données. - Vos atouts techniques : - Maîtrise du développement Python - Connaissance du protocole HTTP et du langage HTML - Utilisation du gestionnaire de versions git - Environnement sous Linux - L'intérêt pour le reverse-engineering est un plus - Savoir jouer à BZFlag (http://bzflag.org) et au babyfoot - Pas de niveau de diplôme demandé - Vos atouts relationnels : - Autonomie, curiosité - Savoir travailler en équipe et communiquer - Bonus : - Locaux en plein centre de Paris - Croissants (& pains aux raisins…) le lundi & Pizzas + formation le vendredi - Tickets restaurants de 11€ - Babyfoot & Switch - Equipe jeune et dynamique - Type d'emploi : Temps plein ",
+            "country": null,
+            "remote_days": null,
+            "remote_frequency": "no",
+            "experience": 0,
+            "currency": null,
+            "salary_max": 45,
+            "salary_min": 35,
+            "contract": [
+                "permanent"
+            ],
+            "recurrence": null,
+            "type": null,
+            "english_name": null,
+            "french_name": null,
+            "skills": [
+                {
+                    "name": "Debian",
+                    "value": 70.0
+                },
+                {
+                    "name": "Python",
+                    "value": 70.0
+                },
+                {
+                    "name": "Redhat",
+                    "value": 70.0
+                },
+                {
+                    "name": "Backend",
+                    "value": 70.0
+                }
+            ],
+            "ranking": 30
+        }
+    },
+    {
+        "entreprise": {
+            "id": "EYDvCAuzsjcu6Zu1uSMaO6RN7VL2",
+            "name": "NGPA",
+            "seo": "ngpa",
+            "type": "product_company",
+            "sectors": null,
+            "location": [
+                "Tillé, France",
+                "Montpellier, France"
+            ],
+            "lat": null,
+            "lng": null
+        },
+        "offer": {
+            "company_id": "EYDvCAuzsjcu6Zu1uSMaO6RN7VL2",
+            "title": "Développeur Backend c# / .Net (H/F)",
+            "description": " Nous ouvrons le poste à des développeurs jeunes diplômés ou avec une récente expérience de développement. Vous serez accompagné par des développeurs expérimentés. L'équipe actuelle est composée de 7 développeurs !☺  Mission Vous travaillerez au quotidien en étroite collaboration avec les chefs de projets qui élaborent le cahier des charges. Vous interviendrez dans l'analyse technique et fonctionn",
+            "country": null,
+            "remote_days": null,
+            "remote_frequency": "hybrid",
+            "experience": 0,
+            "currency": null,
+            "salary_max": 35,
+            "salary_min": 30,
+            "contract": [
+                "permanent"
+            ],
+            "recurrence": null,
+            "type": null,
+            "english_name": null,
+            "french_name": null,
+            "skills": [
+                {
+                    "name": ".NET core",
+                    "value": 70.0
+                },
+                {
+                    "name": "C#",
+                    "value": 50.0
+                },
+                {
+                    "name": "SQL",
+                    "value": 80.0
+                },
+                {
+                    "name": "Azure Devops",
+                    "value": 50.0
+                },
+                {
+                    "name": "CSS3",
+                    "value": 50.0
+                }
+            ],
+            "ranking": 30
+        }
+    },
+    {
+        "entreprise": {
+            "id": "0UQ6K7esCZcdYcl3Zb8AnDAHRMn1",
+            "name": "Kaïbee",
+            "seo": "kaibee",
+            "type": "service_company",
+            "sectors": [
+                "Media",
+                "E_Commerce_Marketplaces",
+                "Banking_Mortgages"
+            ],
+            "location": [
+                "Lyon, France"
+            ],
+            "lat": null,
+            "lng": null
+        },
+        "offer": {
+            "company_id": "0UQ6K7esCZcdYcl3Zb8AnDAHRMn1",
+            "title": "Développeur .NET Azure (+Craft)",
+            "description": "Amis développeurs,\nNous recherchons un nouveau Développeur .Net H/F orienté Craft pour rejoindre notre équipe dès que possible au cœur de notre Agence lyonnaise.\nLe profil que nous recherchons ?\n\n3 ans d'expérience minimum\nExpert en C#.Net Core / EF Core / ASP.Net core\nAdepte des bonnes pratiques de développement (Orga feature Teams, TDD, BDD avec Specflow, Architecture microservices)\nMaturité ava",
+            "country": "fr",
+            "remote_days": 3,
+            "remote_frequency": "hybrid",
+            "experience": 3,
+            "currency": null,
+            "salary_max": 60,
+            "salary_min": 42,
+            "contract": [
+                "permanent"
+            ],
+            "recurrence": "year",
+            "type": "backend",
+            "english_name": "Back-end developer",
+            "french_name": "Développeur·euse Back-end",
+            "skills": [
+                {
+                    "name": "Github",
+                    "value": 50.0
+                },
+                {
+                    "name": "Gitlab",
+                    "value": 50.0
+                },
+                {
+                    "name": "Azure",
+                    "value": 50.0
+                },
+                {
+                    "name": ".NET core",
+                    "value": 50.0
+                },
+                {
+                    "name": "Agile",
+                    "value": 50.0
+                },
+                {
+                    "name": "C#",
+                    "value": 50.0
+                }
+            ],
+            "ranking": 30
+        }
+    },
+    {
+        "entreprise": {
+            "id": "0UQ6K7esCZcdYcl3Zb8AnDAHRMn1",
+            "name": "Kaïbee",
+            "seo": "kaibee",
+            "type": "service_company",
+            "sectors": [
+                "Media",
+                "E_Commerce_Marketplaces",
+                "Banking_Mortgages"
+            ],
+            "location": [
+                "Orvault, France"
+            ],
+            "lat": null,
+            "lng": null
+        },
+        "offer": {
+            "company_id": "0UQ6K7esCZcdYcl3Zb8AnDAHRMn1",
+            "title": "Dev Backend OU FullStack  F/H",
+            "description": "À la recherche d'une entreprise à taille humaine? De projets à impact et qui ont du sens? TU ES AU BON ENDROIT 👇\nTeam de 15 passionnés sur Nantes, on cherche à renforcer notre équipe d'ingénieurs confirmés/séniors pour des projets 100% Builds, Crafts et Agiles.\n\n**NOS PROJETS**\n\nSélectionnant avec soin ses missions en fonction de ces critères, Kaïbee se positionne comme une ESN avant tout tournée",
+            "country": "fr",
+            "remote_days": 4,
+            "remote_frequency": "hybrid",
+            "experience": 2,
+            "currency": null,
+            "salary_max": 60,
+            "salary_min": 37,
+            "contract": [
+                "permanent"
+            ],
+            "recurrence": "year",
+            "type": "backend",
+            "english_name": "Back-end developer",
+            "french_name": "Développeur·euse Back-end",
+            "skills": [
+                {
+                    "name": "Java JEE",
+                    "value": 50.0
+                },
+                {
+                    "name": "Java",
+                    "value": 50.0
+                },
+                {
+                    "name": "Spring Boot",
+                    "value": 50.0
+                },
+                {
+                    "name": "Docker",
+                    "value": 50.0
+                },
+                {
+                    "name": "Amazon Web Services",
+                    "value": 50.0
+                },
+                {
+                    "name": "Kubernetes",
+                    "value": 50.0
+                },
+                {
+                    "name": "Azure",
+                    "value": 50.0
+                },
+                {
+                    "name": "Angular",
+                    "value": 50.0
+                },
+                {
+                    "name": "React",
+                    "value": 50.0
+                },
+                {
+                    "name": "NodeJS",
+                    "value": 50.0
+                },
+                {
+                    "name": "Selenium",
+                    "value": 50.0
+                },
+                {
+                    "name": "Cucumber",
+                    "value": 50.0
+                }
+            ],
+            "ranking": 30
+        }
+    },
+    {
+        "entreprise": {
+            "id": "0UQ6K7esCZcdYcl3Zb8AnDAHRMn1",
+            "name": "Kaïbee",
+            "seo": "kaibee",
+            "type": "service_company",
+            "sectors": [
+                "Media",
+                "E_Commerce_Marketplaces",
+                "Banking_Mortgages"
+            ],
+            "location": [
+                "Bordeaux, France"
+            ],
+            "lat": null,
+            "lng": null
+        },
+        "offer": {
+            "company_id": "0UQ6K7esCZcdYcl3Zb8AnDAHRMn1",
+            "title": "Développeur C#/.NETCORE (H/F)",
+            "description": "Venez nous rejoindre à bord de KAÏBEE Bordeaux pour des projets IT, nous sommes à la recherche de notre FUTUR(E)S KAÏBER C#/.NET.\nFondé à Paris en 2015, nous sommes présents à Bordeaux depuis 2021, KAIBEE est un armateur d’expéditions IT mettant son expertise au service de grands groupes du bassin bordelais.\nAlors si tu penses avoir les épaules solides pour affronter de nouveaux défis dans une sup",
+            "country": "fr",
+            "remote_days": 3,
+            "remote_frequency": "hybrid",
+            "experience": 2,
+            "currency": null,
+            "salary_max": 55,
+            "salary_min": 35,
+            "contract": [
+                "permanent"
+            ],
+            "recurrence": "year",
+            "type": "backend",
+            "english_name": "Back-end developer",
+            "french_name": "Développeur·euse Back-end",
+            "skills": [
+                {
+                    "name": "ASP dot-net",
+                    "value": 50.0
+                },
+                {
+                    "name": ".NET core",
+                    "value": 50.0
+                },
+                {
+                    "name": "C#",
+                    "value": 50.0
+                }
+            ],
+            "ranking": 30
+        }
+    },
+    {
+        "entreprise": {
+            "id": "O228K3ZYaUWeKBpxoQAR6A1gvxP2",
+            "name": "Groupe ADENES ",
+            "seo": "groupe-adenes",
+            "type": "product_company",
+            "sectors": [
+                "Insurance",
+                "Consulting_Professional_Services",
+                "Construction"
+            ],
+            "location": [
+                "Lyon, France"
+            ],
+            "lat": null,
+            "lng": null
+        },
+        "offer": {
+            "company_id": "O228K3ZYaUWeKBpxoQAR6A1gvxP2",
+            "title": "Développeur Fullstack .NET PHP / Angular H/F",
+            "description": "Avec5000 salariés en France et à l’international et plus de 1600 experts répartissur plus de 150 agences en France, le groupe ADENES est un des leaders enFrance sur le marché de l’expertise et des services à l’Assurance. Reconnu partous les assureurs du marché français, ADENES intervient à la suite desinistres dommages, responsabilité civile, construction, automobile auprès desEntreprises, Profess",
+            "country": null,
+            "remote_days": 1,
+            "remote_frequency": "hybrid",
+            "experience": 0,
+            "currency": "€",
+            "salary_max": 50,
+            "salary_min": 39,
+            "contract": [
+                "permanent"
+            ],
+            "recurrence": "year",
+            "type": "fullstack",
+            "english_name": "Fullstack developer",
+            "french_name": "Développeur.euse Full stack",
+            "skills": [
+                {
+                    "name": "Angular",
+                    "value": 50.0
+                },
+                {
+                    "name": "Azure",
+                    "value": 50.0
+                },
+                {
+                    "name": "Azure Devops",
+                    "value": 50.0
+                },
+                {
+                    "name": "NUXT",
+                    "value": 50.0
+                },
+                {
+                    "name": "PHP",
+                    "value": 50.0
+                },
+                {
+                    "name": "C#",
+                    "value": 50.0
+                },
+                {
+                    "name": "Kanban",
+                    "value": 50.0
+                },
+                {
+                    "name": "SCRUM",
+                    "value": 50.0
+                },
+                {
+                    "name": "SQL",
+                    "value": 50.0
+                },
+                {
+                    "name": "Symfony",
+                    "value": 50.0
+                }
+            ],
+            "ranking": 30
+        }
+    },
+    {
+        "entreprise": {
+            "id": "O228K3ZYaUWeKBpxoQAR6A1gvxP2",
+            "name": "Groupe ADENES ",
+            "seo": "groupe-adenes",
+            "type": "product_company",
+            "sectors": [
+                "Insurance",
+                "Consulting_Professional_Services",
+                "Construction"
+            ],
+            "location": [
+                "Lyon, France"
+            ],
+            "lat": null,
+            "lng": null
+        },
+        "offer": {
+            "company_id": "O228K3ZYaUWeKBpxoQAR6A1gvxP2",
+            "title": "Ingénieur BPM Camunda 8 & Process Automation F/H",
+            "description": "ADENES Group est un leader européen de l'expertise enassurance, présent dans 9 pays avec plus de 5 000 collaborateurs et 1 600experts terrain. Nous intervenons avant, pendant et après la survenance d'unsinistre pour offrir le meilleur accompagnement possible aux assureurs commeaux assurés. Notre mission repose sur l'expertise, la confiance etl'amélioration continue de l'expérience sinistre.\n\nLa Di",
+            "country": null,
+            "remote_days": 1,
+            "remote_frequency": "hybrid",
+            "experience": 0,
+            "currency": "€",
+            "salary_max": 44,
+            "salary_min": 37,
+            "contract": [
+                "permanent"
+            ],
+            "recurrence": "year",
+            "type": null,
+            "english_name": "Automation Engineer",
+            "french_name": "Ingénieur en Automatisme·",
+            "skills": [
+                {
+                    "name": "Anglais",
+                    "value": 50.0
+                },
+                {
+                    "name": "API REST",
+                    "value": 50.0
+                },
+                {
+                    "name": "Azure",
+                    "value": 50.0
+                },
+                {
+                    "name": "Azure Devops",
+                    "value": 50.0
+                },
+                {
+                    "name": "C#",
+                    "value": 50.0
+                },
+                {
+                    "name": "Kanban",
+                    "value": 50.0
+                },
+                {
+                    "name": "Management",
+                    "value": 50.0
+                },
+                {
+                    "name": "SCRUM",
+                    "value": 50.0
+                }
+            ],
+            "ranking": 30
+        }
+    },
+    {
+        "entreprise": {
+            "id": "O228K3ZYaUWeKBpxoQAR6A1gvxP2",
+            "name": "Groupe ADENES ",
+            "seo": "groupe-adenes",
+            "type": "product_company",
+            "sectors": [
+                "Insurance",
+                "Consulting_Professional_Services",
+                "Construction"
+            ],
+            "location": [
+                "Lyon, France"
+            ],
+            "lat": null,
+            "lng": null
+        },
+        "offer": {
+            "company_id": "O228K3ZYaUWeKBpxoQAR6A1gvxP2",
+            "title": "Développeur confirmé F/H",
+            "description": "Avec 5000salariés en France et à l’international et plus de 1600 experts répartis surplus de 150 agences en France, le groupe ADENES est un des leaders en Francesur le marché de l’expertise et des services à l’Assurance. Reconnu par tousles assureurs du marché français, ADENES intervient à la suite de sinistresdommages, responsabilité civile, construction, automobile auprès desEntreprises, Profess",
+            "country": null,
+            "remote_days": 1,
+            "remote_frequency": "hybrid",
+            "experience": 0,
+            "currency": "€",
+            "salary_max": 50,
+            "salary_min": 39,
+            "contract": [
+                "permanent"
+            ],
+            "recurrence": "year",
+            "type": "backend",
+            "english_name": "Back-end developer",
+            "french_name": "Développeur·euse Back-end",
+            "skills": [
+                {
+                    "name": "Azure",
+                    "value": 50.0
+                },
+                {
+                    "name": "Kanban",
+                    "value": 50.0
+                },
+                {
+                    "name": "SCRUM",
+                    "value": 50.0
+                },
+                {
+                    "name": "Angular",
+                    "value": 50.0
+                },
+                {
+                    "name": "Azure Devops",
+                    "value": 50.0
+                },
+                {
+                    "name": "SQL",
+                    "value": 50.0
+                },
+                {
+                    "name": "C",
+                    "value": 50.0
+                },
+                {
+                    "name": "C#",
+                    "value": 50.0
+                }
+            ],
+            "ranking": 30
+        }
+    },
+    {
+        "entreprise": {
+            "id": "h3gQh31y2VbYlEYSRuzP3o9Eg482",
+            "name": "Zar",
+            "seo": "zar",
+            "type": "product_company",
+            "sectors": null,
+            "location": [
+                "Paris, France"
+            ],
+            "lat": null,
+            "lng": null
+        },
+        "offer": {
+            "company_id": "h3gQh31y2VbYlEYSRuzP3o9Eg482",
+            "title": "Senior Machine Learning Engineer",
+            "description": "About us\nZar is building the next generation of coaching tools for esports players. We leverage machine learning to provide comprehensive support to gamers in their quest for progression and self-achi",
+            "country": null,
+            "remote_days": null,
+            "remote_frequency": "hybrid",
+            "experience": 5,
+            "currency": null,
+            "salary_max": null,
+            "salary_min": null,
+            "contract": [
+                "permanent"
+            ],
+            "recurrence": null,
+            "type": null,
+            "english_name": null,
+            "french_name": null,
+            "skills": [
+                {
+                    "name": "Python",
+                    "value": 100.0
+                },
+                {
+                    "name": "NoSQL",
+                    "value": 30.0
+                },
+                {
+                    "name": "PostgreSQL",
+                    "value": 30.0
+                },
+                {
+                    "name": "Google Cloud",
+                    "value": 70.0
+                }
+            ],
+            "ranking": 30
+        }
+    },
+    {
+        "entreprise": {
+            "id": "AJXAezGpiahbNAwGRluhJy7Gs5A3",
+            "name": "Neomi",
+            "seo": "neomi",
+            "type": "startup",
+            "sectors": [
+                "Real_Estate"
+            ],
+            "location": [
+                "Paris, France"
+            ],
+            "lat": null,
+            "lng": null
+        },
+        "offer": {
+            "company_id": "AJXAezGpiahbNAwGRluhJy7Gs5A3",
+            "title": "Cloud Ops",
+            "description": "A propos de Neomi\nNeomi est une start-up qui vise à améliorer et faciliter les relations entre banques et promoteurs immobilier. Nous sommes actuellement 8 et en phase de croissance rapide.\nNous sommes situés en plein cœur de Paris dans un accélérateur de startups (Le Village by CA, 55 rue de la Boétie, 75008 PARIS).\nhttps://www.linkedin.com/company/neomi-immo/\nProfil recherché\n\nDe formation Bac+3",
+            "country": "fr",
+            "remote_days": 3,
+            "remote_frequency": "hybrid",
+            "experience": 1,
+            "currency": null,
+            "salary_max": 50,
+            "salary_min": 40,
+            "contract": [
+                "permanent"
+            ],
+            "recurrence": null,
+            "type": "devops",
+            "english_name": "DevOps",
+            "french_name": "DevOps",
+            "skills": [
+                {
+                    "name": "Kubernetes",
+                    "value": 50.0
+                },
+                {
+                    "name": "Docker",
+                    "value": 50.0
+                },
+                {
+                    "name": "Terraform",
+                    "value": 50.0
+                },
+                {
+                    "name": "Azure",
+                    "value": 50.0
+                }
+            ],
+            "ranking": 30
+        }
+    },
+    {
+        "entreprise": {
+            "id": "Ne533GXzqFNMlTecWS6BQqzfrrA2",
+            "name": "SNCF Connect & Tech",
+            "seo": "sncf-connect-and-tech",
+            "type": "product_company",
+            "sectors": [
+                "Transportation",
+                "Ground_Transportation",
+                "E_Commerce_Marketplaces"
+            ],
+            "location": [
+                "Puteaux, France"
+            ],
+            "lat": null,
+            "lng": null
+        },
+        "offer": {
+            "company_id": "Ne533GXzqFNMlTecWS6BQqzfrrA2",
+            "title": "DELIVERY MANAGER (H/F)",
+            "description": "Le Delivery Manager a pour mission d’encadrer les équipes IT gérant un projet ou produit de bout-en-bout, dans les phases de Build et de Run, et dans un mode de fonctionnement Agile/DevOps.\n\nSon rôle est d’assurer l’efficacité de ses équipes sur les sujets de QoS, de Delivery et d’Agilité, et de veiller à ce qu’elles se montrent à la hauteur du cadre d’autonomie qui leur est confié. Il suit égalem",
+            "country": "fr",
+            "remote_days": 3,
+            "remote_frequency": "hybrid",
+            "experience": 1,
+            "currency": "€",
+            "salary_max": 60,
+            "salary_min": 40,
+            "contract": [
+                "permanent"
+            ],
+            "recurrence": "year",
+            "type": "scrum master",
+            "english_name": "Scrum Master",
+            "french_name": "Scrum Master",
+            "skills": [
+                {
+                    "name": "Gestion de projet",
+                    "value": 50.0
+                },
+                {
+                    "name": "Management",
+                    "value": 50.0
+                }
+            ],
+            "ranking": 30
+        }
+    },
+    {
+        "entreprise": {
+            "id": "cJIVGhMgt6fXjEYdMmKRDI5W26G2",
+            "name": "Incepto",
+            "seo": "incepto",
+            "type": "software_publisher",
+            "sectors": [
+                "Health_Wellness"
+            ],
+            "location": [
+                "Paris, France"
+            ],
+            "lat": null,
+            "lng": null
+        },
+        "offer": {
+            "company_id": "cJIVGhMgt6fXjEYdMmKRDI5W26G2",
+            "title": "Software Engineer in Tests",
+            "description": " Overview Testing is an essential part of a software. This is all the more true in the case of medical software where testing is critical to patient safety. Our testing team is at a crossroads of several fieds: business, clinical and technical. At Incepto, the Software Engineer in Tests does not execute manual tests but builds generic and scalable tests automation softwares. He/she is deeply invol",
+            "country": null,
+            "remote_days": null,
+            "remote_frequency": "hybrid",
+            "experience": 1,
+            "currency": null,
+            "salary_max": null,
+            "salary_min": null,
+            "contract": [
+                "permanent"
+            ],
+            "recurrence": null,
+            "type": "qa",
+            "english_name": "Software tester (QA)",
+            "french_name": "Testeur·euse logiciel (QA)",
+            "skills": [
+                {
+                    "name": "Java",
+                    "value": 80.0
+                },
+                {
+                    "name": "Python",
+                    "value": 80.0
+                },
+                {
+                    "name": "Selenium",
+                    "value": 60.0
+                },
+                {
+                    "name": "Docker",
+                    "value": 70.0
+                },
+                {
+                    "name": "Google Cloud",
+                    "value": 50.0
+                },
+                {
+                    "name": "Kubernetes",
+                    "value": 20.0
+                }
+            ],
+            "ranking": 30
+        }
+    },
+    {
+        "entreprise": {
+            "id": "driTEEStKUQQ6sJ9b7oOPHl5LEJ3",
+            "name": "STIME",
+            "seo": "stime",
+            "type": "product_company",
+            "sectors": [
+                "Retail"
+            ],
+            "location": [
+                "Châtillon, France"
+            ],
+            "lat": null,
+            "lng": null
+        },
+        "offer": {
+            "company_id": "driTEEStKUQQ6sJ9b7oOPHl5LEJ3",
+            "title": "DevOps H/F",
+            "description": "Vos missions\n\nMaintenir en condition opérationnelle les infrastructures virtualisées en diagnostiquant les pannes et les dysfonctionnements\nConfigurer et dimensionner les plateformes en fonction des performances requises\nIndustrialiser les architectures cibles et configurer les équipements (CI / CD)\nMettre en place des procédures et outils de surveillance permettant de garantir la haute disponibil",
+            "country": "fr",
+            "remote_days": 2,
+            "remote_frequency": "hybrid",
+            "experience": 5,
+            "currency": null,
+            "salary_max": 60,
+            "salary_min": 50,
+            "contract": [
+                "permanent"
+            ],
+            "recurrence": "year",
+            "type": "devops",
+            "english_name": "DevOps",
+            "french_name": "DevOps",
+            "skills": [
+                {
+                    "name": "Google Cloud",
+                    "value": 50.0
+                },
+                {
+                    "name": "Kubernetes",
+                    "value": 50.0
+                },
+                {
+                    "name": "Microsoft SQL Server",
+                    "value": 50.0
+                },
+                {
+                    "name": "Grafana",
+                    "value": 50.0
+                },
+                {
+                    "name": "Gitlab",
+                    "value": 50.0
+                },
+                {
+                    "name": "Jenkins",
+                    "value": 50.0
+                },
+                {
+                    "name": "Azure Devops",
+                    "value": 50.0
+                },
+                {
+                    "name": "Terraform",
+                    "value": 50.0
+                },
+                {
+                    "name": "Prometheus",
+                    "value": 50.0
+                },
+                {
+                    "name": "VMWare",
+                    "value": 50.0
+                },
+                {
+                    "name": "Ansible",
+                    "value": 50.0
+                },
+                {
+                    "name": "SQL",
+                    "value": 50.0
+                }
+            ],
+            "ranking": 30
+        }
+    },
+    {
+        "entreprise": {
+            "id": "PVpFneHXA5ZRpqzxW5wInvg5Txx1",
+            "name": "PUBLICIS SAPIENT ENGINEERING",
+            "seo": "publicis-sapient-engineering",
+            "type": "service_company",
+            "sectors": null,
+            "location": [
+                "Paris, France"
+            ],
+            "lat": null,
+            "lng": null
+        },
+        "offer": {
+            "company_id": "PVpFneHXA5ZRpqzxW5wInvg5Txx1",
+            "title": "Developpeur Back end ",
+            "description": "Descriptif du poste -  - Chez Xebia nos Développeurs ont l’amour du travail bien fait. Ils ont la volonté de mettre en œuvre les solutions techniques les mieux adaptées pour nos clients. -  - Epris de nouvelles technologies et de partage, ils travaillent en collaboration avec leur équipe et l’ensemble des membres de Xebia afin de façonner la meilleure solution. Artisans du code, ils appliquent les bonnes pratiques de qualité et de développement (tests, analyse du code, performance, etc.) dans la mise en place de leurs créations. -  - Nos espaces de création sont variés et donnent à chacun l’opportunité de partager son savoir : notre blog technique, les conférences les plus courues (Devoxx, Mix IT, etc.), des BBL, nos TechEvents (Mois de la Data by Xebia), la Xebicon … et tout ce que notre imagination de technophiles peut offrir :« Sky is the limit! » -  - Technologies abordées - Bibliothèque de tests unitaires (JUnit, Mocha…) ;\nOutils de couverture de code (Istanbul, Jacoco...) ;\nLogiciels d’analyse de code (SonarQube, Eslint…). -  - Profil recherché -  - Crafts(wo)men passionné(e)s only ! -  - Compétences attendues - Connaissances approfondies d'un ou plusieurs langages de programmation ;\nBonne culture générale informatique (méthodologies agiles, environnements, intégration continue) ;\nOuverture sur la communauté ;\nConnaissance théorique et/ou pratique du Test Driven Development ;\nCapacité à estimer la complexité des tâches techniques et Users Stories fonctionnelles. - Déroulement des entretiens -  - Déroulement des entretiens - Postulez à l'offre ; - Échangez avec un recruteur autour de vos envies, de vos passions et de Xebia ; - Développez un exercice technique chez vous dans la technologie de votre choix ; - Rencontrez un Consultant Xebia pour discuter de votre exercice et de ce qui vous anime ; - Rencontrez l'un des Directeurs Opérationnels de Xebia pour un dernier échange ; - Signez votre contrat, et votre intégration commence !",
+            "country": null,
+            "remote_days": null,
+            "remote_frequency": "no",
+            "experience": 2,
+            "currency": null,
+            "salary_max": null,
+            "salary_min": null,
+            "contract": [
+                "permanent"
+            ],
+            "recurrence": null,
+            "type": null,
+            "english_name": null,
+            "french_name": null,
+            "skills": [
+                {
+                    "name": "Java JEE",
+                    "value": 100.0
+                },
+                {
+                    "name": "Javascript",
+                    "value": 100.0
+                },
+                {
+                    "name": "Amazon Web Services",
+                    "value": 90.0
+                },
+                {
+                    "name": "Google Cloud",
+                    "value": 80.0
+                },
+                {
+                    "name": "vueJS",
+                    "value": 70.0
+                },
+                {
+                    "name": "Swift",
+                    "value": 70.0
+                },
+                {
+                    "name": "Kotlin",
+                    "value": 80.0
+                },
+                {
+                    "name": "Python",
+                    "value": 80.0
+                },
+                {
+                    "name": "Scala",
+                    "value": 70.0
+                },
+                {
+                    "name": "AngularJS",
+                    "value": 70.0
+                },
+                {
+                    "name": "NodeJS",
+                    "value": 70.0
+                },
+                {
+                    "name": "React",
+                    "value": 80.0
+                }
+            ],
+            "ranking": 30
+        }
+    },
+    {
+        "entreprise": {
+            "id": "PVpFneHXA5ZRpqzxW5wInvg5Txx1",
+            "name": "PUBLICIS SAPIENT ENGINEERING",
+            "seo": "publicis-sapient-engineering",
+            "type": "service_company",
+            "sectors": null,
+            "location": [
+                "France"
+            ],
+            "lat": null,
+            "lng": null
+        },
+        "offer": {
+            "company_id": "PVpFneHXA5ZRpqzxW5wInvg5Txx1",
+            "title": "Développeur Front-End (H/F)",
+            "description": "Mission - ** Le développeur front-end chez Xebia ** : -  - Chez nous, le développeur front-end est un développeur à part entière !  - Il/Elle n’est ni un intégrateur, ni un designer.  - Que nous soyons spécialisé(e)s ou intéressé(e)s  par les frameworks JS du moment en (React, en Vue.js ou en Angular), nos missions nous amènent à nous pencher sur des problématiques aussi diverses que variées. Redux, GraphQL, SSR, Performance, sont donc des termes du quotidien, toujours supportés par une curiosité sans faille et une motivation inébranlable pour faire du craftsmanship. -  - ** Vous partagez avec nous la même vision du job ? Ok, parlons maintenant de l’environnement ! ** -  - Nous sommes agiles et nous avons la passion du craftsmanship. Nous appliquons les bonnes pratiques de qualité et de développement (tests, analyse du code, performance, clean code etc.) dans la mise en place de nos créations.  - Tout cela démontre notre volonté à mettre en œuvre les solutions techniques les mieux adaptées pour nos clients. -  - ** Vous chez nous ? ** -  - Vous aurez la possibilité d'être formé(e), et de partager auprès de la communauté technique tout au long de votre carrière professionnelle notamment avec notre XKE ( Xebia Knowledge Exchange ) qui se déroule une fois par mois au sein de notre siège.  - Mais aussi l'occasion de partager votre savoir sur notre blog technique  au cours des conférences techniques les plus courues (Best of Web, DevFest, dotJS, dotCSS, Devoxx, MiXiT,ect), des BBL, nos TechEvents ou encore la Xebicon. - En bref, tout ce que votre imagination de technophiles peut vous offrir: \" Sky is the limit!\". -  - Profil recherché - Vous avez au moins deux ans d’expérience professionnelle (hors stage) en développement front-end  sur un ou plusieurs des frameworks JS suivants: React, Vue, Angular - Vous avez une bonne connaissance et mise en pratique en HTML5 / CSS3 /JavaScript (ES2018, ESNext) - Vous êtes stimulé(e) par la simple notion du mot “ Craft”  et vous avez une curiosité pour les technologies JavaScript côté serveur (Node.js, GraphQL) - Vous avez une bonne connaissance des standards Web et des appétences sur les problématiques multi-navigateurs, de sécurité et de performances - Vous vous intéressez aux problématiques  UX/UI - ",
+            "country": null,
+            "remote_days": null,
+            "remote_frequency": "no",
+            "experience": 2,
+            "currency": null,
+            "salary_max": null,
+            "salary_min": null,
+            "contract": [
+                "permanent"
+            ],
+            "recurrence": null,
+            "type": null,
+            "english_name": null,
+            "french_name": null,
+            "skills": [
+                {
+                    "name": "Angular",
+                    "value": 70.0
+                },
+                {
+                    "name": "React",
+                    "value": 80.0
+                },
+                {
+                    "name": "vueJS",
+                    "value": 70.0
+                },
+                {
+                    "name": "HTML5",
+                    "value": 70.0
+                },
+                {
+                    "name": "CSS3",
+                    "value": 70.0
+                },
+                {
+                    "name": "NodeJS",
+                    "value": 70.0
+                },
+                {
+                    "name": "Typescript",
+                    "value": 70.0
+                },
+                {
+                    "name": "Fullstack",
+                    "value": 70.0
+                }
+            ],
+            "ranking": 30
+        }
+    },
+    {
+        "entreprise": {
+            "id": "iiF1lLWaaaQk1ylW9TsGCTf6LAV2",
+            "name": "MAIF",
+            "seo": "maif",
+            "type": "product_company",
+            "sectors": [
+                "Insurance"
+            ],
+            "location": [
+                "Niort, France"
+            ],
+            "lat": null,
+            "lng": null
+        },
+        "offer": {
+            "company_id": "iiF1lLWaaaQk1ylW9TsGCTf6LAV2",
+            "title": "Développeur React / Spring Boot",
+            "description": "Depuis plusieurs années, la MAIF accentue l'importance du métier de développeur et renforce ses équipes avec des développeuses et des développeurs backend, frontend et fullstack Java/JavaScript.\nNous avons créé la Guilde Développement MAIF, qui constitue un collectif tourné vers le partage, l'entraide et un objectif commun : être un espace d'échange, de partage de connaissance pour faire vivre et ",
+            "country": "fr",
+            "remote_days": 3,
+            "remote_frequency": "hybrid",
+            "experience": 2,
+            "currency": "€",
+            "salary_max": 52,
+            "salary_min": 39,
+            "contract": [
+                "permanent"
+            ],
+            "recurrence": "year",
+            "type": "fullstack",
+            "english_name": "Fullstack developer",
+            "french_name": "Développeur.euse Full stack",
+            "skills": [
+                {
+                    "name": "Java",
+                    "value": 100.0
+                },
+                {
+                    "name": "Javascript",
+                    "value": 100.0
+                },
+                {
+                    "name": "Spring",
+                    "value": 100.0
+                },
+                {
+                    "name": "React",
+                    "value": 100.0
+                },
+                {
+                    "name": "Spring Boot",
+                    "value": 100.0
+                }
+            ],
+            "ranking": 30
+        }
+    },
+    {
+        "entreprise": {
+            "id": "pB3dtVc19CeuAtPDunWDf5IauOp1",
+            "name": "Kydoc",
+            "seo": "kydoc",
+            "type": "startup",
+            "sectors": [
+                "SAAS",
+                "B_B",
+                "SoftwareConception"
+            ],
+            "location": [
+                "Lyon, France"
+            ],
+            "lat": null,
+            "lng": null
+        },
+        "offer": {
+            "company_id": "pB3dtVc19CeuAtPDunWDf5IauOp1",
+            "title": "Développeur(se) Full-Stack .NET / Mobile (React Native) – Mid-Senior / Senior",
+            "description": "Contexte\nNous développons un produit SaaS B2B avec de vraies contraintes métier et techniques.\nL’équipe est aujourd’hui orientée back-end / web, et nous lançons une application mobile qui viendra compléter l’écosystème existant.\nJe suis CTO et je cherche un profil capable de :\n\npiloter le développement mobile et le déploiement\nm’épauler techniquement sur le back-end\n\nOn cherche quelqu’un de pragma",
+            "country": "fr",
+            "remote_days": 1,
+            "remote_frequency": "hybrid",
+            "experience": 5,
+            "currency": "€",
+            "salary_max": 75,
+            "salary_min": 40,
+            "contract": [
+                "permanent"
+            ],
+            "recurrence": "year",
+            "type": "fullstack",
+            "english_name": "Fullstack developer",
+            "french_name": "Développeur.euse Full stack",
+            "skills": [
+                {
+                    "name": ".NET core",
+                    "value": 50.0
+                },
+                {
+                    "name": "Blazor",
+                    "value": 50.0
+                },
+                {
+                    "name": "Azure",
+                    "value": 50.0
+                },
+                {
+                    "name": "Azure Devops",
+                    "value": 50.0
+                },
+                {
+                    "name": "NoSQL",
+                    "value": 50.0
+                },
+                {
+                    "name": "DDD",
+                    "value": 50.0
+                },
+                {
+                    "name": "SQL",
+                    "value": 50.0
+                },
+                {
+                    "name": "React Native",
+                    "value": 50.0
+                }
+            ],
+            "ranking": 30
+        }
+    },
+    {
+        "entreprise": {
+            "id": "5906Pqa92VdlmomqmtLLEKHfWGZ2",
+            "name": "Beapp",
+            "seo": "beapp",
+            "type": "web_agency",
+            "sectors": [
+                "Services",
+                "B_B"
+            ],
+            "location": [
+                "Nantes, France"
+            ],
+            "lat": null,
+            "lng": null
+        },
+        "offer": {
+            "company_id": "5906Pqa92VdlmomqmtLLEKHfWGZ2",
+            "title": "Développeu·r·se mobile Flutter",
+            "description": "Ensemble boostons leur impact en développant leur potentiel mobile !\nDepuis plus de 10ans, Beapp aide les entreprises (PME/ETI, grands comptes, startup) à déployer des applications mobiles utiles et impactantes pour leurs activités tout en prenant en compte les enjeux environnementaux et sociaux d'un numérique responsable. Rejoins l'aventure humaine Beapp pour apporter à nos clients toute ton expe",
+            "country": "fr",
+            "remote_days": 3,
+            "remote_frequency": "hybrid",
+            "experience": 2,
+            "currency": null,
+            "salary_max": 39,
+            "salary_min": 32,
+            "contract": [
+                "permanent"
+            ],
+            "recurrence": null,
+            "type": "mobile",
+            "english_name": "Mobile developer",
+            "french_name": "Développeur·euse Mobile",
+            "skills": [
+                {
+                    "name": "Flutter",
+                    "value": 100.0
+                },
+                {
+                    "name": "Android",
+                    "value": 50.0
+                },
+                {
+                    "name": "iOS",
+                    "value": 50.0
+                }
+            ],
+            "ranking": 30
+        }
+    },
+    {
+        "entreprise": {
+            "id": "UP2eZPwEL9UDjymR512Di6cyUJC2",
+            "name": "alias",
+            "seo": "alias",
+            "type": "startup",
+            "sectors": null,
+            "location": null,
+            "lat": null,
+            "lng": null
+        },
+        "offer": {
+            "company_id": "UP2eZPwEL9UDjymR512Di6cyUJC2",
+            "title": " Senior Front end Developer (Vue/Tailwind)",
+            "description": "Mission\nEn intégrant ALIAS, votre mission, si vous l'acceptez, est de gérer le développement front-end sur ses site web, applications, repo Open source, et participer aux choix techniques de l'équipe tech, afin de rendre nos outils de Protection des données et de Privacy management faciles à utiliser, agréables et fonctionnels.\nVotre mission consiste à :\n\nGérer le développement avec un développeur",
+            "country": "fr",
+            "remote_days": 3,
+            "remote_frequency": "fullTime",
+            "experience": 5,
+            "currency": null,
+            "salary_max": 55,
+            "salary_min": 40,
+            "contract": [
+                "permanent"
+            ],
+            "recurrence": null,
+            "type": "développeur web",
+            "english_name": "Web developer",
+            "french_name": "Développeur·euse Web",
+            "skills": [
+                {
+                    "name": "vueJS",
+                    "value": 100.0
+                },
+                {
+                    "name": "NUXT",
+                    "value": 100.0
+                },
+                {
+                    "name": "Tailwind CSS",
+                    "value": 85.0
+                },
+                {
+                    "name": "Typescript",
+                    "value": 80.0
+                },
+                {
+                    "name": "Github",
+                    "value": 100.0
+                },
+                {
+                    "name": "Javascript",
+                    "value": 100.0
+                },
+                {
+                    "name": "NodeJS",
+                    "value": 20.0
+                },
+                {
+                    "name": "Wordpress",
+                    "value": 50.0
+                }
+            ],
+            "ranking": 30
+        }
+    },
+    {
+        "entreprise": {
+            "id": "ejtJ1XbfOWQTnPM5n6JlScGzD562",
+            "name": "Exotec",
+            "seo": "exotec-solutions",
+            "type": "product_company",
+            "sectors": [
+                "Robotics",
+                "Industrials_Manufacturing"
+            ],
+            "location": [
+                "Croix, France"
+            ],
+            "lat": null,
+            "lng": null
+        },
+        "offer": {
+            "company_id": "ejtJ1XbfOWQTnPM5n6JlScGzD562",
+            "title": "Software QA",
+            "description": "Chez Exotec, nous mettons l’excellence technologique au service de la redéfinition des relations entre humains et robots. A travers le monde, nos solutions révolutionnent la façon dont nos client·e·s délivrent leurs produits aux personnes consommatrices finales. Nous contribuons au succès des plus grandes marques du commerce et de l’industrie, tout en améliorant les conditions de travail de leurs ",
+            "country": "fr",
+            "remote_days": 1,
+            "remote_frequency": "hybrid",
+            "experience": 2,
+            "currency": null,
+            "salary_max": null,
+            "salary_min": null,
+            "contract": [
+                "permanent"
+            ],
+            "recurrence": null,
+            "type": "qa",
+            "english_name": "Software tester (QA)",
+            "french_name": "Testeur·euse logiciel (QA)",
+            "skills": [
+                {
+                    "name": "SQL",
+                    "value": 50.0
+                },
+                {
+                    "name": "Git",
+                    "value": 50.0
+                }
+            ],
+            "ranking": 30
+        }
+    },
+    {
+        "entreprise": {
+            "id": "0PRSaPuk3gPW7gYt9XptECiTYFm2",
+            "name": "Worldline Global",
+            "seo": "worldline-global",
+            "type": "service_company",
+            "sectors": [
+                "Consulting_Professional_Services",
+                "B_B"
+            ],
+            "location": [
+                "Villeurbanne, France"
+            ],
+            "lat": null,
+            "lng": null
+        },
+        "offer": {
+            "company_id": "0PRSaPuk3gPW7gYt9XptECiTYFm2",
+            "title": "Responsable de projet en production (F/H)",
+            "description": "Contexte : Hébergement, Exploitation et Pilotage d’applications critiques pour le client DILA (Direction de l'Information Légale et Administrative) dont Légifrance.   Missions : ElasticSearch, Varnish, etc.) Piloter efficacement le déploiement de solutions applicatives Initier et accompagner l’équipe projet dans l’industrialisation des processus (livraison, déploiement applications) Prendre en mai",
+            "country": null,
+            "remote_days": null,
+            "remote_frequency": null,
+            "experience": 4,
+            "currency": null,
+            "salary_max": null,
+            "salary_min": null,
+            "contract": [
+                "permanent"
+            ],
+            "recurrence": null,
+            "type": null,
+            "english_name": null,
+            "french_name": null,
+            "skills": [
+                {
+                    "name": "Java",
+                    "value": 75.0
+                },
+                {
+                    "name": "Elasticsearch",
+                    "value": 70.0
+                },
+                {
+                    "name": "Docker",
+                    "value": 70.0
+                },
+                {
+                    "name": "Azure Devops",
+                    "value": 50.0
+                },
+                {
+                    "name": "Linux System",
+                    "value": 90.0
+                }
+            ],
+            "ranking": 30
+        }
+    },
+    {
+        "entreprise": {
+            "id": "TJx9RAXtmtfMuErT1we8tfFJBCs1",
+            "name": "ANKAMA",
+            "seo": "ankama",
+            "type": "product_company",
+            "sectors": [
+                "SAAS",
+                "B_B"
+            ],
+            "location": [
+                "Roubaix, France"
+            ],
+            "lat": null,
+            "lng": null
+        },
+        "offer": {
+            "company_id": "TJx9RAXtmtfMuErT1we8tfFJBCs1",
+            "title": "DEVELOPPEUR (SE) WEB PHP",
+            "description": "Au sein de notre équipe de développeurs web, vous intervenez sur la conception, le développement et la maintenance des applications et sites internet du Groupe.    Pour ce faire vos missions s’articulent de la façon suivante : Assurer la conception (analyse, architecture du code, faisabilité et estimation des délais) Développer les fonctionnalités Tester et valider les fonctionnalités développées ",
+            "country": null,
+            "remote_days": null,
+            "remote_frequency": "no",
+            "experience": 2,
+            "currency": null,
+            "salary_max": 35,
+            "salary_min": 28,
+            "contract": [
+                "permanent"
+            ],
+            "recurrence": null,
+            "type": null,
+            "english_name": null,
+            "french_name": null,
+            "skills": [
+                {
+                    "name": "PHP",
+                    "value": 70.0
+                },
+                {
+                    "name": "Symfony",
+                    "value": 70.0
+                },
+                {
+                    "name": "Mysql",
+                    "value": 70.0
+                },
+                {
+                    "name": "OpenAPI / Swagger",
+                    "value": 70.0
+                }
+            ],
+            "ranking": 30
+        }
+    },
+    {
+        "entreprise": {
+            "id": "qYSC6UCd9Eg1jOckvJXKj7Qeuzg1",
+            "name": "PM PROGRESS MANAGEMENT",
+            "seo": "pm-progress-management",
+            "type": "product_company",
+            "sectors": null,
+            "location": [
+                "Levallois-Perret, France"
+            ],
+            "lat": null,
+            "lng": null
+        },
+        "offer": {
+            "company_id": "qYSC6UCd9Eg1jOckvJXKj7Qeuzg1",
+            "title": "Developper Full Stack SAP",
+            "description": "Vous êtes développeur informatique ayant des compétences dans des ERP et des techniques en voie d’obsolescence, tel que Oracle, PeopleSoft, AIX…? - Vous  avez des compétences web, Javascript, HTML5, et vous voudriez participer à des projets ambitieux, en équipe, sur des technos de pointe? - En tout cas, la conception, la programmation, et les projets en équipe vous passionnent. - Vous aimeriez booster et assoir votre carrière en montant compétence sur l'ERP leader SAP et ses dernières offres S/4HANA et son Framework de développement web FIORI UI5. - Nous proposons à de bons professionnels, aimant le développement, souhaitant travailler en projet entouré de vrais collègues, de nous rejoindre pour  accélérer leur carrière : - Nous vous formerons aux nouvelles offres SAP et framework web - Nous vous accompagnerons dans une montée en compétence rapide - Vous prendrez des responsabilités sur des projets de pointe accompagné par des experts - Vous travaillerez dans une ambiance sereine, bienveillante, de partage et d'entraide  - Contactez-nous, CV + message de motivation à rh@progressmanagement",
+            "country": null,
+            "remote_days": null,
+            "remote_frequency": "hybrid",
+            "experience": 6,
+            "currency": null,
+            "salary_max": null,
+            "salary_min": null,
+            "contract": [
+                "permanent"
+            ],
+            "recurrence": null,
+            "type": null,
+            "english_name": null,
+            "french_name": null,
+            "skills": [
+                {
+                    "name": "SAP",
+                    "value": 100.0
+                },
+                {
+                    "name": "HTML5",
+                    "value": 50.0
+                },
+                {
+                    "name": "Javascript",
+                    "value": 50.0
+                },
+                {
+                    "name": "jQuery",
+                    "value": 30.0
+                },
+                {
+                    "name": "Git",
+                    "value": 30.0
+                },
+                {
+                    "name": "Backend",
+                    "value": 50.0
+                },
+                {
+                    "name": "Frontend",
+                    "value": 50.0
+                },
+                {
+                    "name": "Java",
+                    "value": 20.0
+                }
+            ],
+            "ranking": 30
+        }
+    },
+    {
+        "entreprise": {
+            "id": "5L24fdwOE0Q4gRt7ueezA3ALhVO2",
+            "name": "Rapid Flyer",
+            "seo": "rapid-flyer",
+            "type": "product_company",
+            "sectors": [
+                "Printing"
+            ],
+            "location": [
+                "Marquette-lez-Lille, France"
+            ],
+            "lat": null,
+            "lng": null
+        },
+        "offer": {
+            "company_id": "5L24fdwOE0Q4gRt7ueezA3ALhVO2",
+            "title": "Développeur Web Back-end PHP/Symfony (H/F)",
+            "description": "\nTa mission (si tu l’acceptes)\nPour accompagner le développement digital de Rapid Flyer et des projets IT Groupe, tu interviendras en tant que référent sur les projets suivants : \nLa refonte d’un e-co",
+            "country": null,
+            "remote_days": null,
+            "remote_frequency": "hybrid",
+            "experience": 2,
+            "currency": null,
+            "salary_max": null,
+            "salary_min": null,
+            "contract": [
+                "permanent"
+            ],
+            "recurrence": null,
+            "type": null,
+            "english_name": null,
+            "french_name": null,
+            "skills": [
+                {
+                    "name": "Symfony",
+                    "value": 90.0
+                },
+                {
+                    "name": "Docker",
+                    "value": 90.0
+                },
+                {
+                    "name": "PHP",
+                    "value": 90.0
+                },
+                {
+                    "name": "Mysql",
+                    "value": 90.0
+                },
+                {
+                    "name": "MongoDB",
+                    "value": 90.0
+                },
+                {
+                    "name": "Doctrine",
+                    "value": 90.0
+                },
+                {
+                    "name": "Javascript",
+                    "value": 70.0
+                },
+                {
+                    "name": "Gitlab",
+                    "value": 70.0
+                },
+                {
+                    "name": "Git",
+                    "value": 70.0
+                }
+            ],
+            "ranking": 30
+        }
+    },
+    {
+        "entreprise": {
+            "id": "5L24fdwOE0Q4gRt7ueezA3ALhVO2",
+            "name": "Rapid Flyer",
+            "seo": "rapid-flyer",
+            "type": "product_company",
+            "sectors": [
+                "Printing"
+            ],
+            "location": [
+                "Marquette-lez-Lille, France"
+            ],
+            "lat": null,
+            "lng": null
+        },
+        "offer": {
+            "company_id": "5L24fdwOE0Q4gRt7ueezA3ALhVO2",
+            "title": "Développeur Web Front-end React/Next.js (H/F)",
+            "description": "Ta mission (si tu l’acceptes)\nAfin de renforcer l’équipe IT, nous sommes à la recherche d'un profil dynamique, fort de proposition ayant l'envie de structurer et manager l’équipe front-end . Tu intégreras une équipe constituée d’un CTO et de 4 dév. back-end et front-end, tu évolueras sur une pile technologique Kubernetes, incluant un grand nombre de services variés comprenant Mysql, Rabbi",
+            "country": "fr",
+            "remote_days": 1,
+            "remote_frequency": "hybrid",
+            "experience": 4,
+            "currency": null,
+            "salary_max": 45,
+            "salary_min": 40,
+            "contract": [
+                "permanent"
+            ],
+            "recurrence": "year",
+            "type": "front-end",
+            "english_name": "Front-end developer",
+            "french_name": "Développeur·euse Front-end",
+            "skills": [
+                {
+                    "name": "React",
+                    "value": 100.0
+                },
+                {
+                    "name": "Next JS",
+                    "value": 100.0
+                },
+                {
+                    "name": "Redux",
+                    "value": 100.0
+                },
+                {
+                    "name": "styled-components",
+                    "value": 100.0
+                },
+                {
+                    "name": "Git",
+                    "value": 100.0
+                },
+                {
+                    "name": "Jest",
+                    "value": 100.0
+                },
+                {
+                    "name": "CSS3",
+                    "value": 50.0
+                }
+            ],
+            "ranking": 30
+        }
+    },
+    {
+        "entreprise": {
+            "id": "ZbRHV9yAFTTbxlWHAehfaZpjcWx2",
+            "name": "IT LINK",
+            "seo": "it-link",
+            "type": "service_company",
+            "sectors": [
+                "Health_Wellness",
+                "Transportation",
+                "Banking_Mortgages"
+            ],
+            "location": [
+                "Brest, France"
+            ],
+            "lat": null,
+            "lng": null
+        },
+        "offer": {
+            "company_id": "ZbRHV9yAFTTbxlWHAehfaZpjcWx2",
+            "title": "Leader technique JAVA",
+            "description": "Engagé.e.s pour l'égalité des chances, nous pensons que la diversité est une richesse. Nous savons respecter, apprécier et valoriser les différences de chacun.e : ce sont vos qualités humaines qui seront considérées.\n“Connect and Create for Change”... with us !\nIT Link, expert des systèmes connectés\nChez IT Link, cela fait 35 ans que nous misons sur la connexion des technologies, des objets et des",
+            "country": "fr",
+            "remote_days": 2,
+            "remote_frequency": "hybrid",
+            "experience": 7,
+            "currency": null,
+            "salary_max": 55,
+            "salary_min": 45,
+            "contract": [
+                "permanent"
+            ],
+            "recurrence": null,
+            "type": "lead developer",
+            "english_name": "Lead developer",
+            "french_name": "Lead developer",
+            "skills": [
+                {
+                    "name": "Java",
+                    "value": 50.0
+                },
+                {
+                    "name": "VueJS",
+                    "value": 50.0
+                },
+                {
+                    "name": "NoSQL",
+                    "value": 50.0
+                }
+            ],
+            "ranking": 30
+        }
+    },
+    {
+        "entreprise": {
+            "id": "HVW1GGEIjDgwM4oadQGJzBEYXYF2",
+            "name": "APSIDE",
+            "seo": "apside",
+            "type": "service_company",
+            "sectors": [
+                "Consulting_Professional_Services",
+                "Automotive",
+                "B_B"
+            ],
+            "location"

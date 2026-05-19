@@ -4,14 +4,37 @@ export default function AdminOverviewSection() {
     const [isSyncing, setIsSyncing] = useState(false);
     const [syncMessage, setSyncMessage] = useState('');
 
-    const handleSyncData = () => {
+    const handleSyncData = async () => {
         setIsSyncing(true);
         setSyncMessage('');
-        
-        setTimeout(() => {
-        setIsSyncing(false);
-        setSyncMessage('Script Python lancé avec succès. Vérifie les logs serveur.');
-        }, 2000);
+        const token = localStorage.getItem("token");
+
+        const ticketRes = await fetch("http://localhost:3000/admin/stream-ticket", {
+            method: "POST",
+            headers: { "Authorization": `Bearer ${token}` }
+        });
+        const { ticket } = await ticketRes.json();
+
+        const source = new EventSource(
+            `http://localhost:3000/admin/run-data-script/stream?ticket=${ticket}`
+        );
+
+        source.onmessage = (e) => {
+            const data = JSON.parse(e.data);
+            if (data.log) setSyncMessage(prev => prev + "\n" + data.log);
+            if (data.error) setSyncMessage(prev => prev + "\n " + data.error);
+            if (data.done) {
+              setIsSyncing(false);
+              source.close();
+            }
+        };
+
+        source.onerror = () => {
+            setSyncMessage(prev => prev + "\n Connexion perdue");
+            setIsSyncing(false);
+            source.close();
+            setSyncMessage("Téléchargement des données terminé.")
+        };
     };
 
 return (
@@ -58,9 +81,9 @@ return (
         </div>
 
         {syncMessage && (
-        <div className="text-green-400 text-sm font-medium bg-green-900/30 px-4 py-2 rounded-lg border border-green-700/50">
-            {syncMessage}
-        </div>
+            <pre className="text-green-400 text-sm bg-green-900/30 px-4 py-2 rounded-lg border border-green-700/50 whitespace-pre-wrap">
+                {syncMessage}
+            </pre>
         )}
     </section>
 );

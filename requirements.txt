@@ -4,5 +4,4 @@ jsonpath-ng
 schedule
 psycopg2-binary
 aiomysql
-asyncio
 cryptography

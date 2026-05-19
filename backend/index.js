@@ -7,7 +7,9 @@ const jwt = require("jsonwebtoken");
 const cors = require("cors");
 const helmet = require("helmet");
 const validator = require("validator");
+const crypto = require("crypto")
 
+const streamTickets = new Map();
 const app = express();
 const port = process.env.ROUTES_PORT || 3000;
 
@@ -15,9 +17,7 @@ if (!process.env.JWT_SECRET) {
   throw new Error("JWT_SECRET manquant !");
 }
 
-app.use(helmet({
-  contentSecurityPolicy: false
-}));
+app.use(helmet({ contentSecurityPolicy: false }));
 
 const allowedOrigins = [
   "http://localhost:5173",
@@ -38,6 +38,9 @@ app.use(cors({
 
 app.use(express.json());
 
+/* =======================
+   MYSQL CONNECTION
+======================= */
 let connection;
 
 function createConnectionWithRetry() {
@@ -46,7 +49,7 @@ function createConnectionWithRetry() {
     port: process.env.DB_PORT ? Number(process.env.DB_PORT) : 3306,
     user: process.env.DB_USER || "root",
     password: process.env.DB_PASSWORD || "root",
-    database: process.env.DB_NAME || "Job_Aggregator_AinCrad",
+    database: process.env.DB_NAME || "jobdb",
   });
 
   connection.connect((err) => {
@@ -68,6 +71,9 @@ function createConnectionWithRetry() {
 
 createConnectionWithRetry();
 
+/* =======================
+   AUTH MIDDLEWARE
+======================= */
 function authenticateToken(req, res, next) {
   const authHeader = req.headers["authorization"];
   const token = authHeader && authHeader.split(" ")[1];
@@ -81,6 +87,27 @@ function authenticateToken(req, res, next) {
   });
 }
 
+function requireRole(role) {
+  return (req, res, next) => {
+    if (req.user.role !== role) {
+      return res.status(403).json({ msg: "Accès refusé" });
+    }
+    next();
+  };
+}
+
+function requireRoles(roles) {
+  return (req, res, next) => {
+    if (!roles.includes(req.user.role)) {
+      return res.status(403).json({ msg: "Accès refusé" });
+    }
+    next();
+  };
+}
+
+/* =======================
+   REGISTER
+======================= */
 app.post("/register", (req, res) => {
   let { surname, name, email, password } = req.body;
 
@@ -93,11 +120,7 @@ app.post("/register", (req, res) => {
   }
 
   if (!validator.isLength(password, { min: 8 })) {
-    return res.status(400).json({ msg: "Mot de passe trop court (min 6)" });
-  }
-
-  if (!validator.isLength(surname, { min: 2 }) || !validator.isLength(name, { min: 2 })) {
-    return res.status(400).json({ msg: "Nom/prénom trop court" });
+    return res.status(400).json({ msg: "Mot de passe trop court" });
   }
 
   surname = validator.escape(surname.trim());
@@ -124,7 +147,10 @@ app.post("/register", (req, res) => {
             if (err) return res.status(500).json({ msg: "Erreur serveur" });
 
             const token = jwt.sign(
-              { id: result.insertId },
+              {
+                id: result.insertId,
+                role: "user"
+              },
               process.env.JWT_SECRET,
               { expiresIn: "24h" }
             );
@@ -137,6 +163,9 @@ app.post("/register", (req, res) => {
   );
 });
 
+/* =======================
+   LOGIN
+======================= */
 app.post("/login", (req, res) => {
   let { email, password } = req.body;
 
@@ -151,7 +180,7 @@ app.post("/login", (req, res) => {
   email = validator.normalizeEmail(email);
 
   connection.query(
-    "SELECT id, password FROM users WHERE email = ?",
+    "SELECT id, password, roles FROM users WHERE email = ?",
     [email],
     (err, results) => {
       if (err) return res.status(500).json({ msg: "Erreur serveur" });
@@ -170,7 +199,10 @@ app.post("/login", (req, res) => {
         }
 
         const token = jwt.sign(
-          { id: user.id },
+          {
+            id: user.id,
+            role: user.roles
+          },
           process.env.JWT_SECRET,
           { expiresIn: "24h" }
         );
@@ -181,57 +213,92 @@ app.post("/login", (req, res) => {
   );
 });
 
-app.get("/posts/:id", (req, res) => {
-  const id = parseInt(req.params.id, 10);
- 
-  if (isNaN(id)) {
-    return res.status(400).json({ msg: "ID invalide" });
+/* =======================
+   ADMIN ROUTES
+======================= */
+
+const { exec } = require("child_process");
+const path = require("path");
+
+app.get("/admin", authenticateToken, requireRole("admin"), (req, res) => {
+  res.json({ msg: "Accès autorisé" });
+});
+
+app.put(
+  "/admin/user/:id/role",
+  authenticateToken,
+  requireRole("admin"),
+  (req, res) => {
+    const userId = req.params.id;
+    const { role } = req.body;
+
+    const allowedRoles = ["user", "company", "admin"];
+
+    if (!allowedRoles.includes(role)) {
+      return res.status(400).json({ msg: "Rôle invalide" });
+    }
+
+    connection.query(
+      "UPDATE users SET roles = ? WHERE id = ?",
+      [role, userId],
+      (err) => {
+        if (err) return res.status(500).json({ msg: "Erreur serveur" });
+
+        res.json({ msg: "Rôle mis à jour" });
+      }
+    );
   }
- 
-  const query = `
-    SELECT
-      offres.*,
-      entreprises.name     AS company_name,
-      entreprises.location AS company_location,
-      entreprises.sectors  AS company_sectors,
-      entreprises.company_type AS company_type
-    FROM offres
-    LEFT JOIN entreprises ON offres.company_id = entreprises.id
-    WHERE offres.id = ?
-    LIMIT 1
-  `;
- 
-  connection.query(query, [id], (err, results) => {
-    if (err) {
-      console.error("Erreur SQL /posts/:id :", err.message);
-      return res.status(500).json({ msg: "Erreur serveur", detail: err.message });
-    }
- 
-    if (results.length === 0) {
-      return res.status(404).json({ msg: "Offre introuvable" });
-    }
- 
-    res.json(results[0]);
+);
+
+app.post("/admin/run-data-script", authenticateToken, requireRole("admin"), (req, res) => {
+  const scriptPath = path.join(__dirname, "Data", "Data.py");
+  const child = exec(`python3 "${scriptPath}"`);
+  res.json({ msg: "Script lancé en arrière-plan" });
+
+  child.on("exit", (code) => {
+    console.log("Script terminé, code:", code);
+  });
+  child.stderr.on("data", (data) => {
+    console.error("Script stderr:", data);
   });
 });
 
-
-app.get("/admin", authenticateToken, (req, res) => {
-  connection.query(
-    "SELECT * FROM users WHERE roles = 'admin' AND id = ?",
-    [req.user.id],
-    (err, results) => {
-      if (err) return res.status(500).json({ msg: "Erreur serveur" });
-
-      if (results.length === 1) {
-        return res.json({ msg: "Accès autorisé" });
-      }
-
-      res.status(403).json({ msg: "Accès refusé" });
-    }
-  );
+app.post("/admin/stream-ticket", authenticateToken, requireRole("admin"), (req, res) => {
+  const ticket = crypto.randomBytes(16).toString("hex");
+  streamTickets.set(ticket, { userId: req.user.id, role: req.user.role });
+  setTimeout(() => streamTickets.delete(ticket), 5000);
+  res.json({ ticket });
 });
 
+app.get("/admin/run-data-script/stream", (req, res) => {
+  const ticket = req.query.ticket;
+  const user = streamTickets.get(ticket);
+
+  if (!user || user.role !== "admin") return res.sendStatus(401);
+  streamTickets.delete(ticket);
+
+  res.setHeader("Content-Type", "text/event-stream");
+  res.setHeader("Cache-Control", "no-cache");
+  res.flushHeaders();
+
+  const scriptPath = path.join(__dirname, "Data", "Data.py");
+  const child = exec(`python3 -u "${scriptPath}"`);
+
+  child.stdout.on("data", (data) => {
+    res.write(`data: ${JSON.stringify({ log: data.trim() })}\n\n`);
+  });
+  child.stderr.on("data", (data) => {
+    res.write(`data: ${JSON.stringify({ error: data.trim() })}\n\n`);
+  });
+  child.on("exit", (code) => {
+    res.write(`data: ${JSON.stringify({ done: true, code })}\n\n`);
+    res.end();
+  });
+});
+
+/* =======================
+   POSTS
+======================= */
 app.get("/posts", (req, res) => {
   const query = `
     SELECT offres.*, entreprises.name AS company_name, entreprises.location AS company_location
@@ -245,32 +312,67 @@ app.get("/posts", (req, res) => {
   });
 });
 
+app.get("/posts/:id", (req, res) => {
+  const id = parseInt(req.params.id, 10);
+
+  if (isNaN(id)) {
+    return res.status(400).json({ msg: "ID invalide" });
+  }
+
+  const query = `
+    SELECT offres.*, entreprises.name AS company_name
+    FROM offres
+    LEFT JOIN entreprises ON offres.company_id = entreprises.id
+    WHERE offres.id = ?
+    LIMIT 1
+  `;
+
+  connection.query(query, [id], (err, results) => {
+    if (err) return res.status(500).json({ msg: "Erreur serveur" });
+
+    if (results.length === 0) {
+      return res.status(404).json({ msg: "Offre introuvable" });
+    }
+
+    res.json(results[0]);
+  });
+});
+
+/* =======================
+   APPLY SYSTEM
+======================= */
+const Max_apply = 3;
+
 app.get("/apply/:offre_id", authenticateToken, (req, res) => {
   const userId = req.user.id;
   const offre_id = parseInt(req.params.offre_id, 10);
- 
-  if (isNaN(offre_id)) return res.status(400).json({ msg: "offre_id invalide" });
- 
+
+  if (isNaN(offre_id)) {
+    return res.status(400).json({ msg: "offre_id invalide" });
+  }
+
   connection.query(
     "SELECT apply_count, applied FROM user_interactions WHERE user_id = ? AND offre_id = ?",
     [userId, offre_id],
     (err, rows) => {
       if (err) return res.status(500).json({ msg: "Erreur serveur" });
- 
+
       if (rows.length === 0) {
         return res.json({ apply_count: 0, applied: false });
       }
- 
-      res.json({ apply_count: rows[0].apply_count, applied: rows[0].applied });
+
+      res.json({
+        apply_count: rows[0].apply_count,
+        applied: rows[0].applied
+      });
     }
   );
 });
 
-const Max_apply = 3;
 app.post("/apply", authenticateToken, (req, res) => {
   const userId = req.user.id;
   const { offre_id } = req.body;
- 
+
   if (!offre_id || isNaN(parseInt(offre_id, 10))) {
     return res.status(400).json({ msg: "offre_id invalide" });
   }
@@ -287,9 +389,9 @@ app.post("/apply", authenticateToken, (req, res) => {
         [userId, offre_id],
         (err, rows) => {
           if (err) return res.status(500).json({ msg: "Erreur serveur" });
- 
+
           const current = rows.length > 0 ? rows[0].apply_count : 0;
- 
+
           if (current >= Max_apply) {
             return res.status(429).json({
               msg: "Limite atteinte",
@@ -306,10 +408,8 @@ app.post("/apply", authenticateToken, (req, res) => {
                apply_count = apply_count + 1`,
             [userId, offre_id],
             (err) => {
-              if (err) {
-                console.error("Erreur SQL /apply :", err.message);
-                return res.status(500).json({ msg: "Erreur serveur" });
-              }
+              if (err) return res.status(500).json({ msg: "Erreur serveur" });
+
               res.status(201).json({
                 msg: "Candidature enregistrée",
                 apply_count: current + 1,
@@ -323,8 +423,9 @@ app.post("/apply", authenticateToken, (req, res) => {
   );
 });
 
-
-
+/* =======================
+   START SERVER
+======================= */
 app.listen(port, "0.0.0.0", () => {
   console.log("Serveur lancé sur le port " + port);
 });

@@ -81,7 +81,6 @@ export default function RegisterFormSection() {
         return;
       }
 
-      // Redirection vers login après succès
       navigate('/login');
 
     } catch (err) {

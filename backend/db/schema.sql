@@ -8,7 +8,7 @@ CREATE TABLE users (
     email       VARCHAR(255) NOT NULL,
     password    VARCHAR(255) NOT NULL,
     age         INT,
-    roles       VARCHAR(255) NOT NULL,
+    roles ENUM('user', 'company', 'admin') NOT NULL DEFAULT 'user'
     sexe        VARCHAR(255),
     degrees     VARCHAR(255),
     experience  VARCHAR(255),
