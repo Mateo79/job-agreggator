@@ -1,6 +1,20 @@
+/*
+Création de la base de données jobdb. On ne le fait que si elle n'existe pas déjà pour éviter les doublons, les problèmes de db etc...
+*/
+
 CREATE DATABASE IF NOT EXISTS jobdb;
 
+/*
+Quand la base de données est créée, on entre à l'intérieur pour écrire des informations dedans.
+*/
+
 USE jobdb;
+
+/*
+On crée plusieurs tables pour pouvoir stocker toutes les informations dont nous aurons besoin.
+
+Premièrement, il y a la table "users", elle sert à stocker toutes les informations relatives aux utilisateurs.
+*/
 
 CREATE TABLE users (
     id INT PRIMARY KEY NOT NULL AUTO_INCREMENT,
@@ -21,6 +35,10 @@ CREATE TABLE users (
     longitude TEXT,
     english_name TEXT
 );
+
+/*
+Ensuite, il y a la table "entreprises". Elle permet de stocker les informations des différentes entreprises qui proposent des candidatures.
+*/
  
 CREATE TABLE entreprises (
     id INT PRIMARY KEY NOT NULL AUTO_INCREMENT,
@@ -34,6 +52,10 @@ CREATE TABLE entreprises (
     longitude TEXT
 );
  
+/*
+On continue avec la table "offres". Elle permet de stocker les informations des différentes offres proposées.
+*/
+
 CREATE TABLE offres (
     id INT PRIMARY KEY NOT NULL AUTO_INCREMENT,
     company_id INT,
@@ -68,6 +90,10 @@ CREATE TABLE offres (
     FOREIGN KEY (user_id) REFERENCES users(id)
 );
 
+/*
+Puis la table "user_settings". Elle permet de stocker les informations des utilisateurs, spécialisé sur les éléments aux paramètres.
+*/
+
 CREATE TABLE user_settings (
     id INT PRIMARY KEY NOT NULL AUTO_INCREMENT,
     user_id INT NOT NULL UNIQUE,
@@ -79,6 +105,10 @@ CREATE TABLE user_settings (
     updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
     FOREIGN KEY (user_id) REFERENCES users(id) ON DELETE CASCADE
 );
+
+/*
+Et enfin, la table user_interactions. Elle se concentre sur les informations des offres relatifs aux utilisateurs comme le nombre de candidature etc...
+*/
 
 CREATE TABLE user_interactions (
     id INT PRIMARY KEY AUTO_INCREMENT,
