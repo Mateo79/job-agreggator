@@ -129,18 +129,19 @@ export default function LoginFormSection() {
               transition={{ delay: 0.4 }}
               className="group"
             >
-              <div className="flex items-center justify-between mb-2">
-                <label className="block text-sm font-medium text-gray-700 group-focus-within:text-blue-600 transition-colors">
-                  Mot de passe
-                </label>
+                <div className="flex items-center justify-between mb-2">
+                  <label className="block text-sm font-medium text-gray-700 group-focus-within:text-blue-600 transition-colors">
+                    Mot de passe
+                  </label>
 
-                <a
-                  href="#forgot"
-                  className="text-sm text-blue-600 hover:text-blue-700 font-medium hover:underline"
-                >
-                  Mot de passe oublié ?
-                </a>
-              </div>
+                  <button
+                    type="button"
+                    onClick={() => navigate('/forgot-password')}
+                    className="text-sm text-blue-600 hover:text-blue-700 font-medium hover:underline bg-transparent p-0 m-0 border-none cursor-pointer"
+                  >
+                    Mot de passe oublié ?
+                  </button>
+                </div>
 
               <input
                 type="password"
