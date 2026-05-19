@@ -17,7 +17,6 @@ export default function Login() {
         <LoginFormSection />
       </main>
       <Footer />
-      <ScrollNav />
     </div>
   );
 }

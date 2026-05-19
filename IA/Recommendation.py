@@ -1,26 +1,38 @@
+from flask import Flask, jsonify
+from flask_cors import CORS
 import pickle
-import numpy as np
 from sklearn.metrics.pairwise import cosine_similarity
 
+# ---------------- APP ----------------
+
+app = Flask(__name__)
+CORS(app)
+
 # ---------------- LOAD MODEL ----------------
+
 with open("Recommendation.pkl", "rb") as f:
     model = pickle.load(f)
 
-vectorizer = model["vectorizer"]
 user_vectors = model["user_vectors"]
 job_vectors = model["job_vectors"]
 users_df = model["users_df"]
 jobs_df = model["jobs_df"]
 
+# ---------------- CLEAN SALARIES ----------------
+
 jobs_df["salary_min"] = (
     jobs_df["salary_min"]
-    .replace("", 0)
+    .fillna(0)
     .astype(float)
 )
 
-def recommend_jobs(user_id, top_n=10):
+# ---------------- RECOMMENDATION FUNCTION ----------------
 
-    user_row = users_df[users_df["id"] == user_id]
+def recommend_jobs(user_id):
+
+    user_row = users_df[
+        users_df["id"] == user_id
+    ]
 
     if user_row.empty:
         return []
@@ -33,18 +45,49 @@ def recommend_jobs(user_id, top_n=10):
     ).flatten()
 
     temp = jobs_df.copy()
+
     temp["score"] = similarities
 
-    min_salary = user_row.iloc[0]["min_salary"] or 0
+    try:
+        min_salary = float(
+            user_row.iloc[0]["min_salary"]
+        )
+    except:
+        min_salary = 0
 
-    filtered = temp[temp["salary_min"] >= min_salary]
+    filtered = temp[
+        temp["salary_min"] >= min_salary
+    ]
 
     result = filtered.sort_values(
         by="score",
         ascending=False
     )
+    return result[[
+        "id",
+        "title",
+        "description",
+        "company_name",
+        "company_location",
+        "Type_de_contract",
+        "salary_min",
+        "country",
+    ]].to_dict(orient="records")
 
-    return result[["id", "title", "score"]].head(top_n)
+# ---------------- API ROUTE ----------------
+
+@app.route("/recommendations/<int:user_id>")
+def recommendations(user_id):
+
+    data = recommend_jobs(user_id)
+
+    return jsonify(data)
+
+# ---------------- RUN SERVER ----------------
 
 if __name__ == "__main__":
-    print(recommend_jobs(1))
+    app.run(
+        host="0.0.0.0",
+        port=5001,
+        debug=True
+    )
