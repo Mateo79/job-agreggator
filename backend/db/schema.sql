@@ -17,7 +17,6 @@ Premièrement, il y a la table "users", elle sert à stocker toutes les informat
 */
 
 CREATE TABLE users (
-<<<<<<< HEAD
     id          INT PRIMARY KEY NOT NULL AUTO_INCREMENT,
     name        VARCHAR(100) NOT NULL,
     surname     VARCHAR(100) NOT NULL,
@@ -30,20 +29,6 @@ CREATE TABLE users (
     experience  VARCHAR(255),
     ageVerify   BOOLEAN,
     premium     BOOLEAN,
-=======
-    id INT PRIMARY KEY NOT NULL AUTO_INCREMENT,
-    name VARCHAR(100) NOT NULL,
-    surname VARCHAR(100) NOT NULL,
-    email VARCHAR(255) NOT NULL,
-    password VARCHAR(255) NOT NULL,
-    age INT,
-    roles VARCHAR(255) NOT NULL,
-    sexe VARCHAR(255),
-    degrees VARCHAR(255),
-    experience VARCHAR(255),
-    ageVerify BOOLEAN,
-    premium BOOLEAN,
->>>>>>> c55c20b8114a299079b549db0d54d25ae37d4ecc
     levelVerify FLOAT,
     country VARCHAR(255),
     latitude TEXT,
@@ -129,8 +114,7 @@ CREATE TABLE user_interactions (
     id INT PRIMARY KEY AUTO_INCREMENT,
     user_id INT,
     offre_id INT,
-    clicked BOOLEAN DEFAULT FALSE,
-    applied BOOLEAN DEFAULT FALSE,
+    status ENUM('pending', 'interview', 'accepted', 'rejected') DEFAULT 'pending',
     bookmarked BOOLEAN DEFAULT FALSE,
     apply_count INT NOT NULL DEFAULT 0,
     created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,

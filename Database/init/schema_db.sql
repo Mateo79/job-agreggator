@@ -8,7 +8,7 @@ CREATE TABLE users (
     email VARCHAR(255) NOT NULL,
     password VARCHAR(255) NOT NULL,
     age INT,
-    roles ENUM('user', 'company', 'admin') NOT NULL DEFAULT 'user'
+    roles ENUM('user', 'company', 'admin') NOT NULL DEFAULT 'user',
     sexe VARCHAR(255),
     degrees VARCHAR(255),
     experience VARCHAR(255),
@@ -85,6 +85,7 @@ CREATE TABLE user_interactions (
     offre_id INT,
     clicked BOOLEAN DEFAULT FALSE,
     applied BOOLEAN DEFAULT FALSE,
+    status ENUM('pending', 'interview', 'accepted', 'rejected') DEFAULT 'pending',
     bookmarked BOOLEAN DEFAULT FALSE,
     apply_count INT NOT NULL DEFAULT 0,
     created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,

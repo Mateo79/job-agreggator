@@ -53,7 +53,7 @@ export default function DashboardRecommendationsSection() {
     <section className="bg-white p-6 rounded-xl shadow-sm border border-gray-100">
 
       <div className="flex justify-between items-center mb-4">
-        <h2 className="text-xl font-bold">Recommandations IA</h2>
+        <h2 className="text-xl font-bold">Nos recommendations</h2>
         <button
           onClick={refreshJobs}
           className="text-sm px-3 py-1.5 bg-blue-600 text-white rounded-lg hover:bg-blue-700 transition"

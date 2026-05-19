@@ -373,54 +373,93 @@ app.post("/apply", authenticateToken, (req, res) => {
   const userId = req.user.id;
   const { offre_id } = req.body;
 
-  if (!offre_id || isNaN(parseInt(offre_id, 10))) {
-    return res.status(400).json({ msg: "offre_id invalide" });
-  }
-
   connection.query(
-    "SELECT id FROM offres WHERE id = ?",
-    [offre_id],
-    (err, results) => {
+    "SELECT apply_count FROM user_interactions WHERE user_id = ? AND offre_id = ?",
+    [userId, offre_id],
+    (err, rows) => {
       if (err) return res.status(500).json({ msg: "Erreur serveur" });
-      if (results.length === 0) return res.status(404).json({ msg: "Offre introuvable" });
+
+      const current = rows.length > 0 ? rows[0].apply_count : 0;
+
+      if (current >= 3) {
+        return res.status(429).json({
+          msg: "Limite atteinte",
+          apply_count: current,
+          max: 3,
+        });
+      }
 
       connection.query(
-        "SELECT apply_count FROM user_interactions WHERE user_id = ? AND offre_id = ?",
+        `INSERT INTO user_interactions (user_id, offre_id, status, apply_count)
+         VALUES (?, ?, 'pending', 1)
+         ON DUPLICATE KEY UPDATE
+           status = 'pending',
+           apply_count = apply_count + 1`,
         [userId, offre_id],
-        (err, rows) => {
+        (err) => {
           if (err) return res.status(500).json({ msg: "Erreur serveur" });
 
-          const current = rows.length > 0 ? rows[0].apply_count : 0;
-
-          if (current >= Max_apply) {
-            return res.status(429).json({
-              msg: "Limite atteinte",
-              apply_count: current,
-              max: Max_apply,
-            });
-          }
-
-          connection.query(
-            `INSERT INTO user_interactions (user_id, offre_id, applied, apply_count)
-             VALUES (?, ?, true, 1)
-             ON DUPLICATE KEY UPDATE
-               applied = true,
-               apply_count = apply_count + 1`,
-            [userId, offre_id],
-            (err) => {
-              if (err) return res.status(500).json({ msg: "Erreur serveur" });
-
-              res.status(201).json({
-                msg: "Candidature enregistrée",
-                apply_count: current + 1,
-                max: Max_apply,
-              });
-            }
-          );
+          res.status(201).json({
+            msg: "Candidature enregistrée",
+            apply_count: current + 1,
+            max: 3,
+          });
         }
       );
     }
   );
+});
+
+app.get("/applications", authenticateToken, (req, res) => {
+  const userId = req.user.id;
+
+  const query = `
+    SELECT 
+      user_interactions.offre_id,
+      offres.title,
+      entreprises.name AS company,
+      user_interactions.status,
+      user_interactions.apply_count,
+      user_interactions.created_at
+    FROM user_interactions
+    JOIN offres ON user_interactions.offre_id = offres.id
+    LEFT JOIN entreprises ON offres.company_id = entreprises.id
+    WHERE user_interactions.user_id = ?
+    ORDER BY user_interactions.created_at DESC
+    LIMIT 10
+  `;
+
+  connection.query(query, [userId], (err, results) => {
+    if (err) {
+      return res.status(500).json({
+        msg: "Erreur serveur",
+      });
+    }
+    return res.json(results);
+  });
+});
+
+app.get("/dashboard/stats", authenticateToken, (req, res) => {
+  const userId = req.user.id;
+
+  const query = `
+    SELECT 
+      COUNT(*) AS applications,
+      SUM(CASE WHEN status = 'interview' THEN 1 ELSE 0 END) AS interviews,
+      SUM(CASE WHEN status = 'accepted' THEN 1 ELSE 0 END) AS offers,
+      SUM(CASE WHEN bookmarked = 1 THEN 1 ELSE 0 END) AS saved
+    FROM user_interactions
+    WHERE user_id = ?
+  `;
+
+  connection.query(query, [userId], (err, results) => {
+    if (err) {
+      console.error(err);
+      return res.status(500).json({ msg: "Erreur serveur" });
+    }
+
+    res.json(results[0]);
+  });
 });
 
 /* =======================
