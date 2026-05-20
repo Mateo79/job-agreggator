@@ -4,8 +4,6 @@ Myvenv
 
 node_modules
 
-public
-
 *.json/
 
 db_data/
