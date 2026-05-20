@@ -34,9 +34,17 @@ Pour cela, nous avons ajouté une recherche rapide et ciblée, des filtres avanc
 
 Grâce à ceci, nous avons une meilleure expérience utilisateur avec pour seul difficultés, une complexité supplémentaire côté frontend
 
-## Choix du Dashboard
+### Dashboard Utilisateur
 
+Notre but avec ce dashboard était simple, nous voulions permette à l'utilisateur de ne pas à avoir à se déplacer dans différentes sections pour trouver les informations qui lui est relatif. On peut penser aux différentes candidatures demandés ou encore les offres qui correspondent à chacun.
+Nous avons donc découpé le dashboard en plusieurs sections :
 
+- Les cartes des statistiques en haut pour voir les éléments importants d'un coup d'oeil, candidatures envoyées, offres mises de côté, entretiens, score du profil.
+- En dessous, un tableau qui liste les dernières candidatures avec leur statut
+- Un bloc dédié aux recommandations générées par le moteur IA
+- Et enfin, des boutons d'accès rapide pour les actions les plus courantes, modifier son CV, ses préférences, parcourir les offres
+
+Les éléments déterminé par l'IA sont présents dès l'ouverture du dashboard permettant à l'utilisateur d'avoir directement les informations importantes.
 
 ## Choix d'architecture
 
@@ -68,7 +76,17 @@ Pour cela, nous avons choisi tout simpelemnt une base de données MySQL car elle
 
 ### Cybersécurité
 
+La cybersécurité est un élément essentiellement au déploiement de notre projet. En effet, pour garantir la sécurité des données à la fois des utilisateurs et des données des offres proposées par les différentes entreprises. Nous avons donc implementé plusieurs élément de cyber afin d'assurer aux utilisateurs, une expérience sécurisé et fiable. 
+Nous avons fait : 
 
+- Des Tokens. Il permettent lors de la création d'un compte ou à la connexion de "valider" cette dit-connexion. Celui-ci est supprimé après un certain temps ou à la déconnexion. 
+- Ensuite, un middleware pour pouvoir vérifier les tokens de connexions des utilisateurs. Cela permet de vérifier la validité de l'utilisateur, vérifier qu'il est bien connecté avec son compte. 
+- Puis, CORS. Cela permet de vérifier la source de la requête pour s'assurer qu'elle vient bien du site via un token valide, et pas d'un logiciel tiers qui n'a pas les droits. 
+- Nous avons aussi ajouté, Helmet. C'est un élément qui sécurise les en-tête HTTP, cela permet d'éviter les failles XSS dans notre app. 
+- Mais il y a aussi l'utilisation de bcrypt, Cela permet de crypter le mot de passe des utilisateurs pour éviter de les avoirs en clairs dans la base de données. 
+- Et enfin, nous avons ajouter une limite de trois rafraichissement de l'API ainsi qu'un anti-bruteforce. Ces deux élément permettent d'éviter les spams d'actions sur notre site. Pour éviter les ralentissement du site.
+
+Tout ceci permet de rendre notre site plus fiable d'utilisation, et plus efficace contre les cyberattaques. 
 
 ### Intelligence Artificielle
 
@@ -119,3 +137,19 @@ Durant le projet, nous avons réfléchi à différentes manières de développer
 - 
 
 
+## WCAG 2.1 Level AA
+
+Pour le visuel, nous avions obligation de respecter le WCAG 2.1 Level AA obligeant d'avoir beaucoup plus d'accessibilité pour permettre à un plus large panel de personne, d'accéder facilement à notre site.
+
+### Contraste des couleurs
+
+Tout d'abord, un meilleur contraste des couleurs. Il faut un score minimal de 4:50:1 pour les textes normales. Et 3:1 Pour les gros textes. 
+Nous nous sommes assurés que ce soit le cas.
+
+### Navigation clavier obligatoire
+
+Ensuite, nous nous sommes assurés que nous pouvions accéder à l'ensemble du site avec seulement son clavier. Certaines personnes n'ayant pas de souris, le site leur est tout de même accessible.
+
+### Messages d’erreur accessibles
+
+Et enfin les messages d'erreur sont accessibles simplement. Elle permette aux utilisateurs de ne pas être perdu lors de la navigation sur le site.
