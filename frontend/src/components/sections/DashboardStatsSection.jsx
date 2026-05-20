@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import { ImAddressBook } from "react-icons/im";
-import { CiSaveDown2 } from "react-icons/ci";
+import { GoNoEntry } from "react-icons/go";
 import { FaUserTie } from "react-icons/fa";
 import { GiShakingHands } from "react-icons/gi";
 
@@ -27,7 +27,7 @@ export default function DashboardStatsSection() {
                 applications: data.applications || 0,
                 interviews: data.interviews || 0,
                 offers: data.offers || 0,
-                saved: data.saved || 0,
+                rejected: 0
             });
         } catch (err) {
             console.error(err);
@@ -50,26 +50,26 @@ export default function DashboardStatsSection() {
 
             <div className="bg-white p-6 rounded-xl shadow-sm border">
                 <div className="w-10 h-10 bg-purple-500/20 rounded-lg mb-3 flex items-center justify-center">
-                <CiSaveDown2 size={30} color="#7C3AED" />
-                </div>
-                <p className="text-2xl font-bold">{stats.saved}</p>
-                <p className="text-sm text-gray-500">Offres sauvegardées</p>
-            </div>
-
-            <div className="bg-white p-6 rounded-xl shadow-sm border">
-                <div className="w-10 h-10 bg-green-500/20 rounded-lg mb-3 flex items-center justify-center">
-                    <FaUserTie size={30} color="#16A34A" />
+                    <FaUserTie size={30} color="#7C3AED" />
                 </div>
                 <p className="text-2xl font-bold">{stats.interviews}</p>
                 <p className="text-sm text-gray-500">Entretiens</p>
             </div>
 
             <div className="bg-white p-6 rounded-xl shadow-sm border">
-                <div className="w-10 h-10 bg-orange-500/20 rounded-lg mb-3 flex items-center justify-center">
-                    <GiShakingHands size={30} color="#EA580C" />
+                <div className="w-10 h-10 bg-green-500/20 rounded-lg mb-3 flex items-center justify-center">
+                    <GiShakingHands size={30} color="#16A34A" />
                 </div>
                 <p className="text-2xl font-bold">{stats.offers}</p>
-                <p className="text-sm text-gray-500">Propositions reçues</p>
+                <p className="text-sm text-gray-500">Offres acceptées</p>
+            </div>
+
+            <div className="bg-white p-6 rounded-xl shadow-sm border">
+                <div className="w-10 h-10 bg-orange-500/20 rounded-lg mb-3 flex items-center justify-center">
+                    <GoNoEntry size={30} color="#EA580C" />
+                </div>
+                <p className="text-2xl font-bold">{stats.rejected}</p>
+                <p className="text-sm text-gray-500">Offres refusées</p>
             </div>
 
         </section>

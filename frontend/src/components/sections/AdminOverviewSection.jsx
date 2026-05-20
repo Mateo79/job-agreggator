@@ -1,8 +1,31 @@
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 
 export default function AdminOverviewSection() {
     const [isSyncing, setIsSyncing] = useState(false);
     const [syncMessage, setSyncMessage] = useState('');
+    const [stats, setStats] = useState(null);
+
+    useEffect(() => {
+        const fetchStats = async () => {
+            try {
+                const token = localStorage.getItem("token");
+
+                const res = await fetch("http://localhost:3000/admin/stats", {
+                    method: "GET",
+                    headers: {
+                        Authorization: `Bearer ${token}`
+                    }
+                });
+
+                const data = await res.json();
+                setStats(data);
+            } catch (err) {
+                console.error(err);
+            }
+        };
+
+        fetchStats();
+    }, []);
 
     const handleSyncData = async () => {
         setIsSyncing(true);
@@ -11,8 +34,9 @@ export default function AdminOverviewSection() {
 
         const ticketRes = await fetch("http://localhost:3000/admin/stream-ticket", {
             method: "POST",
-            headers: { "Authorization": `Bearer ${token}` }
+            headers: { Authorization: `Bearer ${token}` }
         });
+
         const { ticket } = await ticketRes.json();
 
         const source = new EventSource(
@@ -22,18 +46,18 @@ export default function AdminOverviewSection() {
         source.onmessage = (e) => {
             const data = JSON.parse(e.data);
             if (data.log) setSyncMessage(prev => prev + "\n" + data.log);
-            if (data.error) setSyncMessage(prev => prev + "\n " + data.error);
+            if (data.error) setSyncMessage(prev => prev + "\n" + data.error);
+
             if (data.done) {
-              setIsSyncing(false);
-              source.close();
+                setIsSyncing(false);
+                source.close();
             }
         };
 
         source.onerror = () => {
-            setSyncMessage(prev => prev + "\n Connexion perdue");
+            setSyncMessage(prev => prev + "\nConnexion perdue");
             setIsSyncing(false);
             source.close();
-            setSyncMessage("Téléchargement des données terminé.")
         };
     };
 
@@ -43,19 +67,19 @@ return (
         <div className="grid grid-cols-1 md:grid-cols-4 gap-6">
             <div className="bg-gray-800 p-6 rounded-xl border border-gray-700">
                 <p className="text-gray-400 text-sm">Utilisateurs</p>
-                <p className="text-3xl font-bold mt-1">1,240</p>
+                <p>{stats ? stats.total_users : '...'}</p>
             </div>
             <div className="bg-gray-800 p-6 rounded-xl border border-gray-700">
                 <p className="text-gray-400 text-sm">Offres actives</p>
-                <p className="text-3xl font-bold mt-1">892</p>
+                <p>{stats ? stats.total_offres : '...'}</p>
             </div>
             <div className="bg-gray-800 p-6 rounded-xl border border-gray-700">
                 <p className="text-gray-400 text-sm">Candidatures</p>
-                <p className="text-3xl font-bold mt-1">3,410</p>
+                <p>{stats ? stats.total_applications : '...'}</p>
             </div>
             <div className="bg-gray-800 p-6 rounded-xl border border-gray-700">
                 <p className="text-gray-400 text-sm">Taux conversion</p>
-                <p className="text-3xl font-bold mt-1">12.4%</p>
+                <p>{stats ? stats.conversion_rate + '%' : '...'}</p>
             </div>
         </div>
 

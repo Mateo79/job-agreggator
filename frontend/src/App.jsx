@@ -8,6 +8,8 @@ import Register from './pages/Register';
 import SettingsPage from './pages/SettingsPage';
 import ProtectedRoute from './components/ProtectedRoutes';
 import Admin from './pages/Admin';
+import CompanyApplications from './pages/CompanyApplications';
+import CompanyDashboard from './pages/CompanyDashboard';
 
 function App() {
   return (
@@ -54,6 +56,22 @@ function App() {
           element={
             <ProtectedRoute requiredRole={["admin"]}>
               <Admin />
+            </ProtectedRoute>
+          }
+        />
+        <Route
+          path="/CompanyApplications"
+          element={
+            <ProtectedRoute >
+              <CompanyApplications />
+            </ProtectedRoute>
+          }
+        />
+        <Route
+          path="/CompanyDashboard"
+          element={
+            <ProtectedRoute >
+              <CompanyDashboard />
             </ProtectedRoute>
           }
         />

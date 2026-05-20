@@ -15,6 +15,7 @@ export default function Dashboard() {
       <Header isMenuOpen={isMenuOpen} onToggleMenu={setIsMenuOpen} onNavigate={() => {}} />
       <main className="max-w-7xl mx-auto px-4 py-8 space-y-8">
         <DashboardStatsSection />
+        <DashboardRecommendationsSection />
         <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
           <div className="lg:col-span-2 space-y-8">
             <DashboardRecentApplicationsSection />  
@@ -23,7 +24,6 @@ export default function Dashboard() {
             <DashboardQuickActionsSection />
           </div>
         </div>
-        <DashboardRecommendationsSection />
       </main>
       <Footer />
     </div>
